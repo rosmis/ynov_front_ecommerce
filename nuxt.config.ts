@@ -10,20 +10,17 @@ export default defineNuxtConfig({
         },
     },
 
-    modules: ["nuxt-auth-sanctum"],
+    modules: ["nuxt-auth-sanctum", "@pinia/nuxt"],
 
     sanctum: {
         baseUrl: "http://localhost:80",
-        logLevel: 5,
 
         redirect: {
-            onAuthOnly: '/login',
-            onLogout: '/login',
+            onAuthOnly: "/login",
+            onLogout: "/login",
         },
         globalMiddleware: {
             enabled: true,
         },
     },
-
-    
 });
