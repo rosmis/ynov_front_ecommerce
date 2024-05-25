@@ -15,5 +15,15 @@ export default defineNuxtConfig({
     sanctum: {
         baseUrl: "http://localhost:80",
         logLevel: 5,
+
+        redirect: {
+            onAuthOnly: '/login',
+            onLogout: '/login',
+        },
+        globalMiddleware: {
+            enabled: true,
+        },
     },
+
+    
 });
