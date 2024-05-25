@@ -11,6 +11,8 @@
   },
   "dependencies": {
     "@pinia/nuxt": "^0.5.1",
+    "@xterm/xterm": "^5.5.0",
+    "local-echo": "github:wavesoft/local-echo",
     "nuxt": "^3.11.2",
     "nuxt-auth-sanctum": "^0.3.4",
     "pinia": "^2.1.7",
