@@ -15,8 +15,6 @@
 </template>
 
 <script lang="ts" setup>
-import { useTestStore } from '~/store/test';
-
 const { logout } = useSanctumAuth();
 const user = useSanctumUser();
 </script>
