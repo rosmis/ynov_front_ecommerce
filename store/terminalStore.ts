@@ -8,6 +8,11 @@ const terminalPromptsDict = {
     [TerminalPromptKeys.Default]: "~$ ",
 };
 
+const errorMessagesDict: Record<number, string> = {
+    401: "Invalid credentials",
+    422: "Invalid input format",
+};
+
 export const useTerminalStore = defineStore("terminal", () => {
     const { login } = useSanctumAuth();
 
@@ -20,8 +25,10 @@ export const useTerminalStore = defineStore("terminal", () => {
         [TerminalCommands.Login]: (input: string) => loginCommand(input),
         [TerminalCommands.Logout]: (_input: string) => "TODO",
         [TerminalCommands.Register]: (_input: string) => "TODO",
-        [TerminalCommands.Clear]: (_input: string) =>
-            terminalInstance.value?.clear(),
+        [TerminalCommands.Clear]: (_input: string) => {
+            terminalInstance.value?.clear();
+            readLine();
+        },
     };
 
     const userCredentials = ref<{ email: string; password: string }>({
@@ -37,31 +44,22 @@ export const useTerminalStore = defineStore("terminal", () => {
 
     const readLine = (prompt?: string) => {
         localEcho.read(prompt ?? "~$ ").then((input: string) => {
-            // If a command is selected, execute it
+            // If a command is already selected, execute it
             if (selectedCommand.value)
                 return commandHandlers[selectedCommand.value](input);
 
-            switch (input) {
-                case TerminalCommands.Login:
-                    return loginCommand(input);
-                case TerminalCommands.Clear:
-                    // localEcho.history.entries = [];
+            if (input in commandHandlers)
+                return commandHandlers[input as TerminalCommands](input);
 
-                    commandHandlers[TerminalCommands.Clear](input);
-                    return readLine();
-                default:
-                    localEcho.println(`Command not found: ${input}`);
-                    readLine();
-                    break;
-            }
+            localEcho.println(`Command not found: ${input}`);
+            readLine();
         });
     };
 
     const loginCommand = (input: string) => {
         if (!!userCredentials.value.email) {
             userCredentials.value.password = input;
-            login(userCredentials.value);
-            return readLine();
+            return signUser();
         }
 
         if (selectedCommand.value === TerminalCommands.Login) {
@@ -86,10 +84,13 @@ export const useTerminalStore = defineStore("terminal", () => {
             localEcho.println("User signed in successfully");
 
             reset();
-        } catch (error) {
-            localEcho.println("An error occurred while signing in");
+        } catch (error: any) {
+            localEcho.println(
+                errorMessagesDict[error.response.status] ?? "An error occurred"
+            );
+            console.error(error.response);
+
             reset();
-            console.error(error);
         }
     };
 
