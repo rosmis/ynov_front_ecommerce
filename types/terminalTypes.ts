@@ -4,3 +4,9 @@ export enum TerminalCommands {
     Register = "register",
     Clear = "clear",
 }
+
+export enum TerminalPromptKeys {
+    Email = "email",
+    Password = "password",
+    Default = "default",
+}

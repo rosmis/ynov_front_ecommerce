@@ -11,7 +11,6 @@
         >
             Log out
         </button>
-        <Terminal/>
     </div>
 </template>
 

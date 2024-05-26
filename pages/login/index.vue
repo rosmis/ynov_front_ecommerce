@@ -1,5 +1,5 @@
 <template>
-    <div class="flex justify-center items-center h-screen">
+    <div class="flex justify-center items-center flex-col h-screen">
         <pre v-if="user">
             {{ user }}
         </pre>
@@ -51,6 +51,8 @@
                 </button>
             </div>
         </form>
+
+        <Terminal />
     </div>
 </template>
 
