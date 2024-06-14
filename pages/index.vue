@@ -1,20 +1,48 @@
 <template>
-    <div class="flex justify-center flex-col items-center h-screen">
-        <p>Authenticated</p>
+    <div class="desktop__page">
+        <div class="background-img">
+            <img src="/img/wallpaper-login.jpg" alt="">
+        </div>
+        <!-- <p>Authenticated</p>
         <pre v-if="user">
             {{ user }}
         </pre>
         <button
             @click="logout"
-            class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
+            class="button-primary"
             type="button"
         >
             Log out
-        </button>
+        </button> -->
+ 
+        <div class="icon__w">
+            <UiOsIcon 
+            ImgUrl="/img/terminal-img.png"
+            ImgAlt="Terminal Icon" 
+            label="spk_console" 
+            data-modal="term"
+            @click="openModal"/>
+        </div>
+    
+        <UiOsModal :class="{ 'visible': isModalVisible }">
+            <Terminal />
+        </UiOsModal>
+        <UiOsBottomBar/>
     </div>
 </template>
 
 <script lang="ts" setup>
 const { logout } = useSanctumAuth();
 const user = useSanctumUser();
+
+const isModalVisible = ref(false);
+
+function openModal() {
+    if(isModalVisible.value === true){
+        isModalVisible.value = false;
+    }else{
+        isModalVisible.value = true;
+    }
+   
+}
 </script>

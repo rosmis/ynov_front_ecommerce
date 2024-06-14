@@ -1,0 +1,18 @@
+
+html{
+    @extend %cover;
+    background-color: $black;
+    color: $white;
+    font-size: calc(100vw / 1440 * 10);
+    overflow: hidden;
+    position: fixed;
+    text-rendering: optimizeLegibility;
+    -webkit-text-size-adjust: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+body{
+    @extend %cover;
+    @extend %DESC-14;
+    font-family: $sourcecode;
+}

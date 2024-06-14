@@ -1,58 +1,41 @@
 <template>
-    <div class="flex justify-center items-center flex-col h-screen">
+    <div class="login__page">
+        <div class="background-img">
+            <img src="/img/wallpaper-login.jpg" alt="">
+        </div>
         <pre v-if="user">
             {{ user }}
         </pre>
-        <form class="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4">
-            <div class="mb-4">
-                <label
-                    class="block text-gray-700 text-sm font-bold mb-2"
-                    for="email"
-                >
-                    email
-                </label>
-                <input
-                    v-model="credentials.email"
-                    class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
-                    id="email"
-                    type="text"
-                    placeholder="Enter your email"
+        <form class="form">
+            <UiFormsInput 
+                v-model=credentials.email
+                label="email" 
+                placeholder="login"
+                type="email"
+                @keydown.enter="login(credentials)"
+                @keydown.esc="logout"
                 />
-            </div>
-            <div class="mb-6">
-                <label
-                    class="block text-gray-700 text-sm font-bold mb-2"
-                    for="password"
-                >
-                    Password
-                </label>
-                <input
-                    v-model="credentials.password"
-                    class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
-                    id="password"
-                    type="password"
-                    placeholder="Enter your password"
-                />
-            </div>
-            <div class="flex items-center justify-between">
-                <button
-                    @click="login(credentials)"
-                    class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
-                    type="button"
-                >
-                    Sign In
-                </button>
-                <button
-                    @click="logout"
-                    class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
-                    type="button"
-                >
-                    Log out
-                </button>
-            </div>
-        </form>
 
-        <Terminal />
+            <UiFormsInput 
+                v-model=credentials.password
+                label="password" 
+                placeholder="password"
+                type="password"
+                @keydown.enter="login(credentials)"
+                @keydown.esc="logout"
+                />
+        </form>
+        <UiOsIcon 
+            ImgUrl="/img/terminal-img.png"
+            ImgAlt="Terminal Icon" 
+            label="spk_console" 
+            data-modal="term"
+            @click="openModal"
+        />
+
+        <UiOsModal :class="{ 'visible': isModalVisible }">
+            <Terminal />
+        </UiOsModal>
     </div>
 </template>
 
@@ -64,4 +47,14 @@ const credentials = ref({
     email: "test@example.com",
     password: "password",
 });
+const isModalVisible = ref(false);
+
+function openModal() {
+    if(isModalVisible.value === true){
+        isModalVisible.value = false;
+    }else{
+        isModalVisible.value = true;
+    }
+   
+}
 </script>

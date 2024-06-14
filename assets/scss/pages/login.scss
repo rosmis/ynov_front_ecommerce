@@ -1,0 +1,28 @@
+.login__page{
+    @extend %cover;
+    @extend %center ;
+    
+    .background-img{
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+        img{
+            height: 100vh;
+            width: 100vw;
+            object-fit: cover;
+        }
+    }
+    
+    .os-icon[data-modal="term"]{
+        bottom: 30px;
+        right: 30px;
+    }
+    form.form{
+        position: absolute;
+        bottom: 30px;
+        .input-c:last-child{
+            margin-top: 1.5rem;
+            margin-bottom: 30px;
+        }
+    }
+}

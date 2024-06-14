@@ -1,0 +1,176 @@
+.os-icon{
+    @extend %DESC-12;
+    position: absolute;
+    user-select: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 1;
+    span{
+        margin-top: .5rem;
+    }
+    img{
+        width: 5rem;
+        height: 5rem
+    }
+}
+
+.os-bottom{
+    @extend %DESC-8;
+    position: absolute;
+    height: 40px;
+    width: 100vw;
+    bottom: 0;
+    background: $menu-gradient-180;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 8px;
+    .menu{
+        display: flex;
+        &:after{
+            content: '';
+            display: block;
+            height: 32px;
+            width: 1px;
+            margin-left: 16px;
+            background: linear-gradient(0deg, rgba(201,213,219,0) 0%, rgba(201,213,219,1) 50%, rgba(201,213,219,0) 100%);
+        }
+        img{
+            cursor: pointer;
+        }
+    }
+    .info{
+        display: flex;
+        align-items: center;
+        .location{
+            display: flex;
+            align-items: center;
+            img{
+                width: 16px;
+                height: 16px;
+                object-fit: cover;
+                margin-right: .5rem;
+            }
+            &:after{
+                content: '';
+                display: block;
+                height: 32px;
+                width: 1px;
+                margin-left: 16px;
+                margin-right: 16px;
+                background: linear-gradient(0deg, rgba(201,213,219,0) 0%, rgba(201,213,219,1) 50%, rgba(201,213,219,0) 100%);
+            }
+        }
+        .date{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+    }
+    &:before{
+        position: absolute;
+        left: 0;
+        content: '';
+        display: block;
+        width: 100%;
+        height: 10px;
+        background: linear-gradient(180deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.2) 20%, rgba(255,255,255,0) 100%);
+        top: 0;
+    }
+    &:after{
+        position: absolute;
+        left: 0;
+        content: '';
+        display: block;
+        width: 100%;
+        height: 10px;
+        background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.2) 80%);
+        bottom: 0;
+    }
+}
+
+.os-modal{
+    display: none;
+    position: absolute;
+    transform: translate(0px, 0px);
+    width: 50vw;
+    height: fit-content;
+    border: 1px solid $white;
+    border-bottom: 1px solid $blue-cyan;
+    border-right: 1px solid $blue-cyan;
+    border-radius: .5rem .5rem 0px 0px;
+    overflow: hidden;
+    z-index: 1;
+    &.visible{
+        display: block;
+    }
+    .tab-bar{
+        position: absolute;
+        user-select: none;
+        top: 0;
+        background: $red-gradient;
+        height: 30px;
+        width: 100%;
+        padding: 5px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        .icon{
+            display: flex;
+            align-items: center;
+            img{
+                width: 20px;
+                height: 20px;
+            }
+            span{
+                @extend %DESC-12;
+                margin-left: .5rem;
+            }
+        }
+        .action-tab{
+            display: flex;
+            justify-content: space-between;
+            .mini-icon{
+                position: relative;
+                padding: 4px 10px;
+                border-radius: 2px;
+                margin: 1px;
+                background-color: $red-termal-800;
+                z-index: 1;
+                cursor: pointer;
+                .bg{
+                    position: absolute;
+                    inset: 1px;
+                    border-radius: 1px;
+                    border: 1px solid $white-50;
+                    background: $red-gradient-90;
+                    z-index: -1;
+                }
+            }
+        }
+    }
+    .w{
+        margin: 5px;
+        margin-top: 30px;
+        border: 1px solid $red-spk-700;
+        width: calc(100% - 10px);
+        height: calc(100% - 35px);
+    }
+    .background{
+        inset: 0;
+        position: absolute;
+        height: 100%;
+        width: 100%;
+        background-color: $red-spk-800;
+        z-index: -1;
+        .linear-white{
+            position: absolute;
+            background: $white-gradient;
+            width: 100%;
+            height: 6rem;
+            top: 6rem;
+        }
+    }
+}

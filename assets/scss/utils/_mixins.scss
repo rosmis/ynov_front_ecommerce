@@ -1,0 +1,35 @@
+%cover {
+    height: 100%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%;
+}
+
+%center {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+}
+
+%page {
+    @extend %cover;
+
+    user-select: none;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    z-index: z('content');
+}
+
+%page--active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: all;
+}
+
+%page__wrapper {
+    color: inherit;
+}

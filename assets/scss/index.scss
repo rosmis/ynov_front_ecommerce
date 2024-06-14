@@ -1,0 +1,23 @@
+@import '@xterm/xterm/css/xterm.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+@import './utils/variables';
+
+@import './base/reset';
+
+@import './utils/mixins';
+
+@import './library/fonts';
+@import './library/texts';
+@import './library/atom';
+@import './library/molecule';
+@import './library/effects';
+
+@import './pages/login.scss';
+@import './pages/desktop.scss';
+
+@import './base/base';
