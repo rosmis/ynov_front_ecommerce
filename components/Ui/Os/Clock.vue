@@ -6,6 +6,15 @@
 </template>
 
 <script lang="ts" setup>
+onMounted(() => {
+    updateTimeValues();
+
+    // update clock every 30 seconds so it doens't overcharge the browser with useless precision
+    const clockInterval = setInterval(updateTimeValues, 30000);
+
+    onUnmounted(() => clearInterval(clockInterval));
+});
+
 const clockValue = ref<string>("");
 const dateValue = ref<string>("");
 
@@ -30,13 +39,4 @@ const updateTimeValues = () => {
     dateValue.value = formatDate(now);
     clockValue.value = formatTime(now);
 };
-
-onMounted(() => {
-    updateTimeValues();
-
-    // update clock every 30 seconds so it doens't overcharge the browser with useless precision
-    const clockInterval = setInterval(updateTimeValues, 30000);
-
-    onUnmounted(() => clearInterval(clockInterval));
-});
 </script>
