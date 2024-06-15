@@ -19,8 +19,6 @@
 </template>
 
 <script lang="ts" setup>
-const h = ref<HTMLDivElement | null>(null);
-const d = ref<HTMLDivElement | null>(null);
 const start = ref<HTMLDivElement | null>(null);
 
 function formatDate() {
