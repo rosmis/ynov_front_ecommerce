@@ -1,15 +1,14 @@
 <template>
     <div class="os-icon">
-        <img :src="ImgUrl" :alt="ImgAlt">
+        <img :src="imgUrl" :alt="imgAlt" />
         <span>{{ label }}</span>
     </div>
 </template>
 
 <script lang="ts" setup>
-
-defineProps({
-    ImgUrl: String,
-    ImgAlt: String,
-    label: String,
-});
+defineProps<{
+    imgUrl: string;
+    imgAlt: string;
+    label: string;
+}>();
 </script>
