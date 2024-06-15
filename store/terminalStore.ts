@@ -5,6 +5,8 @@ import { TerminalCommands, TerminalPromptKeys } from "~/types/terminalTypes";
 const terminalPromptsDict = {
     [TerminalPromptKeys.Email]: "Your email: ",
     [TerminalPromptKeys.Password]: "Your password: ",
+    [TerminalPromptKeys.ConfirmPassword]: "Confirm your password: ",
+    [TerminalPromptKeys.BadPassword]: "Passwords do not match",
     [TerminalPromptKeys.Default]: "~$ ",
 };
 
@@ -24,16 +26,25 @@ export const useTerminalStore = defineStore("terminal", () => {
     } = {
         [TerminalCommands.Login]: (input: string) => loginCommand(input),
         [TerminalCommands.Logout]: (_input: string) => "TODO",
-        [TerminalCommands.Register]: (_input: string) => "TODO",
+        [TerminalCommands.Register]: (input: string) => register(input),
         [TerminalCommands.Clear]: (_input: string) => {
             terminalInstance.value?.clear();
             readLine();
         },
     };
 
-    const userCredentials = ref<{ email: string; password: string }>({
+    const userLoginCredentials = ref<{ email: string; password: string }>({
         email: "",
         password: "",
+    });
+    const userRegisterCredentials = ref<{
+        email: string;
+        password: string;
+        passwordConfirmation: string;
+    }>({
+        email: "",
+        password: "",
+        passwordConfirmation: "",
     });
     const selectedCommand = ref<TerminalCommands | null>(null);
 
@@ -57,13 +68,13 @@ export const useTerminalStore = defineStore("terminal", () => {
     };
 
     const loginCommand = (input: string) => {
-        if (!!userCredentials.value.email) {
-            userCredentials.value.password = input;
+        if (!!userLoginCredentials.value.email) {
+            userLoginCredentials.value.password = input;
             return signUser();
         }
 
         if (selectedCommand.value === TerminalCommands.Login) {
-            userCredentials.value.email = input;
+            userLoginCredentials.value.email = input;
 
             return readLine(terminalPromptsDict[TerminalPromptKeys.Password]);
         }
@@ -72,15 +83,57 @@ export const useTerminalStore = defineStore("terminal", () => {
         readLine(terminalPromptsDict[TerminalPromptKeys.Email]);
     };
 
+    const register = (input: string) => {
+        // TODO implement otp verification
+        if (
+            !!userRegisterCredentials.value.email &&
+            !!userRegisterCredentials.value.password
+        ) {
+            userRegisterCredentials.value.passwordConfirmation = input;
+
+            const { password, passwordConfirmation } =
+                userRegisterCredentials.value;
+
+            if (password !== passwordConfirmation) {
+                userRegisterCredentials.value.password = "";
+                userRegisterCredentials.value.passwordConfirmation = "";
+
+                readLine(
+                    `${terminalPromptsDict[TerminalPromptKeys.BadPassword]} \n`
+                );
+                return readLine(
+                    terminalPromptsDict[TerminalPromptKeys.Password]
+                );
+            }
+
+            return console.log("Registering user...");
+        }
+
+        if (!!userRegisterCredentials.value.email) {
+            userRegisterCredentials.value.password = input;
+            return readLine(
+                terminalPromptsDict[TerminalPromptKeys.ConfirmPassword]
+            );
+        }
+
+        if (selectedCommand.value === TerminalCommands.Register) {
+            userRegisterCredentials.value.email = input;
+            return readLine(terminalPromptsDict[TerminalPromptKeys.Password]);
+        }
+
+        selectedCommand.value = TerminalCommands.Register;
+        readLine(terminalPromptsDict[TerminalPromptKeys.Email]);
+    };
+
     const signUser = async () => {
         const reset = () => {
             selectedCommand.value = null;
-            userCredentials.value = { email: "", password: "" };
+            userLoginCredentials.value = { email: "", password: "" };
             readLine();
         };
 
         try {
-            await login(userCredentials.value);
+            await login(userLoginCredentials.value);
             localEcho.println("User signed in successfully");
 
             reset();

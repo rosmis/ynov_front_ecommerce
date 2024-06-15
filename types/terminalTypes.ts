@@ -9,4 +9,6 @@ export enum TerminalPromptKeys {
     Email = "email",
     Password = "password",
     Default = "default",
+    ConfirmPassword = "confirmPassword",
+    BadPassword = "badPassword",
 }
