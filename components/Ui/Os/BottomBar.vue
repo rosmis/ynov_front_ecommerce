@@ -11,8 +11,7 @@
                 <span>Europe/Paris (CEST)</span>
             </div>
             <div class="date">
-                <span>{{ formatAMPM(new Date()) }}</span>
-                <span>{{ formatDate() }}</span>
+                <UiOsClock />
             </div>
         </div>
     </div>
