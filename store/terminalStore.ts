@@ -1,5 +1,6 @@
-import type { IDisposable, Terminal } from "@xterm/xterm";
+import type { Terminal } from "@xterm/xterm";
 import LocalEchoController from "local-echo";
+import { api } from "~/services/api";
 import {
     TerminalCommands,
     TerminalPromptKeys,
@@ -12,6 +13,7 @@ const terminalPromptsDict = {
     [TerminalPromptKeys.ConfirmPassword]: "Confirm your password: ",
     [TerminalPromptKeys.BadPassword]: "Passwords do not match",
     [TerminalPromptKeys.Default]: "~$ ",
+    [TerminalPromptKeys.Username]: "Your username: ",
 };
 
 const errorMessagesDict: Record<number, string> = {
@@ -45,10 +47,12 @@ export const useTerminalStore = defineStore("terminal", () => {
         email: string;
         password: string;
         passwordConfirmation: string;
+        username: string;
     }>({
         email: "",
         password: "",
         passwordConfirmation: "",
+        username: "",
     });
     const selectedCommand = ref<TerminalCommands | null>(null);
     const registerUserState = ref<UserRegisterState | null>(null);
@@ -91,6 +95,12 @@ export const useTerminalStore = defineStore("terminal", () => {
 
     const register = async (input: string): Promise<void> => {
         switch (registerUserState.value) {
+            case UserRegisterState.Username:
+                userRegisterCredentials.value.username = input;
+                registerUserState.value = UserRegisterState.Email;
+
+                return readLine(terminalPromptsDict[TerminalPromptKeys.Email]);
+
             case UserRegisterState.Email:
                 if (!validateEmail(input)) {
                     localEcho.println("Invalid email format");
@@ -135,8 +145,8 @@ export const useTerminalStore = defineStore("terminal", () => {
 
             default:
                 selectedCommand.value = TerminalCommands.Register;
-                registerUserState.value = UserRegisterState.Email;
-                return readLine(terminalPromptsDict[TerminalPromptKeys.Email]);
+                registerUserState.value = UserRegisterState.Username;
+                return readLine(terminalPromptsDict[TerminalPromptKeys.Username]);
         }
     };
 
@@ -169,6 +179,7 @@ export const useTerminalStore = defineStore("terminal", () => {
                 email: "",
                 password: "",
                 passwordConfirmation: "",
+                username: "",
             };
             readLine();
         };
@@ -176,8 +187,15 @@ export const useTerminalStore = defineStore("terminal", () => {
         localEcho.println("Creating user...");
 
         try {
-            // await register(userRegisterCredentials.value);
-            localEcho.println("User registered successfully, welcome!");
+            await api.get("sanctum/csrf-cookie");
+
+            await api.post("register", {
+                email: userRegisterCredentials.value.email,
+                password: userRegisterCredentials.value.password,
+                name: userRegisterCredentials.value.username,
+            });
+
+            localEcho.println("User registered successfully, please sign in");
 
             reset();
         } catch (error: any) {
