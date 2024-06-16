@@ -12,3 +12,11 @@ export enum TerminalPromptKeys {
     ConfirmPassword = "confirmPassword",
     BadPassword = "badPassword",
 }
+
+export enum UserRegisterState {
+    Email = "email",
+    Password = "password",
+    ConfirmPassword = "confirmPassword",
+    OtpConfirmation = "otpConfirmation",
+    Registering = "registering",
+}
