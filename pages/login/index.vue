@@ -25,26 +25,28 @@
                 @keydown.esc="logout"
             />
         </form>
-        <UiOsIcon
-            imgUrl="/img/terminal-img.png"
-            imgAlt="Terminal Icon"
-            label="spk_console"
-            data-modal="term"
-            @click="openModal"
-        />
+
+        <!-- <UiOsIcon
+            :icon="
+                reactiveDeskIcons.find((icon) => icon.id === DeskType.Terminal)
+            "
+        /> -->
 
         <UiOsModal
-            :class="{ visible: isModalVisible }"
+            :class="{ visible: true }"
             iconUrl="/img/terminal-img-icon.png"
             label="spk_console"
             @close="openModal"
         >
-            <Terminal />
+            <Terminal :modalType="DeskType.Terminal" />
         </UiOsModal>
     </div>
 </template>
 
 <script lang="ts" setup>
+import { useDeskStore } from "~/store/deskStore";
+import { DeskType } from "~/types/deskTypes";
+
 const { login, logout } = useSanctumAuth();
 const user = useSanctumUser();
 
@@ -53,6 +55,8 @@ const credentials = ref({
     password: "password",
 });
 const isModalVisible = ref(false);
+
+const { reactiveDeskIcons } = storeToRefs(useDeskStore());
 
 function openModal() {
     if (!isModalVisible.value) {

@@ -21,9 +21,11 @@
 import { useDeskStore } from "~/store/deskStore";
 import type { DeskIcon } from "~/types/deskTypes";
 
-defineProps<{
+const props = defineProps<{
     icon: DeskIcon;
 }>();
+
+console.log(props.icon.isFocused);
 
 const { toggleIconFocus, toggleModal } = useDeskStore();
 </script>
