@@ -10,7 +10,6 @@
                 <img src="/img/icon-language.png" alt="" />
                 <span>Europe/Paris (CEST)</span>
             </div>
-
             <UiOsClock />
         </div>
     </div>

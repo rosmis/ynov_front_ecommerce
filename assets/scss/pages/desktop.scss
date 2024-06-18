@@ -1,6 +1,5 @@
 .desktop__page{
     @extend %cover;
-    @extend %center;
     
     .background-img{
         position: absolute;
@@ -12,11 +11,19 @@
             object-fit: cover;
         }
     }
-    .icon__w{
-        position: absolute;
-        top: 30px;
-        left: 30px;
-        display: flex;
-        flex-direction: column;
+    .desk{
+        grid-auto-flow: column;
+        height: calc(100% - 40px);
+        overflow: visible;
+        padding-bottom: 21px;
+
+        contain: strict;
+        display: grid;
+        gap: 28px 1px;
+        grid-template-columns: repeat(auto-fill, 100px);
+        grid-template-rows: repeat(auto-fill, 95px);
+        padding: 5px 0px;
+        place-content: flex-start;
     }
+    
 }

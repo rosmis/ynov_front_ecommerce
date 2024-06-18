@@ -14,20 +14,57 @@
         >
             Log out
         </button> -->
-
-        <div class="icon__w">
+        <UiOsDesktop>
             <UiOsIcon
                 imgUrl="/img/terminal-img.png"
                 imgAlt="Terminal Icon"
                 label="spk_console"
                 data-modal="term"
-                @click="openModal"
+                @dblclick="toggleModal('terminal')"
             />
-        </div>
+            <UiOsIcon
+                imgUrl="/img/player-img.png"
+                imgAlt="Player Icon"
+                label="spk_player wip GG"
+                data-modal="player"
+                @dblclick="toggleModal('player')"
+            />
+            <UiOsIcon
+                imgUrl="/img/browser-img.png"*
+                imgAlt="browser Icon"
+                label="spk_browser"
+                data-modal="browser"
+                @dblclick="toggleModal('browser')"
+            />
+        </UiOsDesktop>
+       
 
-        <UiOsModal :class="{ visible: isModalVisible }">
+        <UiOsModal 
+            :class="{ visible: modalsVisible.terminal }" 
+            @close="toggleModal('terminal')"  
+            iconUrl="/img/terminal-img-icon.png",
+            label="spk_console">
             <Terminal />
         </UiOsModal>
+        <UiOsModal 
+            :class="{ visible: modalsVisible.player }" 
+            @close="toggleModal('player')"
+            iconUrl="/img/player-img.png",
+            label="spk_player wip GG">
+            <UiAppIframe
+                iframeUrl="https://www.youtube.com/embed/jGG0Irbr2wY?si=JYGZfUlYxis8lnp4"
+            />
+        </UiOsModal>
+        <UiOsModal 
+            :class="{ visible: modalsVisible.browser }" 
+            @close="toggleModal('browser')"
+            iconUrl="/img/browser-img.png",
+            label="spk_browser">
+            <UiAppIframe
+                iframeUrl="https://www.google.com/webhp?igu=1"
+            />
+        </UiOsModal>
+        
         <UiOsBottomBar />
     </div>
 </template>
@@ -36,13 +73,16 @@
 const { logout } = useSanctumAuth();
 const user = useSanctumUser();
 
-const isModalVisible = ref(false);
 
-function openModal() {
-    if (!isModalVisible.value) {
-        return (isModalVisible.value = true);
-    }
 
-    isModalVisible.value = false;
+const modalsVisible = ref({
+    terminal: false,
+    player: false,
+    browser: false
+});
+
+function toggleModal(modalId: string) {
+    // Changez la visibilité de la modal spécifique
+    modalsVisible.value[modalId] = !modalsVisible.value[modalId];
 }
 </script>

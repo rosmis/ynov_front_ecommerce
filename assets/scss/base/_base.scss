@@ -3,16 +3,23 @@ html{
     @extend %cover;
     background-color: $black;
     color: $white;
-    font-size: calc(100vw / 1440 * 10);
+    font-size: calc(100vw / 1920 * 10);
     overflow: hidden;
     position: fixed;
     text-rendering: optimizeLegibility;
     -webkit-text-size-adjust: none;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    user-select: none
 }
 body{
     @extend %cover;
     @extend %DESC-14;
     font-family: $sourcecode;
+}
+
+.xterm-dom-renderer-owner-5,.xterm-rows {
+    color: $yellow-termal-500 !important;
+    font-family: $sourcecode !important;
+    user-select: none;
 }

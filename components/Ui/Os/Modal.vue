@@ -1,9 +1,9 @@
 <template>
     <div ref="modal" class="os-modal">
-        <div class="tab-bar" @mousedown="onMouseDown" @click="reopen">
+        <div  ref="tabBar" class="tab-bar" @mousedown="onMouseDown" @click="reopen">
             <div class="icon">
-                <img src="/img/terminal-img-icon.png" alt="" />
-                <span class="text__glitched">spk_console</span>
+                <img :src="iconUrl" alt="" />
+                <span class="text__glitched">{{ label }}</span>
             </div>
             <div class="action-tab">
                 <div class="mini-icon" @click="minimize">
@@ -14,7 +14,7 @@
                     <div class="bg"></div>
                     <img src="/img/caption-resize.svg" alt="" />
                 </div>
-                <div class="mini-icon" @click="close">
+                <div class="mini-icon"  @mouseup="emit('close', 'PAYLOAD')">
                     <div class="bg"></div>
                     <img src="/img/caption-close.svg" alt="" />
                 </div>
@@ -23,6 +23,7 @@
         <div class="w">
             <slot />
         </div>
+        <div class="rezise" @mousedown="resized"></div>
         <div class="background">
             <div class="linear-white"></div>
         </div>
@@ -31,7 +32,15 @@
 
 <script lang="ts" setup>
 import { IziBaiz, R } from "izibaiz";
+
+const props = defineProps<{
+    iconUrl: string;
+    label: string;
+}>();
+
 const modal = ref<HTMLDivElement | null>(null);
+const tabBar = ref<HTMLDivElement | null>(null);
+const rezise = ref<HTMLDivElement | null>(null);
 
 const minimizing = ref(false);
 const resizing = ref(false);
@@ -42,13 +51,15 @@ const initialModalPosition = ref({
     pos3: 0,
     pos4: 0,
 });
+const initialModalRect = ref({
+    width: 0,
+    height: 0,
+});
 
-function close(e: MouseEvent) {
-    e.preventDefault();
-    if (modal.value) {
-        modal.value.classList.remove("visible");
-    }
-}
+
+const emit = defineEmits<{
+    (event: 'close', payload: string): void;
+}>()
 
 function reopen(e: MouseEvent) {
     e.preventDefault();
@@ -147,6 +158,33 @@ function resize(e: MouseEvent) {
     }
 }
 
+function resized(e:MouseEvent){
+    e.preventDefault();
+    if (modal.value) {
+        initialModalRect.value.width = modal.value.offsetWidth;
+        initialModalRect.value.height = modal.value.offsetHeight;
+    }
+
+    document.onmouseup = closeResize;
+    document.onmousemove = elementDragResize;
+}
+
+
+function elementDragResize(e: MouseEvent) {
+    e.preventDefault();
+    
+    if (modal.value) {
+        modal.value.style.width = e.clientX + 3 - modal.value.offsetLeft + "px";
+        modal.value.style.height = e.clientY + 3 - modal.value.offsetTop + "px";
+    }
+   
+}
+
+function closeResize() {
+    document.onmouseup = null;
+    document.onmousemove = null;
+}
+
 function onMouseDown(e: MouseEvent) {
     e.preventDefault();
     initialModalPosition.value.pos3 = e.clientX;
@@ -174,21 +212,27 @@ function elementDrag(e: MouseEvent) {
 
 function closeDragElement() {
     if (modal.value) {
-        modal.value.style.zIndex = "1";
+        modal.value.style.zIndex = "10";
     }
     document.onmouseup = null;
     document.onmousemove = null;
 }
 
 onMounted(() => {
-    if (modal.value) {
-        modal.value.onmousedown = onMouseDown;
+    if (tabBar.value) {
+        tabBar.value.onmousedown = onMouseDown;
+    }
+    if (rezise.value) {
+        rezise.value.onmousedown = resized;
     }
 });
 
 onUnmounted(() => {
-    if (modal.value) {
-        modal.value.onmousedown = null;
+    if (tabBar.value) {
+        tabBar.value.onmousedown = null;
+    }
+    if (rezise.value) {
+        rezise.value.onmousedown = null;
     }
 });
 </script>
