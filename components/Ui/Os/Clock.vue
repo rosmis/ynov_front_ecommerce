@@ -10,7 +10,7 @@ onMounted(() => {
     updateTimeValues();
 
     // update clock every 30 seconds so it doens't overcharge the browser with useless precision
-    const clockInterval = setInterval(updateTimeValues, 30000);
+    const clockInterval = setInterval(updateTimeValues, 1000);
 
     onUnmounted(() => clearInterval(clockInterval));
 });
