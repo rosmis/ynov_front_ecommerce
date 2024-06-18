@@ -1,11 +1,19 @@
 import type { Terminal } from "@xterm/xterm";
 import LocalEchoController from "local-echo";
-import { TerminalCommands, TerminalPromptKeys } from "~/types/terminalTypes";
+import { api } from "~/services/api";
+import {
+    TerminalCommands,
+    TerminalPromptKeys,
+    UserRegisterState,
+} from "~/types/terminalTypes";
 
 const terminalPromptsDict = {
     [TerminalPromptKeys.Email]: "Your email: ",
     [TerminalPromptKeys.Password]: "Your password: ",
+    [TerminalPromptKeys.ConfirmPassword]: "Confirm your password: ",
+    [TerminalPromptKeys.BadPassword]: "Passwords do not match",
     [TerminalPromptKeys.Default]: "~$ ",
+    [TerminalPromptKeys.Username]: "Your username: ",
 };
 
 const errorMessagesDict: Record<number, string> = {
@@ -24,22 +32,35 @@ export const useTerminalStore = defineStore("terminal", () => {
     } = {
         [TerminalCommands.Login]: (input: string) => loginCommand(input),
         [TerminalCommands.Logout]: (_input: string) => "TODO",
-        [TerminalCommands.Register]: (_input: string) => "TODO",
+        [TerminalCommands.Register]: (input: string) => register(input),
         [TerminalCommands.Clear]: (_input: string) => {
             terminalInstance.value?.clear();
             readLine();
         },
     };
 
-    const userCredentials = ref<{ email: string; password: string }>({
+    const userLoginCredentials = ref<{ email: string; password: string }>({
         email: "",
         password: "",
     });
+    const userRegisterCredentials = ref<{
+        email: string;
+        password: string;
+        passwordConfirmation: string;
+        username: string;
+    }>({
+        email: "",
+        password: "",
+        passwordConfirmation: "",
+        username: "",
+    });
     const selectedCommand = ref<TerminalCommands | null>(null);
+    const registerUserState = ref<UserRegisterState | null>(null);
 
     const init = (terminal: Terminal) => {
         terminal.loadAddon(localEcho);
         terminalInstance.value = terminal;
+        // terminalInstance.value.focus();
     };
 
     const readLine = (prompt?: string) => {
@@ -57,13 +78,13 @@ export const useTerminalStore = defineStore("terminal", () => {
     };
 
     const loginCommand = (input: string) => {
-        if (!!userCredentials.value.email) {
-            userCredentials.value.password = input;
+        if (!!userLoginCredentials.value.email) {
+            userLoginCredentials.value.password = input;
             return signUser();
         }
 
         if (selectedCommand.value === TerminalCommands.Login) {
-            userCredentials.value.email = input;
+            userLoginCredentials.value.email = input;
 
             return readLine(terminalPromptsDict[TerminalPromptKeys.Password]);
         }
@@ -72,15 +93,72 @@ export const useTerminalStore = defineStore("terminal", () => {
         readLine(terminalPromptsDict[TerminalPromptKeys.Email]);
     };
 
+    const register = async (input: string): Promise<void> => {
+        switch (registerUserState.value) {
+            case UserRegisterState.Username:
+                userRegisterCredentials.value.username = input;
+                registerUserState.value = UserRegisterState.Email;
+
+                return readLine(terminalPromptsDict[TerminalPromptKeys.Email]);
+
+            case UserRegisterState.Email:
+                if (!validateEmail(input)) {
+                    localEcho.println("Invalid email format");
+                    return readLine(
+                        terminalPromptsDict[TerminalPromptKeys.Email]
+                    );
+                }
+
+                userRegisterCredentials.value.email = input;
+                registerUserState.value = UserRegisterState.Password;
+
+                return await register(userRegisterCredentials.value.email);
+
+            case UserRegisterState.Password:
+                terminalInstance.value?.writeln(
+                    terminalPromptsDict[TerminalPromptKeys.Password]
+                );
+
+                await silentReadLine(registerUserState.value);
+
+                registerUserState.value = UserRegisterState.ConfirmPassword;
+
+                return await register(userRegisterCredentials.value.password);
+
+            case UserRegisterState.ConfirmPassword:
+                terminalInstance.value?.writeln(
+                    terminalPromptsDict[TerminalPromptKeys.ConfirmPassword]
+                );
+
+                await silentReadLine(registerUserState.value);
+
+                const isPasswordValid = await checkPasswordValidity();
+
+                if (!isPasswordValid) {
+                    return await register(
+                        userRegisterCredentials.value.password
+                    );
+                }
+
+                registerUserState.value = UserRegisterState.Registering;
+                return registerUser();
+
+            default:
+                selectedCommand.value = TerminalCommands.Register;
+                registerUserState.value = UserRegisterState.Username;
+                return readLine(terminalPromptsDict[TerminalPromptKeys.Username]);
+        }
+    };
+
     const signUser = async () => {
         const reset = () => {
             selectedCommand.value = null;
-            userCredentials.value = { email: "", password: "" };
+            userLoginCredentials.value = { email: "", password: "" };
             readLine();
         };
 
         try {
-            await login(userCredentials.value);
+            await login(userLoginCredentials.value);
             localEcho.println("User signed in successfully");
 
             reset();
@@ -92,6 +170,92 @@ export const useTerminalStore = defineStore("terminal", () => {
 
             reset();
         }
+    };
+
+    const registerUser = async () => {
+        const reset = () => {
+            selectedCommand.value = null;
+            userRegisterCredentials.value = {
+                email: "",
+                password: "",
+                passwordConfirmation: "",
+                username: "",
+            };
+            readLine();
+        };
+
+        localEcho.println("Creating user...");
+
+        try {
+            await api.get("sanctum/csrf-cookie");
+
+            await api.post("register", {
+                email: userRegisterCredentials.value.email,
+                password: userRegisterCredentials.value.password,
+                name: userRegisterCredentials.value.username,
+            });
+
+            localEcho.println("User registered successfully, please sign in");
+
+            reset();
+        } catch (error: any) {
+            localEcho.println(
+                errorMessagesDict[error.response.status] ??
+                    "An error occurred, try again"
+            );
+            console.error(error.response);
+
+            reset();
+        }
+    };
+
+    const validateEmail = (email: string) => {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        return emailRegex.test(email);
+    };
+
+    const silentReadLine = async (state: UserRegisterState) => {
+        // Create a promise that resolves when the Enter key is pressed
+        const enterKeyPressed = new Promise<void>((resolve) => {
+            const passwordListener = terminalInstance.value?.onData((data) => {
+                if (state === UserRegisterState.Password) {
+                    userRegisterCredentials.value.password += data;
+                } else {
+                    userRegisterCredentials.value.passwordConfirmation += data;
+                }
+            });
+
+            terminalInstance.value?.onKey((key) => {
+                if (key.domEvent.key === "Enter") {
+                    console.log("Enter key pressed LISTENER");
+                    passwordListener?.dispose();
+                    resolve(); // Resolve the promise when Enter is pressed
+                }
+            });
+        });
+
+        await enterKeyPressed; // Wait here until the promise resolves
+    };
+
+    const checkPasswordValidity = async (): Promise<boolean> => {
+        const { password, passwordConfirmation } =
+            userRegisterCredentials.value;
+
+        if (password !== passwordConfirmation) {
+            userRegisterCredentials.value.password = "";
+            userRegisterCredentials.value.passwordConfirmation = "";
+
+            registerUserState.value = UserRegisterState.Password;
+
+            terminalInstance.value?.writeln(
+                terminalPromptsDict[TerminalPromptKeys.BadPassword]
+            );
+
+            return false;
+        }
+
+        return true;
     };
 
     return {
