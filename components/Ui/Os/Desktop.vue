@@ -8,7 +8,7 @@
         </template>
 
         <pre class="absolute top-0 right-0 text-white">
-                {{ reactiveDeskIcons }}
+                {{ openModalsState }}
         </pre>
     </div>
 </template>

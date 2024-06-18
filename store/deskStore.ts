@@ -21,17 +21,13 @@ export const useDeskStore = defineStore("desk", () => {
     };
 
     const toggleIconFocus = (id: DeskType): void => {
-        console.log("toggleIconFocus", id);
         reactiveDeskIcons.value = reactiveDeskIcons.value.map((icon) => {
             if (icon.id === id) {
-                console.log('value', !icon.isFocused)
                 return { ...icon, isFocused: !icon.isFocused };
             } else {
                 return { ...icon, isFocused: false };
             }
         });
-
-        console.log(reactiveDeskIcons.value);
     };
 
     const toggleUnfocus = (): void => {

@@ -4,7 +4,7 @@
             ref="icon"
             class="os-icon"
             :class="{ focused: icon.isFocused }"
-            @click="toggleIconFocus(icon.id)"
+            @click.stop="toggleIconFocus(icon.id)"
             @dblclick="toggleModal(icon.id)"
         >
             <figure>
@@ -21,11 +21,9 @@
 import { useDeskStore } from "~/store/deskStore";
 import type { DeskIcon } from "~/types/deskTypes";
 
-const props = defineProps<{
+defineProps<{
     icon: DeskIcon;
 }>();
-
-console.log(props.icon.isFocused);
 
 const { toggleIconFocus, toggleModal } = useDeskStore();
 </script>
