@@ -1,18 +1,23 @@
 <template>
-   <div ref="desk" class="desk" @click="unfocused" >
-        <slot />
-   </div>
+    <div ref="desk" class="desk" @click="toggleUnfocus">
+        <template
+            v-for="(icon, index) in reactiveDeskIcons"
+            :key="`icon-${index}`"
+        >
+            <UiOsIcon :icon="icon" />
+        </template>
+
+        <pre class="absolute top-0 right-0 text-white">
+                {{ reactiveDeskIcons }}
+        </pre>
+    </div>
 </template>
 
 <script lang="ts" setup>
+import { useDeskStore } from "~/store/deskStore";
 
 const desk = ref<HTMLDivElement | null>(null);
 
-function unfocused(event : any){
-    if (desk.value) {
-        desk.value.querySelectorAll('.os-icon').forEach(el=>{
-           if(event.target != el) el.classList.remove('focused')
-        })
-    }
-}
+const { toggleUnfocus } = useDeskStore();
+const { openModalsState, reactiveDeskIcons } = storeToRefs(useDeskStore());
 </script>

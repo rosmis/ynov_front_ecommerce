@@ -4,23 +4,7 @@
             <img src="/img/wallpaper-login.jpg" alt="" />
         </div>
 
-        <UiOsDesktop>
-            <template
-                v-for="(icon, index) in reactiveDeskIcons"
-                :key="`icon-${index}`"
-            >
-                <UiOsIcon
-                    :imgUrl="icon.src"
-                    :imgAlt="icon.alt"
-                    :label="icon.label"
-                    @dblclick="toggleModal(icon.id)"
-                />
-            </template>
-
-            <pre class="absolute top-0 right-0 text-white">
-                {{ openModalsState }}
-            </pre>
-        </UiOsDesktop>
+        <UiOsDesktop />
 
         <template v-if="activeModals.length">
             <template v-for="activeModal in activeModals">
@@ -51,7 +35,7 @@ import { DeskType } from "~/types/deskTypes";
 const { logout } = useSanctumAuth();
 const user = useSanctumUser();
 
-const { reactiveDeskIcons, toggleModal } = useDeskStore();
+const { toggleModal } = useDeskStore();
 const { openModalsState, activeModals } = storeToRefs(useDeskStore());
 
 const resolveComponent = (component: DeskTypeType) => {

@@ -4,6 +4,7 @@ export interface DeskIcon {
     label: string;
     src: string;
     alt: string;
+    isFocused: boolean;
 }
 
 export interface AppModal {
@@ -42,17 +43,20 @@ export const deskIcons: DeskIcon[] = [
         label: "spk_console",
         src: "/img/terminal-img.png",
         alt: "Terminal Icon",
+        isFocused: false,
     },
     {
         id: DeskType.Player,
         label: "spk_player wip GG",
         src: "/img/player-img.png",
         alt: "Player Icon",
+        isFocused: false,
     },
     {
         id: DeskType.SpkBrowser,
         label: "SPK Browser",
         src: "/img/browser-img.png",
         alt: "browser Icon",
+        isFocused: false,
     },
 ];

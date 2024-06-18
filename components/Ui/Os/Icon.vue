@@ -1,28 +1,29 @@
 <template>
     <li>
-        <button ref="icon" class="os-icon" @click="focused">
+        <button
+            ref="icon"
+            class="os-icon"
+            :class="{ focused: icon.isFocused }"
+            @click="toggleIconFocus(icon.id)"
+            @dblclick="toggleModal(icon.id)"
+        >
             <figure>
                 <picture>
-                    <img :src="imgUrl" :alt="imgAlt" />
+                    <img :src="icon.src" :alt="icon.alt" />
                 </picture>
-                <figcaption>{{ label }}</figcaption>
+                <figcaption>{{ icon.label }}</figcaption>
             </figure>
         </button>
     </li>
 </template>
 
 <script lang="ts" setup>
-    const props = defineProps<{
-        imgUrl: string;
-        imgAlt: string;
-        label: string;
-    }>();
+import { useDeskStore } from "~/store/deskStore";
+import type { DeskIcon } from "~/types/deskTypes";
 
-    const icon = ref<HTMLButtonElement | null>(null);
+defineProps<{
+    icon: DeskIcon;
+}>();
 
-    function focused(){
-        if (icon.value) {
-            icon.value.classList.add('focused');
-        }
-    }
+const { toggleIconFocus, toggleModal } = useDeskStore();
 </script>
