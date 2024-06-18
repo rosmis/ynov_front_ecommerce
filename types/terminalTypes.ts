@@ -9,4 +9,16 @@ export enum TerminalPromptKeys {
     Email = "email",
     Password = "password",
     Default = "default",
+    ConfirmPassword = "confirmPassword",
+    BadPassword = "badPassword",
+    Username = "username",
+}
+
+export enum UserRegisterState {
+    Email = "email",
+    Username = "username",
+    Password = "password",
+    ConfirmPassword = "confirmPassword",
+    OtpConfirmation = "otpConfirmation",
+    Registering = "registering",
 }
