@@ -5,7 +5,10 @@
         </div>
 
         <UiOsDesktop>
-            <template v-for="(icon, index) in reactiveDeskIcons">
+            <template
+                v-for="(icon, index) in reactiveDeskIcons"
+                :key="`icon-${index}`"
+            >
                 <UiOsIcon
                     :imgUrl="icon.src"
                     :imgAlt="icon.alt"
@@ -27,25 +30,36 @@
                     :iconUrl="activeModal.icon"
                     :label="activeModal.label"
                 >
-                    <Terminal />
+                    <component
+                        :is="resolveComponent(activeModal.id)"
+                        :modal-type="activeModal.id"
+                    />
                 </UiOsModal>
             </template>
         </template>
-
-        <!-- <UiAppIframe
-                iframeUrl="https://www.youtube.com/embed/jGG0Irbr2wY?si=JYGZfUlYxis8lnp4"
-            />
-    <UiAppIframe iframeUrl="https://www.google.com/webhp?igu=1" /> -->
         <UiOsBottomBar />
     </div>
 </template>
 
 <script lang="ts" setup>
+import Terminal from "~/components/Terminal.vue";
+import Iframe from "~/components/Ui/App/Iframe.vue";
 import { useDeskStore } from "~/store/deskStore";
+import type { DeskType as DeskTypeType } from "~/types/deskTypes";
+import { DeskType } from "~/types/deskTypes";
 
 const { logout } = useSanctumAuth();
 const user = useSanctumUser();
 
 const { reactiveDeskIcons, toggleModal } = useDeskStore();
 const { openModalsState, activeModals } = storeToRefs(useDeskStore());
+
+const resolveComponent = (component: DeskTypeType) => {
+    switch (component) {
+        case DeskType.Terminal:
+            return Terminal;
+        default:
+            return Iframe;
+    }
+};
 </script>
