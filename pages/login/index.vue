@@ -33,7 +33,12 @@
             @click="openModal"
         />
 
-        <UiOsModal :class="{ visible: isModalVisible }">
+        <UiOsModal
+            :class="{ visible: isModalVisible }"
+            iconUrl="/img/terminal-img-icon.png"
+            label="spk_console"
+            @close="openModal"
+        >
             <Terminal />
         </UiOsModal>
     </div>

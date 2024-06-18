@@ -3,86 +3,49 @@
         <div class="background-img">
             <img src="/img/wallpaper-login.jpg" alt="" />
         </div>
-        <!-- <p>Authenticated</p>
-        <pre v-if="user">
-            {{ user }}
-        </pre>
-        <button
-            @click="logout"
-            class="button-primary"
-            type="button"
-        >
-            Log out
-        </button> -->
-        <UiOsDesktop>
-            <UiOsIcon
-                imgUrl="/img/terminal-img.png"
-                imgAlt="Terminal Icon"
-                label="spk_console"
-                data-modal="term"
-                @dblclick="toggleModal('terminal')"
-            />
-            <UiOsIcon
-                imgUrl="/img/player-img.png"
-                imgAlt="Player Icon"
-                label="spk_player wip GG"
-                data-modal="player"
-                @dblclick="toggleModal('player')"
-            />
-            <UiOsIcon
-                imgUrl="/img/browser-img.png"*
-                imgAlt="browser Icon"
-                label="spk_browser"
-                data-modal="browser"
-                @dblclick="toggleModal('browser')"
-            />
-        </UiOsDesktop>
-       
 
-        <UiOsModal 
-            :class="{ visible: modalsVisible.terminal }" 
-            @close="toggleModal('terminal')"  
-            iconUrl="/img/terminal-img-icon.png",
-            label="spk_console">
-            <Terminal />
-        </UiOsModal>
-        <UiOsModal 
-            :class="{ visible: modalsVisible.player }" 
-            @close="toggleModal('player')"
-            iconUrl="/img/player-img.png",
-            label="spk_player wip GG">
-            <UiAppIframe
+        <UiOsDesktop>
+            <template v-for="(icon, index) in reactiveDeskIcons">
+                <UiOsIcon
+                    :imgUrl="icon.src"
+                    :imgAlt="icon.alt"
+                    :label="icon.label"
+                    @dblclick="toggleModal(icon.id)"
+                />
+            </template>
+
+            <pre class="absolute top-0 right-0 text-white">
+                {{ openModalsState }}
+            </pre>
+        </UiOsDesktop>
+
+        <template v-if="activeModals.length">
+            <template v-for="activeModal in activeModals">
+                <UiOsModal
+                    @close="toggleModal(activeModal.id)"
+                    :class="{ visible: openModalsState[activeModal.id] }"
+                    :iconUrl="activeModal.icon"
+                    :label="activeModal.label"
+                >
+                    <Terminal />
+                </UiOsModal>
+            </template>
+        </template>
+
+        <!-- <UiAppIframe
                 iframeUrl="https://www.youtube.com/embed/jGG0Irbr2wY?si=JYGZfUlYxis8lnp4"
             />
-        </UiOsModal>
-        <UiOsModal 
-            :class="{ visible: modalsVisible.browser }" 
-            @close="toggleModal('browser')"
-            iconUrl="/img/browser-img.png",
-            label="spk_browser">
-            <UiAppIframe
-                iframeUrl="https://www.google.com/webhp?igu=1"
-            />
-        </UiOsModal>
-        
+    <UiAppIframe iframeUrl="https://www.google.com/webhp?igu=1" /> -->
         <UiOsBottomBar />
     </div>
 </template>
 
 <script lang="ts" setup>
+import { useDeskStore } from "~/store/deskStore";
+
 const { logout } = useSanctumAuth();
 const user = useSanctumUser();
 
-
-
-const modalsVisible = ref({
-    terminal: false,
-    player: false,
-    browser: false
-});
-
-function toggleModal(modalId: string) {
-    // Changez la visibilité de la modal spécifique
-    modalsVisible.value[modalId] = !modalsVisible.value[modalId];
-}
+const { reactiveDeskIcons, toggleModal } = useDeskStore();
+const { openModalsState, activeModals } = storeToRefs(useDeskStore());
 </script>
