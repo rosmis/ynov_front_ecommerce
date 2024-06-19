@@ -1,6 +1,6 @@
 .login__page{
     @extend %cover;
-    @extend %center ;
+    @extend %center;
     
     .background-img{
         position: absolute;
@@ -12,11 +12,6 @@
             object-fit: cover;
         }
     }
-    
-    .os-icon[data-modal="term"]{
-        bottom: 30px;
-        right: 30px;
-    }
     form.form{
         position: absolute;
         bottom: 30px;
@@ -24,5 +19,19 @@
             margin-top: 1.5rem;
             margin-bottom: 30px;
         }
+    }
+    .desk{
+        grid-auto-flow: column;
+        height: calc(100% - 40px);
+        overflow: visible;
+        padding-bottom: 21px;
+
+        contain: strict;
+        display: grid;
+        gap: 28px 1px;
+        grid-template-columns: repeat(auto-fill, 100px);
+        grid-template-rows: repeat(auto-fill, 95px);
+        padding: 5px 0px;
+        place-content: flex-start;
     }
 }

@@ -25,15 +25,22 @@
                 @keydown.esc="logout"
             />
         </form>
-        <UiOsIcon
-            imgUrl="/img/terminal-img.png"
-            imgAlt="Terminal Icon"
-            label="spk_console"
-            data-modal="term"
-            @click="openModal"
-        />
+        <UiOsDesktop>
+            <UiOsIcon
+                imgUrl="/img/terminal-img.png"
+                imgAlt="Terminal Icon"
+                label="spk_console"
+                data-modal="term"
+                @dblclick="toggleModal('terminal')"
+            />
+        </UiOsDesktop>
+        
 
-        <UiOsModal :class="{ visible: isModalVisible }">
+        <UiOsModal 
+            :class="{ visible: modalsVisible.terminal }" 
+            @close="toggleModal('terminal')"  
+            iconUrl="/img/terminal-img-icon.png",
+            label="spk_console">
             <Terminal />
         </UiOsModal>
     </div>
@@ -47,13 +54,13 @@ const credentials = ref({
     email: "test@example.com",
     password: "password",
 });
-const isModalVisible = ref(false);
 
-function openModal() {
-    if (!isModalVisible.value) {
-        return (isModalVisible.value = true);
-    }
+const modalsVisible = ref({
+    terminal: false,
+});
 
-    isModalVisible.value = false;
+function toggleModal(modalId: string) {
+    // Changez la visibilité de la modal spécifique
+    modalsVisible.value[modalId] = !modalsVisible.value[modalId];
 }
 </script>
