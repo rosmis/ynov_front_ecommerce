@@ -26,17 +26,18 @@
             />
         </form>
 
-        <!-- <UiOsIcon
+        <UiOsIcon
             :icon="
-                reactiveDeskIcons.find((icon) => icon.id === DeskType.Terminal)
+                reactiveDeskIcons.find((icon) => icon.id === DeskType.Terminal)!
             "
-        /> -->
+        />
 
         <UiOsModal
-            :class="{ visible: true }"
+            v-if="isTerminalModalOpened"
+            :class="{ visible: isTerminalModalOpened }"
             iconUrl="/img/terminal-img-icon.png"
             label="spk_console"
-            @close="openModal"
+            @close="toggleModal(DeskType.Terminal)"
         >
             <Terminal :modalType="DeskType.Terminal" />
         </UiOsModal>
@@ -54,15 +55,11 @@ const credentials = ref({
     email: "test@example.com",
     password: "password",
 });
-const isModalVisible = ref(false);
 
-const { reactiveDeskIcons } = storeToRefs(useDeskStore());
+const { reactiveDeskIcons, activeModals } = storeToRefs(useDeskStore());
+const { toggleModal } = useDeskStore();
 
-function openModal() {
-    if (!isModalVisible.value) {
-        return (isModalVisible.value = true);
-    }
-
-    isModalVisible.value = false;
-}
+const isTerminalModalOpened = computed(
+    () => !!activeModals.value.find((modal) => modal.id === DeskType.Terminal)
+);
 </script>
