@@ -25,28 +25,28 @@
                 @keydown.esc="logout"
             />
         </form>
-        <UiOsDesktop>
-            <UiOsIcon
-                imgUrl="/img/terminal-img.png"
-                imgAlt="Terminal Icon"
-                label="spk_console"
-                data-modal="term"
-                @dblclick="toggleModal('terminal')"
-            />
-        </UiOsDesktop>
-        
 
-        <UiOsModal 
-            :class="{ visible: modalsVisible.terminal }" 
-            @close="toggleModal('terminal')"  
-            iconUrl="/img/terminal-img-icon.png",
-            label="spk_console">
-            <Terminal />
+        <UiOsIcon
+            :icon="
+                reactiveDeskIcons.find((icon) => icon.id === DeskType.Terminal)!
+            "
+        />
+
+        <UiOsModal
+            v-if="!!activeTerminalModal"
+            :class="{ visible: !!activeTerminalModal }"
+            :modal="activeTerminalModal"
+            @close="toggleModal(DeskType.Terminal)"
+        >
+            <Terminal :modalType="DeskType.Terminal" />
         </UiOsModal>
     </div>
 </template>
 
 <script lang="ts" setup>
+import { useDeskStore } from "~/store/deskStore";
+import { DeskType, type AppModal } from "~/types/deskTypes";
+
 const { login, logout } = useSanctumAuth();
 const user = useSanctumUser();
 
@@ -55,12 +55,10 @@ const credentials = ref({
     password: "password",
 });
 
-const modalsVisible = ref({
-    terminal: false,
-});
+const { reactiveDeskIcons, activeModals } = storeToRefs(useDeskStore());
+const { toggleModal } = useDeskStore();
 
-function toggleModal(modalId: string) {
-    // Changez la visibilité de la modal spécifique
-    modalsVisible.value[modalId] = !modalsVisible.value[modalId];
-}
+const activeTerminalModal = computed(() =>
+    activeModals.value.find((modal) => modal.id === DeskType.Terminal)
+);
 </script>

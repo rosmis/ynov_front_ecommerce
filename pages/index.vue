@@ -3,86 +3,46 @@
         <div class="background-img">
             <img src="/img/wallpaper-login.jpg" alt="" />
         </div>
-        <!-- <p>Authenticated</p>
-        <pre v-if="user">
-            {{ user }}
-        </pre>
-        <button
-            @click="logout"
-            class="button-primary"
-            type="button"
-        >
-            Log out
-        </button> -->
-        <UiOsDesktop>
-            <UiOsIcon
-                imgUrl="/img/terminal-img.png"
-                imgAlt="Terminal Icon"
-                label="spk_console"
-                data-modal="term"
-                @dblclick="toggleModal('terminal')"
-            />
-            <UiOsIcon
-                imgUrl="/img/player-img.png"
-                imgAlt="Player Icon"
-                label="spk_player wip GG"
-                data-modal="player"
-                @dblclick="toggleModal('player')"
-            />
-            <UiOsIcon
-                imgUrl="/img/browser-img.png"*
-                imgAlt="browser Icon"
-                label="spk_browser"
-                data-modal="browser"
-                @dblclick="toggleModal('browser')"
-            />
-        </UiOsDesktop>
-       
 
-        <UiOsModal 
-            :class="{ visible: modalsVisible.terminal }" 
-            @close="toggleModal('terminal')"  
-            iconUrl="/img/terminal-img-icon.png",
-            label="spk_console">
-            <Terminal />
-        </UiOsModal>
-        <UiOsModal 
-            :class="{ visible: modalsVisible.player }" 
-            @close="toggleModal('player')"
-            iconUrl="/img/player-img.png",
-            label="spk_player wip GG">
-            <UiAppIframe
-                iframeUrl="https://www.youtube.com/embed/jGG0Irbr2wY?si=JYGZfUlYxis8lnp4"
-            />
-        </UiOsModal>
-        <UiOsModal 
-            :class="{ visible: modalsVisible.browser }" 
-            @close="toggleModal('browser')"
-            iconUrl="/img/browser-img.png",
-            label="spk_browser">
-            <UiAppIframe
-                iframeUrl="https://www.google.com/webhp?igu=1"
-            />
-        </UiOsModal>
-        
+        <UiOsDesktop />
+
+        <template v-if="activeModals.length">
+            <template v-for="activeModal in activeModals">
+                <UiOsModal
+                    :class="{ visible: openModalsState[activeModal.id] }"
+                    :modal="activeModal"
+                    @close="toggleModal(activeModal.id)"
+                >
+                    <component
+                        :is="resolveComponent(activeModal.id)"
+                        :modal-type="activeModal.id"
+                    />
+                </UiOsModal>
+            </template>
+        </template>
         <UiOsBottomBar />
     </div>
 </template>
 
 <script lang="ts" setup>
+import Terminal from "~/components/Terminal.vue";
+import Iframe from "~/components/Ui/App/Iframe.vue";
+import { useDeskStore } from "~/store/deskStore";
+import type { DeskType as DeskTypeType } from "~/types/deskTypes";
+import { DeskType } from "~/types/deskTypes";
+
 const { logout } = useSanctumAuth();
 const user = useSanctumUser();
 
+const { toggleModal } = useDeskStore();
+const { openModalsState, activeModals } = storeToRefs(useDeskStore());
 
-
-const modalsVisible = ref({
-    terminal: false,
-    player: false,
-    browser: false
-});
-
-function toggleModal(modalId: string) {
-    // Changez la visibilité de la modal spécifique
-    modalsVisible.value[modalId] = !modalsVisible.value[modalId];
-}
+const resolveComponent = (component: DeskTypeType) => {
+    switch (component) {
+        case DeskType.Terminal:
+            return Terminal;
+        default:
+            return Iframe;
+    }
+};
 </script>
