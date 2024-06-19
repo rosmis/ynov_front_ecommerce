@@ -33,10 +33,9 @@
         />
 
         <UiOsModal
-            v-if="isTerminalModalOpened"
-            :class="{ visible: isTerminalModalOpened }"
-            iconUrl="/img/terminal-img-icon.png"
-            label="spk_console"
+            v-if="!!activeTerminalModal"
+            :class="{ visible: !!activeTerminalModal }"
+            :modal="activeTerminalModal"
             @close="toggleModal(DeskType.Terminal)"
         >
             <Terminal :modalType="DeskType.Terminal" />
@@ -46,7 +45,7 @@
 
 <script lang="ts" setup>
 import { useDeskStore } from "~/store/deskStore";
-import { DeskType } from "~/types/deskTypes";
+import { DeskType, type AppModal } from "~/types/deskTypes";
 
 const { login, logout } = useSanctumAuth();
 const user = useSanctumUser();
@@ -59,7 +58,7 @@ const credentials = ref({
 const { reactiveDeskIcons, activeModals } = storeToRefs(useDeskStore());
 const { toggleModal } = useDeskStore();
 
-const isTerminalModalOpened = computed(
-    () => !!activeModals.value.find((modal) => modal.id === DeskType.Terminal)
+const activeTerminalModal = computed(() =>
+    activeModals.value.find((modal) => modal.id === DeskType.Terminal)
 );
 </script>

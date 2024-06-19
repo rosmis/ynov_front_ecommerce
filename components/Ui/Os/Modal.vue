@@ -1,9 +1,14 @@
 <template>
-    <div ref="modal" class="os-modal">
-        <div  ref="tabBar" class="tab-bar" @mousedown="onMouseDown" @click="reopen">
+    <div ref="modalRef" class="os-modal">
+        <div
+            ref="tabBar"
+            class="tab-bar"
+            @mousedown="onMouseDown"
+            @click="reopen"
+        >
             <div class="icon">
-                <img :src="iconUrl" alt="" />
-                <span class="text__glitched">{{ label }}</span>
+                <img :src="modal.icon" alt="" />
+                <span class="text__glitched">{{ modal.label }}</span>
             </div>
             <div class="action-tab">
                 <div class="mini-icon" @click="minimize">
@@ -14,7 +19,7 @@
                     <div class="bg"></div>
                     <img src="/img/caption-resize.svg" alt="" />
                 </div>
-                <div class="mini-icon"  @mouseup="emit('close', 'PAYLOAD')">
+                <div class="mini-icon" @mouseup="emit('close', 'PAYLOAD')">
                     <div class="bg"></div>
                     <img src="/img/caption-close.svg" alt="" />
                 </div>
@@ -32,13 +37,13 @@
 
 <script lang="ts" setup>
 import { IziBaiz, R } from "izibaiz";
+import type { AppModal } from "~/types/deskTypes";
 
-const props = defineProps<{
-    iconUrl: string;
-    label: string;
+defineProps<{
+    modal: AppModal;
 }>();
 
-const modal = ref<HTMLDivElement | null>(null);
+const modalRef = ref<HTMLDivElement | null>(null);
 const tabBar = ref<HTMLDivElement | null>(null);
 const rezise = ref<HTMLDivElement | null>(null);
 
@@ -56,17 +61,16 @@ const initialModalRect = ref({
     height: 0,
 });
 
-
 const emit = defineEmits<{
-    (event: 'close', payload: string): void;
-}>()
+    (event: "close", payload: string): void;
+}>();
 
 function reopen(e: MouseEvent) {
     e.preventDefault();
 
-    if (minimizing.value && modal.value) {
+    if (minimizing.value && modalRef.value) {
         new IziBaiz().fromTo(
-            modal.value,
+            modalRef.value,
             {
                 width: 100,
                 height: 50,
@@ -90,14 +94,14 @@ function reopen(e: MouseEvent) {
 
 function minimize(e: MouseEvent) {
     e.preventDefault();
-    if (modal.value) {
+    if (modalRef.value) {
         new IziBaiz().fromTo(
-            modal.value,
+            modalRef.value,
             {
-                width: modal.value.getBoundingClientRect().width,
-                height: modal.value.getBoundingClientRect().height,
-                top: modal.value.getBoundingClientRect().top,
-                left: modal.value.getBoundingClientRect().left,
+                width: modalRef.value.getBoundingClientRect().width,
+                height: modalRef.value.getBoundingClientRect().height,
+                top: modalRef.value.getBoundingClientRect().top,
+                left: modalRef.value.getBoundingClientRect().left,
             },
             {
                 width: 100,
@@ -115,10 +119,10 @@ function minimize(e: MouseEvent) {
 }
 function resize(e: MouseEvent) {
     e.preventDefault();
-    if (modal.value) {
+    if (modalRef.value) {
         if (resizing.value) {
             new IziBaiz().fromTo(
-                modal.value,
+                modalRef.value,
                 {
                     width: window.innerWidth,
                     height: window.innerHeight - 40,
@@ -138,12 +142,12 @@ function resize(e: MouseEvent) {
         } else {
             resizing.value = true;
             new IziBaiz().fromTo(
-                modal.value,
+                modalRef.value,
                 {
-                    width: modal.value.getBoundingClientRect().width,
-                    height: modal.value.getBoundingClientRect().height,
-                    top: modal.value.getBoundingClientRect().top,
-                    left: modal.value.getBoundingClientRect().left,
+                    width: modalRef.value.getBoundingClientRect().width,
+                    height: modalRef.value.getBoundingClientRect().height,
+                    top: modalRef.value.getBoundingClientRect().top,
+                    left: modalRef.value.getBoundingClientRect().left,
                 },
                 {
                     width: window.innerWidth,
@@ -158,26 +162,24 @@ function resize(e: MouseEvent) {
     }
 }
 
-function resized(e:MouseEvent){
+function resized(e: MouseEvent) {
     e.preventDefault();
-    if (modal.value) {
-        initialModalRect.value.width = modal.value.offsetWidth;
-        initialModalRect.value.height = modal.value.offsetHeight;
+    if (modalRef.value) {
+        initialModalRect.value.width = modalRef.value.offsetWidth;
+        initialModalRect.value.height = modalRef.value.offsetHeight;
     }
 
     document.onmouseup = closeResize;
     document.onmousemove = elementDragResize;
 }
 
-
 function elementDragResize(e: MouseEvent) {
     e.preventDefault();
-    
-    if (modal.value) {
-        modal.value.style.width = e.clientX + 3 - modal.value.offsetLeft + "px";
-        modal.value.style.height = e.clientY + 3 - modal.value.offsetTop + "px";
+
+    if (modalRef.value) {
+        modalRef.value.style.width = e.clientX + 3 - modalRef.value.offsetLeft + "px";
+        modalRef.value.style.height = e.clientY + 3 - modalRef.value.offsetTop + "px";
     }
-   
 }
 
 function closeResize() {
@@ -189,8 +191,8 @@ function onMouseDown(e: MouseEvent) {
     e.preventDefault();
     initialModalPosition.value.pos3 = e.clientX;
     initialModalPosition.value.pos4 = e.clientY;
-    if (modal.value) {
-        modal.value.style.zIndex = "10000";
+    if (modalRef.value) {
+        modalRef.value.style.zIndex = "10000";
     }
     document.onmouseup = closeDragElement;
     document.onmousemove = elementDrag;
@@ -204,15 +206,15 @@ function elementDrag(e: MouseEvent) {
     initialModalPosition.value.pos2 = pos4 - e.clientY;
     initialModalPosition.value.pos3 = e.clientX;
     initialModalPosition.value.pos4 = e.clientY;
-    if (modal.value) {
-        modal.value.style.top = modal.value.offsetTop - pos2 + "px";
-        modal.value.style.left = modal.value.offsetLeft - pos1 + "px";
+    if (modalRef.value) {
+        modalRef.value.style.top = modalRef.value.offsetTop - pos2 + "px";
+        modalRef.value.style.left = modalRef.value.offsetLeft - pos1 + "px";
     }
 }
 
 function closeDragElement() {
-    if (modal.value) {
-        modal.value.style.zIndex = "10";
+    if (modalRef.value) {
+        modalRef.value.style.zIndex = "10";
     }
     document.onmouseup = null;
     document.onmousemove = null;

@@ -9,10 +9,9 @@
         <template v-if="activeModals.length">
             <template v-for="activeModal in activeModals">
                 <UiOsModal
-                    @close="toggleModal(activeModal.id)"
                     :class="{ visible: openModalsState[activeModal.id] }"
-                    :iconUrl="activeModal.icon"
-                    :label="activeModal.label"
+                    :modal="activeModal"
+                    @close="toggleModal(activeModal.id)"
                 >
                     <component
                         :is="resolveComponent(activeModal.id)"
