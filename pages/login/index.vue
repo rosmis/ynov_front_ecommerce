@@ -1,62 +1,52 @@
 <template>
-    <div class="flex justify-center items-center flex-col h-screen">
+    <div class="login__page">
+        <div class="background-img">
+            <img src="/img/wallpaper-login.jpg" alt="" />
+        </div>
         <pre v-if="user">
             {{ user }}
         </pre>
-        <form class="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4">
-            <div class="mb-4">
-                <label
-                    class="block text-gray-700 text-sm font-bold mb-2"
-                    for="email"
-                >
-                    email
-                </label>
-                <input
-                    v-model="credentials.email"
-                    class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
-                    id="email"
-                    type="text"
-                    placeholder="Enter your email"
-                />
-            </div>
-            <div class="mb-6">
-                <label
-                    class="block text-gray-700 text-sm font-bold mb-2"
-                    for="password"
-                >
-                    Password
-                </label>
-                <input
-                    v-model="credentials.password"
-                    class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
-                    id="password"
-                    type="password"
-                    placeholder="Enter your password"
-                />
-            </div>
-            <div class="flex items-center justify-between">
-                <button
-                    @click="login(credentials)"
-                    class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
-                    type="button"
-                >
-                    Sign In
-                </button>
-                <button
-                    @click="logout"
-                    class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
-                    type="button"
-                >
-                    Log out
-                </button>
-            </div>
+        <form class="form">
+            <UiFormsInput
+                v-model="credentials.email"
+                label="email"
+                placeholder="login"
+                type="email"
+                @keydown.enter="login(credentials)"
+                @keydown.esc="logout"
+            />
+
+            <UiFormsInput
+                v-model="credentials.password"
+                label="password"
+                placeholder="password"
+                type="password"
+                @keydown.enter="login(credentials)"
+                @keydown.esc="logout"
+            />
         </form>
 
-        <Terminal />
+        <UiOsIcon
+            :icon="
+                reactiveDeskIcons.find((icon) => icon.id === DeskType.Terminal)!
+            "
+        />
+
+        <UiOsModal
+            v-if="!!activeTerminalModal"
+            :class="{ visible: !!activeTerminalModal }"
+            :modal="activeTerminalModal"
+            @close="toggleModal(DeskType.Terminal)"
+        >
+            <Terminal :modalType="DeskType.Terminal" />
+        </UiOsModal>
     </div>
 </template>
 
 <script lang="ts" setup>
+import { useDeskStore } from "~/store/deskStore";
+import { DeskType, type AppModal } from "~/types/deskTypes";
+
 const { login, logout } = useSanctumAuth();
 const user = useSanctumUser();
 
@@ -64,4 +54,11 @@ const credentials = ref({
     email: "test@example.com",
     password: "password",
 });
+
+const { reactiveDeskIcons, activeModals } = storeToRefs(useDeskStore());
+const { toggleModal } = useDeskStore();
+
+const activeTerminalModal = computed(() =>
+    activeModals.value.find((modal) => modal.id === DeskType.Terminal)
+);
 </script>

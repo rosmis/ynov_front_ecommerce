@@ -1,20 +1,48 @@
 <template>
-    <div class="flex justify-center flex-col items-center h-screen">
-        <p>Authenticated</p>
-        <pre v-if="user">
-            {{ user }}
-        </pre>
-        <button
-            @click="logout"
-            class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
-            type="button"
-        >
-            Log out
-        </button>
+    <div class="desktop__page">
+        <div class="background-img">
+            <img src="/img/wallpaper-login.jpg" alt="" />
+        </div>
+
+        <UiOsDesktop />
+
+        <template v-if="activeModals.length">
+            <template v-for="activeModal in activeModals">
+                <UiOsModal
+                    :class="{ visible: openModalsState[activeModal.id] }"
+                    :modal="activeModal"
+                    @close="toggleModal(activeModal.id)"
+                >
+                    <component
+                        :is="resolveComponent(activeModal.id)"
+                        :modal-type="activeModal.id"
+                    />
+                </UiOsModal>
+            </template>
+        </template>
+        <UiOsBottomBar />
     </div>
 </template>
 
 <script lang="ts" setup>
+import Terminal from "~/components/Terminal.vue";
+import Iframe from "~/components/Ui/App/Iframe.vue";
+import { useDeskStore } from "~/store/deskStore";
+import type { DeskType as DeskTypeType } from "~/types/deskTypes";
+import { DeskType } from "~/types/deskTypes";
+
 const { logout } = useSanctumAuth();
 const user = useSanctumUser();
+
+const { toggleModal } = useDeskStore();
+const { openModalsState, activeModals } = storeToRefs(useDeskStore());
+
+const resolveComponent = (component: DeskTypeType) => {
+    switch (component) {
+        case DeskType.Terminal:
+            return Terminal;
+        default:
+            return Iframe;
+    }
+};
 </script>
