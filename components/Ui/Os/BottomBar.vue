@@ -5,6 +5,7 @@
                 <img src="/img/icon-start.png" alt="" />
             </div>
         </div>
+        <UiOsStartMenu/>
         <div class="info">
             <div class="location">
                 <img src="/img/icon-language.png" alt="" />
@@ -25,7 +26,7 @@ const { logout } = useSanctumAuth();
 
 onMounted(() => {
     if (start.value) {
-        start.value.onclick = logout;
+        start.value.onclick = openmenu;
     }
 });
 </script>
