@@ -27,6 +27,7 @@
 <script lang="ts" setup>
 import Terminal from "~/components/Terminal.vue";
 import Iframe from "~/components/Ui/App/Iframe.vue";
+import Shop from "~/components/Ui/App/Shop.vue";
 import { useDeskStore } from "~/store/deskStore";
 import type { DeskType as DeskTypeType } from "~/types/deskTypes";
 import { DeskType } from "~/types/deskTypes";
@@ -41,6 +42,8 @@ const resolveComponent = (component: DeskTypeType) => {
     switch (component) {
         case DeskType.Terminal:
             return Terminal;
+        case DeskType.Shop:
+            return Shop;
         default:
             return Iframe;
     }

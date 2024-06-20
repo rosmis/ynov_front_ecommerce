@@ -1,7 +1,7 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
     devtools: { enabled: true },
-    css: ['~/assets/scss/index.scss'],
+    css: ["~/assets/scss/index.scss"],
 
     postcss: {
         plugins: {
@@ -21,6 +21,12 @@ export default defineNuxtConfig({
         },
         globalMiddleware: {
             enabled: true,
+        },
+    },
+
+    runtimeConfig: {
+        public: {
+            apiBase: process.env.API_BASE || "http://localhost:80",
         },
     },
 });
