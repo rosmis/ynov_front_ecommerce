@@ -26,7 +26,7 @@ const { logout } = useSanctumAuth();
 
 onMounted(() => {
     if (start.value) {
-        start.value.onclick = openmenu;
+        start.value.onclick = logout;
     }
 });
 </script>
