@@ -1,15 +1,15 @@
 <template>
     <div class="os-start-menu">
-        <div class="profil">Simulacres</div>
+        <div class="profil" v-if="user">{{ user.name }}</div>
         <div class="nav">
             <div class="navigation">
                 <div class="items">
-                    <div class="item">
+                    <div class="item" @mouseenter="toggleComputer">
                         <img src="/img/computeur-img.png" alt="">
                         <span class="label">computer</span>
                         <div class="arrow"></div>
                     </div>
-                    <div class="item">
+                    <div class="item" @mouseenter="togglePrograms" @mouseleave="togglePrograms">
                         <img src="/img/programs-img.png" alt="">
                         <span class="label">programs</span>
                         <div class="arrow"></div>
@@ -24,7 +24,7 @@
                             <figcaption>restart</figcaption>
                         </figure>
                     </button>
-                    <button class="button-secondary">
+                    <button class="button-secondary" ref="shutdown">
                         <figure>
                             <picture>
                                 <img src="/img/icon-shutdown.svg"/>
@@ -34,8 +34,8 @@
                     </button>
                 </div>
             </div>
-            <div class="navigation_render">
-                <div class="programs">
+            <div class="navigation_render" ref="navigation_render">
+                <div class="programs" ref="programs">
                     <template
                             v-for="(icon, index) in reactiveDeskIcons"
                             :key="`icon-${index}`"
@@ -50,5 +50,34 @@
 
 <script lang="ts" setup>
 import { useDeskStore } from "~/store/deskStore";
+const user = useSanctumUser();
+const shutdown = ref<HTMLButtonElement | null>(null);
+const { logout } = useSanctumAuth();
 const { openModalsState, reactiveDeskIcons } = storeToRefs(useDeskStore());
+const programs = ref<HTMLDivElement | null>(null);
+const navigation_render = ref<HTMLDivElement | null>(null);
+
+let programsIsActive = false
+
+function togglePrograms(event: MouseEvent){
+    if(programsIsActive && navigation_render.value.contains(event.target as Node)){
+        console.log(!navigation_render.value.contains(event.target as Node));
+        
+        programsIsActive = false
+        programs.value.style.display = 'none'
+    }else{
+        programsIsActive = true
+        programs.value.style.display = 'block'
+    }
+}
+function toggleComputer(){
+
+}
+
+
+onMounted(() => {
+    if (shutdown.value) {
+        shutdown.value.onclick = logout;
+    }
+});
 </script>

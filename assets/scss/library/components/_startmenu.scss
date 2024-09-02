@@ -13,15 +13,20 @@
     background-clip: padding-box;
     border: solid 1px transparent;
     border-bottom: solid 0px transparent;
-    &:before {
-        content: '';
-        position: absolute;
-        top: 0; right: 0; bottom: 0; left: 0;
-        z-index: -1;
-        margin: -1px -1px -0px -1px;
-        border-radius: inherit;
-        background: $linear-start-stroke-silver;
-    }
+
+    opacity: 0;
+    transform: translateY(50%);
+    pointer-events: none;
+    z-index: -1;
+    // &:before {
+    //     content: '';
+    //     position: absolute;
+    //     top: 0; right: 0; bottom: 0; left: 0;
+    //     z-index: -1;
+    //     margin: -1px -1px -0px -1px;
+    //     border-radius: inherit;
+    //     background: $linear-start-stroke-silver;
+    // }
     .profil{
         @extend %OVERLINE;
         height: 25px;
@@ -46,6 +51,7 @@
             .items{
                 display: flex;
                 flex-direction: column;
+                cursor: pointer;
                 .item{
                     @extend %DESC-12;
                     position: relative;
@@ -89,8 +95,12 @@
         .navigation_render{
             background: $linear-start-menu-black;
             height: 100%;
-            width: calc(50% - 5px);
+            width: calc(50% + 5px);
             box-shadow: inset 0px 0px 10px 7px rgba(0,0,0,0.25);
+            .programs{
+                display: none;
+            }
         }
     }
 }
+

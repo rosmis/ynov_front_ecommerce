@@ -5,6 +5,7 @@
             class="tab-bar"
             @mousedown="onMouseDown"
             @click="reopen"
+            @dblclick="resize"
         >
             <div class="icon">
                 <img :src="modal.icon" alt="" />
