@@ -177,8 +177,10 @@ function elementDragResize(e: MouseEvent) {
     e.preventDefault();
 
     if (modalRef.value) {
-        modalRef.value.style.width = e.clientX + 3 - modalRef.value.offsetLeft + "px";
-        modalRef.value.style.height = e.clientY + 3 - modalRef.value.offsetTop + "px";
+        modalRef.value.style.width =
+            e.clientX + 3 - modalRef.value.offsetLeft + "px";
+        modalRef.value.style.height =
+            e.clientY + 3 - modalRef.value.offsetTop + "px";
     }
 }
 

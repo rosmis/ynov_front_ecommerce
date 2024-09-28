@@ -1,4 +1,5 @@
-import { useCustomFetch } from "~/services/useApiFetch";
+import { api } from "~/services/api";
+import { useApi } from "~/services/useApiFetch";
 import type { Cart, Product } from "~/types/cartTypes";
 
 export const useCartStore = defineStore("cart", () => {
@@ -6,7 +7,7 @@ export const useCartStore = defineStore("cart", () => {
     const activeCart = ref<Cart | undefined>(undefined);
 
     const fetchProducts = async () => {
-        const { data: dataProducts } = await useCustomFetch<{
+        const { data: dataProducts } = await useApi<{
             data: Product[];
         }>("/api/products");
 
@@ -14,7 +15,7 @@ export const useCartStore = defineStore("cart", () => {
     };
 
     const fetchCart = async () => {
-        const { data: dataCart } = await useCustomFetch<{
+        const { data: dataCart } = await useApi<{
             data: Cart;
         }>("/api/cart");
 
@@ -22,7 +23,7 @@ export const useCartStore = defineStore("cart", () => {
     };
 
     const createCart = async () => {
-        const { data: dataCart } = await useCustomFetch<{
+        const { data: dataCart } = await useApi<{
             data: Cart;
         }>("/api/cart", {
             method: "POST",
@@ -36,10 +37,17 @@ export const useCartStore = defineStore("cart", () => {
             await createCart();
         }
 
-        // await useCustomFetch("/api/cart/items", {
-        //     method: "PATCH",
-        //     body:
-        // });
+        const cartItemsPayload = activeCart.value?.items.map((item) => {
+            return {
+                variantId: item.id,
+                quantity: item.quantity,
+                productId: item.id,
+            };
+        });
+
+        const reponse = api.post(`/api/cart/${activeCart.value?.id}`, {});
+
+        console.log(reponse);
     };
 
     return {
@@ -48,5 +56,6 @@ export const useCartStore = defineStore("cart", () => {
         fetchProducts,
         fetchCart,
         createCart,
+        addProductToCart,
     };
 });

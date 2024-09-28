@@ -1,4 +1,4 @@
-export function useCustomFetch<T>(
+export function useApi<T>(
     url: string,
     options?: { [key: string]: any }
 ) {
