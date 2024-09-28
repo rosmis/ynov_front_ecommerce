@@ -9,14 +9,10 @@
                     v-model="productItems"
                     :group="{ name: 'products', put: true }"
                     class="draggable"
-                    tag="transition-group"
-                    :component-data="{ name: 'fade' }"
                     item-key="id"
                 >
                     <template #item="{ element, index }">
-                        <div class="product" :key="index">
-                            <span>{{ element.id }}</span>
-                        </div>
+                       <UiShopGridProduct :product='element'/>
                     </template>
                 </draggable>
             </div>
@@ -55,13 +51,6 @@ const productItems = ref([
         display: flex;
         flex-wrap: wrap;
         align-content: flex-start;
-
-        .product {
-            width: 150px;
-            height: 150px;
-            background-color: red;
-            border: 1px solid black;
-        }
     }
 }
 .label {
