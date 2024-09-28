@@ -5,14 +5,20 @@
         </div>
         <div class="grid">
             <div class="products">
-                <div class="product"></div>
-                <div class="product"></div>
-                <div class="product"></div>
-                <div class="product"></div>
-                <div class="product"></div>
-                <div class="product"></div>
-                <div class="product"></div>
-                <div class="product"></div>
+                <draggable
+                    v-model="productItems"
+                    :group="{ name: 'products', put: true }"
+                    class="draggable"
+                    tag="transition-group"
+                    :component-data="{ name: 'fade' }"
+                    item-key="id"
+                >
+                    <template #item="{ element, index }">
+                        <div class="product" :key="index">
+                            <span>{{ element.id }}</span>
+                        </div>
+                    </template>
+                </draggable>
             </div>
             <div class="ruler">
                 <div v-for="i in 135"></div>
@@ -21,21 +27,41 @@
     </div>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import draggable from "vuedraggable";
+
+const productItems = ref([
+    {
+        id: 1,
+        name: "Tshirt 1",
+    },
+    {
+        id: 2,
+        name: "Tshirt 2",
+    },
+    {
+        id: 3,
+        name: "Tshirt 3",
+    },
+]);
+</script>
 
 <style lang="scss">
-.products{
-    width: 750px;
-    height: 450px;
-    display: flex;
-    flex-wrap: wrap;
-    align-content: flex-start;
+.products {
     z-index: 1;
-    .product{
-        width: 150px;
-        height: 150px;
-        background-color: red;
-        border: 1px solid black;
+    .draggable {
+        width: 750px;
+        height: 450px;
+        display: flex;
+        flex-wrap: wrap;
+        align-content: flex-start;
+
+        .product {
+            width: 150px;
+            height: 150px;
+            background-color: red;
+            border: 1px solid black;
+        }
     }
 }
 .label {
@@ -44,7 +70,7 @@
 }
 .grid {
     position: relative;
-    width:750px;
+    width: 750px;
     height: 450px;
     user-select: none;
     .ruler {

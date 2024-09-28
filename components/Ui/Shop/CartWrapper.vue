@@ -4,6 +4,21 @@
             <p>basket</p>
         </div>
         <div class="grid">
+            <div class="products">
+                <draggable
+                    v-model="productItems2"
+                    class="draggable"
+                    item-key="id"
+                    :group="{ name: 'products', put: true }"
+                >
+                    <template #item="{ element, index }">
+                        <div class="product" :key="index">
+                            <span>{{ element.id }}</span>
+                        </div>
+                    </template>
+                </draggable>
+            </div>
+
             <div class="ruler">
                 <div v-for="i in 63"></div>
             </div>
@@ -11,12 +26,47 @@
     </div>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import draggable from "vuedraggable";
+
+const productItems2 = ref([
+    {
+        id: 4,
+        name: "Tshirt 4",
+    },
+    {
+        id: 5,
+        name: "Tshirt 5",
+    },
+    {
+        id: 6,
+        name: "Tshirt 6",
+    },
+]);
+</script>
 
 <style scoped lang="scss">
 .label {
     padding: 7px;
     border: 1px solid white;
+}
+
+.products {
+    z-index: 1;
+    .draggable {
+        width: 350px;
+        height: 450px;
+        display: flex;
+        flex-wrap: wrap;
+        align-content: flex-start;
+
+        .product {
+            width: 150px;
+            height: 150px;
+            background-color: red;
+            border: 1px solid black;
+        }
+    }
 }
 .grid {
     position: relative;
