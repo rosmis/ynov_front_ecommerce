@@ -4,6 +4,7 @@
 		<div class="icon">
 		  <img src="/img/icon-start.png" alt="" />
 		</div>
+		<p>Start</p>
 	  </div>
 	  <UiOsStartMenu ref="startMenu" />
 	  <div class="info">
