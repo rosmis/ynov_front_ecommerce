@@ -4,8 +4,18 @@
             <p>shop - tshirts</p>
         </div>
         <div class="grid">
+            <div class="products">
+                <div class="product"></div>
+                <div class="product"></div>
+                <div class="product"></div>
+                <div class="product"></div>
+                <div class="product"></div>
+                <div class="product"></div>
+                <div class="product"></div>
+                <div class="product"></div>
+            </div>
             <div class="ruler">
-                <div v-for="i in 126"></div>
+                <div v-for="i in 135"></div>
             </div>
         </div>
     </div>
@@ -14,13 +24,27 @@
 <script setup lang="ts"></script>
 
 <style lang="scss">
+.products{
+    width: 750px;
+    height: 450px;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    z-index: 1;
+    .product{
+        width: 150px;
+        height: 150px;
+        background-color: red;
+        border: 1px solid black;
+    }
+}
 .label {
     padding: 7px;
     border: 1px solid white;
 }
 .grid {
     position: relative;
-    width: 700px;
+    width:750px;
     height: 450px;
     user-select: none;
     .ruler {
