@@ -12,7 +12,7 @@
                     :group="{ name: 'products', put: true }"
                 >
                     <template #item="{ element, index }">
-                        <UiShopGridProduct :product='element'/>
+                        <UiShopGridProduct :product="element" />
                     </template>
                 </draggable>
             </div>
