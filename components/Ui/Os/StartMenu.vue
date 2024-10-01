@@ -4,7 +4,7 @@
         <div class="nav">
             <div class="navigation">
                 <div class="items">
-                    <div class="item" @mouseenter="toggleComputer">
+                    <div class="item" @mouseenter="toggleComputer" @mouseleave="toggleComputer">
                         <div>
                             <img src="/img/computeur-img.png" alt="">
                             <span class="label">computer</span>
@@ -36,8 +36,8 @@
                     </button>
                 </div>
             </div>
-            <!-- <div class="navigation_render" ref="navigation_render">
-                <div class="programs" ref="programs">
+            <div class="navigation_render" ref="navigation_render">
+                <div class="programs" ref="programs" @mouseenter="keepPrograms" @mouseleave="togglePrograms">
                     <template
                             v-for="(icon, index) in reactiveDeskIcons"
                             :key="`icon-${index}`"
@@ -45,7 +45,10 @@
                         <UiOsIconTab :icon="icon" />
                     </template>
                 </div>
-            </div> -->
+                <div class="computer" ref="computer" @mouseenter="keepComputer" @mouseleave="toggleComputer">
+                    <p>blal</p>
+                </div>
+            </div>
         </div>
     </div>
 </template>
@@ -57,25 +60,49 @@ const shutdown = ref<HTMLButtonElement | null>(null);
 const { logout } = useSanctumAuth();
 const { openModalsState, reactiveDeskIcons } = storeToRefs(useDeskStore());
 const programs = ref<HTMLDivElement | null>(null);
+const computer = ref<HTMLDivElement | null>(null);
 const navigation_render = ref<HTMLDivElement | null>(null);
 
 let programsIsActive = false
+let keepProgramsIsActive = false
 
-function togglePrograms(event: MouseEvent){
-    if(programsIsActive && navigation_render.value.contains(event.target as Node)){
-        console.log(!navigation_render.value.contains(event.target as Node));
-        
-        programsIsActive = false
-        programs.value.style.display = 'none'
+let ComputerIsActive = false
+let keepComputerIsActive = false
+
+function keepPrograms(event: MouseEvent){
+    if(keepProgramsIsActive === false){
+        keepProgramsIsActive = true
     }else{
+        keepProgramsIsActive = false
+    }
+}
+function togglePrograms(event: MouseEvent){
+    if(programsIsActive === false){
         programsIsActive = true
         programs.value.style.display = 'block'
+    }else if(keepProgramsIsActive === false){
+        programsIsActive = false
+        keepProgramsIsActive = false
+        programs.value.style.display = 'none'
     }
 }
 function toggleComputer(){
-
+    if(ComputerIsActive === false){
+        ComputerIsActive = true
+        computer.value.style.display = 'block'
+    }else if(keepProgramsIsActive === false){
+        ComputerIsActive = false
+        keepComputerIsActive = false
+        computer.value.style.display = 'none'
+    }
 }
-
+function keepComputer(event: MouseEvent){
+    if(keepComputerIsActive === false){
+        keepComputerIsActive = true
+    }else{
+        keepComputerIsActive = false
+    }
+}
 
 onMounted(() => {
     if (shutdown.value) {

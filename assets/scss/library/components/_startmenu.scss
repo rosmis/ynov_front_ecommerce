@@ -150,10 +150,12 @@
             }
         }
         .navigation_render{
-            background: $linear-start-menu-black;
-            height: 100%;
-            width: calc(50% + 5px);
-            box-shadow: inset 0px 0px 10px 7px rgba(0,0,0,0.25);
+            position: absolute;
+            background: $linear-start-menu-red;
+            height: fit-content;
+            width: 200px;
+            left: 290px;
+            border-radius: 5px;
             .programs{
                 display: none;
             }
