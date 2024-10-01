@@ -6,10 +6,12 @@
         <div class="grid">
             <div class="products">
                 <draggable
-                    v-model="productItems2"
+                    v-if="cartStore.activeCart"
+                    v-model="cartStore.activeCart.items"
                     class="draggable"
                     item-key="id"
                     :group="{ name: 'products', put: true }"
+                    @change="setCart"
                 >
                     <template #item="{ element, index }">
                         <UiShopGridProduct :product="element" />
@@ -26,21 +28,34 @@
 
 <script setup lang="ts">
 import draggable from "vuedraggable";
+import { useCartStore } from "~/store/cartStore";
+import {
+    DragState,
+    type CartItem,
+    type DragEvent,
+    type Product,
+} from "~/types/cartTypes";
 
-const productItems2 = ref([
-    {
-        id: 4,
-        name: "Tshirt 4",
-    },
-    {
-        id: 5,
-        name: "Tshirt 5",
-    },
-    {
-        id: 6,
-        name: "Tshirt 6",
-    },
-]);
+const cartStore = useCartStore();
+
+const setCart = async (event: DragEvent) => {
+    switch (Object.keys(event)[0]) {
+        case DragState.Added:
+            if (!event[DragState.Added]) return;
+
+            await cartStore.addProductToCart(
+                event[DragState.Added].element as Product
+            );
+            break;
+        case DragState.Removed:
+            if (!event[DragState.Removed]) return;
+
+            await cartStore.removeItemFromCart(
+                event[DragState.Removed].element as CartItem
+            );
+            break;
+    }
+};
 </script>
 
 <style scoped lang="scss">

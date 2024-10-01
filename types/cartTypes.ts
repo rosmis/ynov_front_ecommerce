@@ -11,6 +11,10 @@ export interface ProductVariant {
     title: string;
     price: number;
     quantityAvailable: number;
+    image: {
+        id: number;
+        url: string;
+    };
 }
 
 export interface ProductImage {
@@ -19,6 +23,19 @@ export interface ProductImage {
     alt?: string;
     mediaContentType?: string;
 }
+
+export enum DragState {
+    Added = "added",
+    Removed = "removed",
+}
+
+export interface DragCartItem {
+    element: Product | CartItem;
+}
+
+export type DragEvent = {
+    [K in DragState]?: DragCartItem;
+};
 
 export enum CartStatus {
     Pending = "pending",

@@ -6,7 +6,7 @@
         <div class="grid">
             <div class="products">
                 <draggable
-                    v-model="productItems"
+                    v-model="cartStore.products"
                     :group="{ name: 'products', put: true }"
                     class="draggable"
                     item-key="id"
@@ -25,6 +25,14 @@
 
 <script setup lang="ts">
 import draggable from "vuedraggable";
+import { useCartStore } from "~/store/cartStore";
+
+const cartStore = useCartStore();
+
+onMounted(
+    async () =>
+        await Promise.all([cartStore.fetchProducts(), cartStore.fetchCart()])
+);
 
 const productItems = ref([
     {

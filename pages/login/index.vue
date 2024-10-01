@@ -51,7 +51,7 @@ const { login, logout } = useSanctumAuth();
 const user = useSanctumUser();
 
 const credentials = ref({
-    email: "test@example.com",
+    email: "rosmis1@gmail.com",
     password: "password",
 });
 
