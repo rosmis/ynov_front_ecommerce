@@ -5,13 +5,17 @@
             <div class="navigation">
                 <div class="items">
                     <div class="item" @mouseenter="toggleComputer">
-                        <img src="/img/computeur-img.png" alt="">
-                        <span class="label">computer</span>
+                        <div>
+                            <img src="/img/computeur-img.png" alt="">
+                            <span class="label">computer</span>
+                        </div>
                         <div class="arrow"></div>
                     </div>
                     <div class="item" @mouseenter="togglePrograms" @mouseleave="togglePrograms">
-                        <img src="/img/programs-img.png" alt="">
-                        <span class="label">programs</span>
+                        <div>
+                            <img src="/img/programs-img.png" alt="">
+                            <span class="label">programs</span>
+                        </div>
                         <div class="arrow"></div>
                     </div>
                 </div>
@@ -21,7 +25,6 @@
                             <picture>
                                 <img src="/img/icon-reload.svg"/>
                             </picture>
-                            <figcaption>restart</figcaption>
                         </figure>
                     </button>
                     <button class="button-secondary" ref="shutdown">
@@ -29,12 +32,11 @@
                             <picture>
                                 <img src="/img/icon-shutdown.svg"/>
                             </picture>
-                            <figcaption>shutdown</figcaption>
                         </figure>
                     </button>
                 </div>
             </div>
-            <div class="navigation_render" ref="navigation_render">
+            <!-- <div class="navigation_render" ref="navigation_render">
                 <div class="programs" ref="programs">
                     <template
                             v-for="(icon, index) in reactiveDeskIcons"
@@ -43,7 +45,7 @@
                         <UiOsIconTab :icon="icon" />
                     </template>
                 </div>
-            </div>
+            </div> -->
         </div>
     </div>
 </template>
