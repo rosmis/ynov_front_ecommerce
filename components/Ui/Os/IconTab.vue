@@ -24,5 +24,5 @@ defineProps<{
     icon: DeskIcon;
 }>();
 
-const { toggleIconFocus, toggleModal } = useDeskStore();
+const { toggleModal } = useDeskStore();
 </script>
