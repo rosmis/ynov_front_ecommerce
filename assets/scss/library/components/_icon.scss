@@ -1,0 +1,61 @@
+li{
+    display: flex;
+    height: min-content;
+    outline-offset: -2px;
+    padding: 2px;
+    .os-icon{
+        position: relative;
+        width: 100%;
+        background-color: transparent;
+        figure{
+            @extend %DESC-12;
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            margin-bottom: -2px;
+            place-items: center;
+            figcaption{
+                margin-top: 5px;
+                line-height: 1.2;
+                margin: 1px 0px;
+                padding: 2px 0px;
+                text-shadow: rgba(0, 0, 0, 0.75) 0px 0px 1px, rgba(0, 0, 0, 0.5) 0px 0px 2px, rgba(0, 0, 0, 0.75) 0px 1px 1px, rgba(0, 0, 0, 0.5) 0px 1px 2px, rgba(0, 0, 0, 0.75) 0px 2px 1px, rgba(0, 0, 0, 0.5) 0px 2px 2px;
+                word-break: break-word;
+            }
+            picture, img{
+                height: 75px;
+                width: 75px;
+            }
+        }
+    }
+    .os-icon-tab{
+        position: relative;
+        width: 100%;
+        background-color: transparent;
+        figure{
+            @extend %DESC-12;
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            padding: 4px 8px;
+            margin-bottom: -2px;
+            figcaption{
+                margin-left: 5px;
+                text-align: left;
+                text-shadow: rgba(0, 0, 0, 0.75) 0px 0px 1px, rgba(0, 0, 0, 0.5) 0px 0px 2px, rgba(0, 0, 0, 0.75) 0px 1px 1px, rgba(0, 0, 0, 0.5) 0px 1px 2px, rgba(0, 0, 0, 0.75) 0px 2px 1px, rgba(0, 0, 0, 0.5) 0px 2px 2px;
+            }
+            picture, img{
+                height: 36px;
+                width: 36px;
+            }
+        }
+    }
+    .focused{
+        background-color: rgba(162, 190, 248, 0.3);
+        outline: rgba(119, 190, 248, 0.4) solid 1px;
+    }
+    &:hover {
+        background-color: rgba(162, 186, 205, 0.25);
+        outline: rgba(162, 186, 205, 0.3) solid 1px;
+    }
+}

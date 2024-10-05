@@ -1,7 +1,7 @@
 <template>
     <div class="date">
-        <span>{{ dateValue }}</span>
         <span>{{ clockValue }}</span>
+        <span>{{ dateValue }}</span>
     </div>
 </template>
 
@@ -30,6 +30,7 @@ const formatDate = (date: Date) => {
     return date.toLocaleDateString("en-GB", {
         day: "2-digit",
         month: "2-digit",
+        year: 'numeric',
     });
 };
 

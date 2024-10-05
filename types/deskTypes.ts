@@ -53,7 +53,7 @@ export const deskIcons: DeskIcon[] = [
     },
     {
         id: DeskType.Player,
-        label: "spk_player wip GG",
+        label: "spk_player",
         src: "/img/player-img.png",
         alt: "Player Icon",
         isFocused: false,

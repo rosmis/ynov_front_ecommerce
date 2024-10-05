@@ -10,12 +10,20 @@
 @import './base/reset';
 
 @import './utils/mixins';
+@import './utils/shared';
 
 @import './library/fonts';
 @import './library/texts';
 @import './library/atom';
 @import './library/molecule';
 @import './library/effects';
+
+
+@import './library/components/desktop';
+@import './library/components/icon';
+@import './library/components/modal';
+@import './library/components/bottomBar';
+@import './library/components/startmenu';
 
 @import './base/base';
 
