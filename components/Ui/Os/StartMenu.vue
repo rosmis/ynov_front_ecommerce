@@ -1,0 +1,91 @@
+<template>
+    <div class="os-start-menu">
+        <div class="profil" v-if="user">{{ user.name }}</div>
+        <div
+            class="nav"
+            @mouseleave="
+                isComputerTabHovered = false;
+                isProgramsTabHovered = false;
+            "
+        >
+            <div class="navigation">
+                <div class="items">
+                    <div
+                        class="item"
+                        @mouseenter="
+                            isComputerTabHovered = true;
+                            isProgramsTabHovered = false;
+                        "
+                    >
+                        <div>
+                            <img src="/img/computeur-img.png" alt="" />
+                            <span class="label">computer</span>
+                        </div>
+                        <div class="arrow"></div>
+                    </div>
+                    <div
+                        class="item"
+                        @mouseenter="
+                            isProgramsTabHovered = true;
+                            isComputerTabHovered = false;
+                        "
+                    >
+                        <div>
+                            <img src="/img/programs-img.png" alt="" />
+                            <span class="label">programs</span>
+                        </div>
+                        <div class="arrow"></div>
+                    </div>
+                </div>
+                <div class="actions">
+                    <button class="button-secondary">
+                        <figure>
+                            <picture>
+                                <img src="/img/icon-reload.svg" />
+                            </picture>
+                        </figure>
+                    </button>
+                    <button class="button-secondary" @click="logout">
+                        <figure>
+                            <picture>
+                                <img src="/img/icon-shutdown.svg" />
+                            </picture>
+                        </figure>
+                    </button>
+                </div>
+            </div>
+
+            <div class="navigation_render">
+                <div
+                    v-if="isProgramsTabHovered"
+                    class="programs"
+                    @mouseleave="isProgramsTabHovered = false"
+                >
+                    <template
+                        v-for="(icon, index) in deskStore.reactiveDeskIcons"
+                        :key="`icon-${index}`"
+                    >
+                        <UiOsIconTab :icon="icon" />
+                    </template>
+                </div>
+                <div
+                    v-if="isComputerTabHovered"
+                    class="computer"
+                    @mouseleave="isComputerTabHovered = false"
+                >
+                    <p>blal</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>
+
+<script lang="ts" setup>
+import { useDeskStore } from "~/store/deskStore";
+const user = useSanctumUser();
+const { logout } = useSanctumAuth();
+const deskStore = useDeskStore();
+
+const isComputerTabHovered = ref(false);
+const isProgramsTabHovered = ref(false);
+</script>

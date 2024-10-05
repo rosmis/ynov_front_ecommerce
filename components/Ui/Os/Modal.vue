@@ -5,6 +5,7 @@
             class="tab-bar"
             @mousedown="onMouseDown"
             @click="reopen"
+            @dblclick="resize"
         >
             <div class="icon">
                 <img :src="modal.icon" alt="" />
@@ -125,7 +126,7 @@ function resize(e: MouseEvent) {
                 modalRef.value,
                 {
                     width: window.innerWidth,
-                    height: window.innerHeight - 40,
+                    height: window.innerHeight - 50,
                     top: 0,
                     left: 0,
                 },
@@ -151,7 +152,7 @@ function resize(e: MouseEvent) {
                 },
                 {
                     width: window.innerWidth,
-                    height: window.innerHeight - 40,
+                    height: window.innerHeight - 50,
                     top: 0,
                     left: 0,
                     duration: 0.5,
