@@ -6,12 +6,14 @@
 
         <UiOsDesktop />
 
-        <template v-if="activeModals.length">
-            <template v-for="activeModal in activeModals">
+        <template v-if="deskStore.activeModals.length">
+            <template v-for="activeModal in deskStore.activeModals">
                 <UiOsModal
-                    :class="{ visible: openModalsState[activeModal.id] }"
+                    :class="{
+                        visible: deskStore.openModalsState[activeModal.id],
+                    }"
                     :modal="activeModal"
-                    @close="toggleModal(activeModal.id)"
+                    @close="deskStore.toggleModal(activeModal.id)"
                 >
                     <component
                         :is="resolveComponent(activeModal.id)"
@@ -35,8 +37,7 @@ import { DeskType } from "~/types/deskTypes";
 const { logout } = useSanctumAuth();
 const user = useSanctumUser();
 
-const { toggleModal } = useDeskStore();
-const { openModalsState, activeModals } = storeToRefs(useDeskStore());
+const deskStore = useDeskStore();
 
 const resolveComponent = (component: DeskTypeType) => {
     switch (component) {

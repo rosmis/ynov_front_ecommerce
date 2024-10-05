@@ -33,21 +33,6 @@ onMounted(
     async () =>
         await Promise.all([cartStore.fetchProducts(), cartStore.fetchCart()])
 );
-
-const productItems = ref([
-    {
-        id: 1,
-        name: "Tshirt 1",
-    },
-    {
-        id: 2,
-        name: "Tshirt 2",
-    },
-    {
-        id: 3,
-        name: "Tshirt 3",
-    },
-]);
 </script>
 
 <style lang="scss">
