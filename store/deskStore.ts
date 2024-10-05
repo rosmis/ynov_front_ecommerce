@@ -16,8 +16,8 @@ export const useDeskStore = defineStore("desk", () => {
         return appModals.filter((modal) => openModalsState.value[modal.id]);
     });
 
-    const toggleModal = (id: DeskType): void => {
-        openModalsState.value[id] = !openModalsState.value[id];
+    const toggleModal = (type: DeskType): void => {
+        openModalsState.value[type] = !openModalsState.value[type];
     };
 
     const toggleIconFocus = (id: DeskType): void => {

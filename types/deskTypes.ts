@@ -18,6 +18,7 @@ export enum DeskType {
     Player = "player",
     SpkBrowser = "spk-browser",
     Shop = "shop",
+    ProductItem = "product-item",
 }
 
 export const appModals: AppModal[] = [
@@ -39,6 +40,11 @@ export const appModals: AppModal[] = [
     {
         id: DeskType.Shop,
         label: "SPK Shop",
+        icon: "/img/browser-img.png",
+    },
+    {
+        id: DeskType.ProductItem,
+        label: "Product item",
         icon: "/img/browser-img.png",
     },
 ];

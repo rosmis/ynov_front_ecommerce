@@ -29,23 +29,28 @@
 <script setup lang="ts">
 import draggable from "vuedraggable";
 import { useCartStore } from "~/store/cartStore";
+import { useDeskStore } from "~/store/deskStore";
 import {
     DragState,
     type CartItem,
     type DragEvent,
     type Product,
 } from "~/types/cartTypes";
+import { DeskType } from "~/types/deskTypes";
 
 const cartStore = useCartStore();
+const deskStore = useDeskStore();
 
 const setCart = async (event: DragEvent) => {
     switch (Object.keys(event)[0]) {
         case DragState.Added:
             if (!event[DragState.Added]) return;
 
-            await cartStore.addProductToCart(
-                event[DragState.Added].element as Product
-            );
+            deskStore.toggleModal(DeskType.ProductItem);
+
+            // await cartStore.addProductToCart(
+            //     event[DragState.Added].element as Product
+            // );
             break;
         case DragState.Removed:
             if (!event[DragState.Removed]) return;

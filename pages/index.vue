@@ -30,6 +30,7 @@
 import Terminal from "~/components/Terminal.vue";
 import Iframe from "~/components/Ui/App/Iframe.vue";
 import Shop from "~/components/Ui/App/Shop.vue";
+import ProductItem from "~/components/Ui/App/ProductItem.vue";
 import { useDeskStore } from "~/store/deskStore";
 import type { DeskType as DeskTypeType } from "~/types/deskTypes";
 import { DeskType } from "~/types/deskTypes";
@@ -45,6 +46,8 @@ const resolveComponent = (component: DeskTypeType) => {
             return Terminal;
         case DeskType.Shop:
             return Shop;
+        case DeskType.ProductItem:
+            return ProductItem;
         default:
             return Iframe;
     }
