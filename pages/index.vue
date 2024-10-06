@@ -7,12 +7,13 @@
         <UiOsDesktop />
 
         <template v-if="deskStore.activeModals.length">
-            <template v-for="activeModal in deskStore.activeModals">
+            <template v-for="(activeModal, index) in deskStore.activeModals">
                 <UiOsModal
                     :class="{
                         visible: deskStore.openModalsState[activeModal.id],
                     }"
                     :modal="activeModal"
+                    :index="index"
                     @close="deskStore.toggleModal(activeModal.id)"
                 >
                     <component

@@ -10,7 +10,7 @@
                     v-model="cartStore.activeCart.items"
                     class="draggable"
                     item-key="id"
-                    :group="{ name: 'products', put: true }"
+                    :group="{ name: 'products' }"
                     @change="setCart"
                 >
                     <template #item="{ element, index }">
@@ -45,8 +45,10 @@ const setCart = async (event: DragEvent) => {
     switch (Object.keys(event)[0]) {
         case DragState.Added:
             if (!event[DragState.Added]) return;
+            const selectedProduct = event[DragState.Added].element as Product;
 
             deskStore.toggleModal(DeskType.ProductItem);
+            cartStore.selectedProduct = selectedProduct;
 
             // await cartStore.addProductToCart(
             //     event[DragState.Added].element as Product

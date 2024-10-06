@@ -7,7 +7,7 @@
             <div class="products">
                 <draggable
                     v-model="cartStore.products"
-                    :group="{ name: 'products', put: true }"
+                    :group="{ name: 'products' }"
                     class="draggable"
                     item-key="id"
                 >

@@ -11,7 +11,7 @@
             </template>
 
             <template v-else-if="isCartItemType(product)">
-                <img :src="product.variant.image.url" class="w-1/2" />
+                <img :src="product.imageUrl" class="w-1/2" />
                 <pre>
                     {{ product.variant.id }} 
                 </pre>
@@ -31,7 +31,7 @@ const isProductType = (product: Product | CartItem): product is Product =>
     Array.isArray((product as Product).images);
 
 const isCartItemType = (product: Product | CartItem): product is CartItem =>
-    !Array.isArray((product as CartItem).variant.image);
+    !Array.isArray((product as CartItem).imageUrl);
 </script>
 <style lang="scss">
 .product {

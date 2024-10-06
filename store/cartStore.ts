@@ -1,10 +1,16 @@
-import { api } from "~/services/api";
 import { useApi } from "~/services/useApiFetch";
-import type { Cart, CartItem, Product } from "~/types/cartTypes";
+import type {
+    Cart,
+    CartItem,
+    Product,
+    ProductImage,
+    ProductVariant,
+} from "~/types/cartTypes";
 
 export const useCartStore = defineStore("cart", () => {
     const products = ref<Product[]>([]);
     const activeCart = ref<Cart>();
+    const selectedProduct = ref<Product>();
 
     const fetchProducts = async () => {
         if (products.value.length) return;
@@ -37,7 +43,11 @@ export const useCartStore = defineStore("cart", () => {
         activeCart.value = dataCart.value?.data;
     };
 
-    const addProductToCart = async (product: Product) => {
+    const addProductToCart = async (
+        quantity: number,
+        variant: ProductVariant,
+        image: ProductImage
+    ) => {
         if (!activeCart.value) {
             await createCart();
         }
@@ -47,8 +57,9 @@ export const useCartStore = defineStore("cart", () => {
         }>(`/api/cart/${activeCart.value?.id}`, {
             method: "PUT",
             body: {
-                variantId: product.variants[0].id,
-                quantity: 1,
+                variantId: variant.id,
+                quantity,
+                imageUrl: image.url,
             },
         });
 
@@ -70,6 +81,7 @@ export const useCartStore = defineStore("cart", () => {
     return {
         products,
         activeCart,
+        selectedProduct,
         fetchProducts,
         fetchCart,
         createCart,

@@ -11,10 +11,6 @@ export interface ProductVariant {
     title: string;
     price: number;
     quantityAvailable: number;
-    image: {
-        id: number;
-        url: string;
-    };
 }
 
 export interface ProductImage {
@@ -52,6 +48,7 @@ export interface Cart {
 export interface CartItem {
     id: number;
     quantity: number;
+    imageUrl: string;
     variant: ProductVariant;
 }
 

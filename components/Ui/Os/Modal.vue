@@ -1,11 +1,17 @@
 <template>
-    <div ref="modalRef" class="os-modal">
+    <div
+        ref="modalRef"
+        class="os-modal"
+        :style="{
+            zIndex: (index + 1) * 10,
+        }"
+    >
         <div
             ref="tabBar"
             class="tab-bar"
-            @mousedown="onMouseDown"
-            @click="reopen"
-            @dblclick="resize"
+            @mousedown.stop="onMouseDown"
+            @click.stop="reopen"
+            @dblclick.stop="resize"
         >
             <div class="icon">
                 <img :src="modal.icon" alt="" />
@@ -29,7 +35,7 @@
         <div class="w">
             <slot />
         </div>
-        <div class="rezise" @mousedown="resized"></div>
+        <div class="rezise" @click.stop="resized"></div>
         <div class="background">
             <div class="linear-white"></div>
         </div>
@@ -42,6 +48,7 @@ import type { AppModal } from "~/types/deskTypes";
 
 defineProps<{
     modal: AppModal;
+    index: number;
 }>();
 
 const modalRef = ref<HTMLDivElement | null>(null);
