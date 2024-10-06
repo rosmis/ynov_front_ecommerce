@@ -30,6 +30,7 @@
 import draggable from "vuedraggable";
 import { useCartStore } from "~/store/cartStore";
 import { useDeskStore } from "~/store/deskStore";
+import { useModalStore } from "~/store/modalStore";
 import {
     DragState,
     type CartItem,
@@ -40,6 +41,7 @@ import { DeskType } from "~/types/deskTypes";
 
 const cartStore = useCartStore();
 const deskStore = useDeskStore();
+const modalStore = useModalStore();
 
 const setCart = async (event: DragEvent) => {
     switch (Object.keys(event)[0]) {
@@ -48,7 +50,7 @@ const setCart = async (event: DragEvent) => {
             const selectedProduct = event[DragState.Added].element as Product;
 
             cartStore.selectedProduct = selectedProduct;
-            deskStore.toggleModal(DeskType.ProductItem);
+            modalStore.toggleModal(DeskType.ProductItem);
             break;
         case DragState.Removed:
             if (!event[DragState.Removed]) return;

@@ -1,11 +1,13 @@
 <script lang="ts" setup>
 import { useCartStore } from "~/store/cartStore";
 import { useDeskStore } from "~/store/deskStore";
+import { useModalStore } from "~/store/modalStore";
 import type { ProductVariant } from "~/types/cartTypes";
 import { DeskType } from "~/types/deskTypes";
 
 const store = useCartStore();
 const deskStore = useDeskStore();
+const modalStore = useModalStore();
 
 const selectedVariant = ref<ProductVariant>();
 const selectedQuantity = ref<number>();
@@ -14,7 +16,7 @@ const setProductItem = (variant: ProductVariant, quantity: number) => {
     if (!store.selectedProduct) return;
 
     store.addProductToCart(quantity, variant, store.selectedProduct.images[0]);
-    deskStore.toggleModal(DeskType.ProductItem);
+    modalStore.toggleModal(DeskType.ProductItem);
 };
 </script>
 

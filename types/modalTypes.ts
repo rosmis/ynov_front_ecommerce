@@ -1,7 +1,4 @@
-export interface ModalRect {
-    width: number;
-    height: number;
-}
+import type { AppModal } from "./deskTypes";
 
 export interface ModalPosition {
     pos1: number;
@@ -12,8 +9,8 @@ export interface ModalPosition {
 
 export interface ModalState {
     position: ModalPosition;
-    rect: ModalRect;
     isMinimized: boolean;
     zIndex: number;
     isOpened: boolean;
+    meta: AppModal;
 }

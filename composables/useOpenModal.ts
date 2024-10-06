@@ -16,7 +16,6 @@ export const useOpenModal = (modal: HTMLDivElement) => {
             left: window.innerWidth / 4,
             duration: 0.5,
             ease: R.Ease4([0.6, 0, 0.1, 1]),
-            onComplete: () => {},
         }
     );
 };

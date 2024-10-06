@@ -8,7 +8,7 @@ export interface DeskIcon {
 }
 
 export interface AppModal {
-    id: DeskType;
+    type: DeskType;
     label: string;
     icon: string;
 }
@@ -23,31 +23,39 @@ export enum DeskType {
 
 export const appModals: AppModal[] = [
     {
-        id: DeskType.Terminal,
+        type: DeskType.Terminal,
         label: "Terminal",
         icon: "/img/terminal-img.png",
     },
     {
-        id: DeskType.Player,
+        type: DeskType.Player,
         label: "Player",
         icon: "/img/player-img.png",
     },
     {
-        id: DeskType.SpkBrowser,
+        type: DeskType.SpkBrowser,
         label: "SPK Browser",
         icon: "/img/browser-img.png",
     },
     {
-        id: DeskType.Shop,
+        type: DeskType.Shop,
         label: "SPK Shop",
         icon: "/img/browser-img.png",
     },
     {
-        id: DeskType.ProductItem,
+        type: DeskType.ProductItem,
         label: "Product item",
         icon: "/img/browser-img.png",
     },
 ];
+
+export const appModalsMap = new Map<DeskType, AppModal>([
+    [DeskType.Terminal, appModals[0]],
+    [DeskType.Player, appModals[1]],
+    [DeskType.SpkBrowser, appModals[2]],
+    [DeskType.Shop, appModals[3]],
+    [DeskType.ProductItem, appModals[4]],
+]);
 
 export const deskIcons: DeskIcon[] = [
     {

@@ -6,32 +6,25 @@
 
         <UiOsDesktop />
 
-        <!-- <template v-if="modalStore.activeModals.length"> -->
-        <template v-for="(activeModal, index) in modalStore.modalsState.values()">
-            <div class="absolute top-0 left-48">
-                <pre class="text-white caca">
-                    {{ activeModal }}
-                </pre>
-                <pre class="text-white">
-                    {{ index }}
-                </pre>
-            </div>
-            <!-- <UiOsModal
-                    :modal="activeModal"
-                    :index="index"
-                    :class="{
-                        visible: modalStore.modalsState.get(activeModal.id)
-                            ?.isOpened,
-                    }"
-                    @close="modalStore.toggleModal(activeModal.id)"
-                >
-                    <component
-                        :is="resolveComponent(activeModal.id)"
-                        :modal-type="activeModal.id"
-                    />
-                </UiOsModal> -->
+        <template
+            v-for="(activeModal, index) in modalStore.modalsState.values()"
+        >
+            <UiOsModal
+                :modelValue="activeModal"
+                :index="index"
+                :class="{
+                    visible: modalStore.modalsState.get(activeModal.meta.type)
+                        ?.isOpened,
+                }"
+                @close="modalStore.toggleModal(activeModal.meta.type)"
+            >
+                <component
+                    :is="resolveComponent(activeModal.meta.type)"
+                    :modal-type="activeModal.meta.type"
+                />
+            </UiOsModal>
         </template>
-        <!-- </template> -->
+
         <UiOsBottomBar />
     </div>
 </template>
