@@ -46,7 +46,7 @@ const resolveComponent = (component: DeskTypeType) => {
         case DeskType.Terminal:
             return Terminal;
         case DeskType.Shop:
-            return Shop;
+            return ProductItem;
         case DeskType.ProductItem:
             return ProductItem;
         default:
