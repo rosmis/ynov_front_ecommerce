@@ -6,10 +6,11 @@
         <div class="grid">
             <div class="products">
                 <draggable
-                    v-model="cartStore.products"
-                    :group="{ name: 'products' }"
+                    :list="cartStore.products"
+                    :group="{ name: 'products', pull: 'clone', put: true }"
                     class="draggable"
                     item-key="id"
+                    @change="cartStore.fetchProducts"
                 >
                     <template #item="{ element, index }">
                         <UiShopGridProduct :product="element" />
@@ -42,6 +43,7 @@ onMounted(
         width: 750px;
         height: 450px;
         display: flex;
+        gap: 1px;
         flex-wrap: wrap;
         align-content: flex-start;
     }

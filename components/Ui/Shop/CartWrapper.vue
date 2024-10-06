@@ -7,10 +7,10 @@
             <div class="products">
                 <draggable
                     v-if="cartStore.activeCart"
-                    v-model="cartStore.activeCart.items"
+                    :list="cartStore.activeCart.items"
                     class="draggable"
                     item-key="id"
-                    :group="{ name: 'products' }"
+                    :group="{ name: 'products', put: true }"
                     @change="setCart"
                 >
                     <template #item="{ element, index }">
@@ -47,12 +47,8 @@ const setCart = async (event: DragEvent) => {
             if (!event[DragState.Added]) return;
             const selectedProduct = event[DragState.Added].element as Product;
 
-            deskStore.toggleModal(DeskType.ProductItem);
             cartStore.selectedProduct = selectedProduct;
-
-            // await cartStore.addProductToCart(
-            //     event[DragState.Added].element as Product
-            // );
+            deskStore.toggleModal(DeskType.ProductItem);
             break;
         case DragState.Removed:
             if (!event[DragState.Removed]) return;
@@ -78,6 +74,7 @@ const setCart = async (event: DragEvent) => {
         height: 450px;
         display: flex;
         flex-wrap: wrap;
+        gap: 1px;
         align-content: flex-start;
     }
 }

@@ -5,16 +5,10 @@
         <div v-if="product" class="content">
             <template v-if="isProductType(product) && product.images?.length">
                 <img :src="product.images[0].url" class="w-1/2" />
-                <pre>
-                    {{ product.id }}
-                </pre>
             </template>
 
             <template v-else-if="isCartItemType(product)">
                 <img :src="product.imageUrl" class="w-1/2" />
-                <pre>
-                    {{ product.variant.id }} 
-                </pre>
             </template>
         </div>
     </div>

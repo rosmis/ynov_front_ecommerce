@@ -13,8 +13,6 @@ export const useCartStore = defineStore("cart", () => {
     const selectedProduct = ref<Product>();
 
     const fetchProducts = async () => {
-        if (products.value.length) return;
-
         // TODO wrap this in a try/catch block after implementing error handling
         const { data: dataProducts } = await useApi<{
             data: Product[];
@@ -74,8 +72,6 @@ export const useCartStore = defineStore("cart", () => {
         }>(`/api/cart/${activeCart.value?.id}/cart-item/${cartItem.id}`, {
             method: "DELETE",
         });
-
-        await fetchCart();
     };
 
     return {
