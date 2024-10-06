@@ -6,23 +6,32 @@
 
         <UiOsDesktop />
 
-        <template v-if="deskStore.activeModals.length">
-            <template v-for="(activeModal, index) in deskStore.activeModals">
-                <UiOsModal
-                    :class="{
-                        visible: deskStore.openModalsState[activeModal.id],
-                    }"
+        <!-- <template v-if="modalStore.activeModals.length"> -->
+        <template v-for="(activeModal, index) in modalStore.modalsState.values()">
+            <div class="absolute top-0 left-48">
+                <pre class="text-white caca">
+                    {{ activeModal }}
+                </pre>
+                <pre class="text-white">
+                    {{ index }}
+                </pre>
+            </div>
+            <!-- <UiOsModal
                     :modal="activeModal"
                     :index="index"
-                    @close="deskStore.toggleModal(activeModal.id)"
+                    :class="{
+                        visible: modalStore.modalsState.get(activeModal.id)
+                            ?.isOpened,
+                    }"
+                    @close="modalStore.toggleModal(activeModal.id)"
                 >
                     <component
                         :is="resolveComponent(activeModal.id)"
                         :modal-type="activeModal.id"
                     />
-                </UiOsModal>
-            </template>
+                </UiOsModal> -->
         </template>
+        <!-- </template> -->
         <UiOsBottomBar />
     </div>
 </template>
@@ -35,11 +44,13 @@ import ProductItem from "~/components/Ui/App/ProductItem.vue";
 import { useDeskStore } from "~/store/deskStore";
 import type { DeskType as DeskTypeType } from "~/types/deskTypes";
 import { DeskType } from "~/types/deskTypes";
+import { useModalStore } from "~/store/modalStore";
 
 const { logout } = useSanctumAuth();
 const user = useSanctumUser();
 
 const deskStore = useDeskStore();
+const modalStore = useModalStore();
 
 const resolveComponent = (component: DeskTypeType) => {
     switch (component) {
