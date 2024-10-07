@@ -19,15 +19,12 @@
             </div>
             <div class="action-tab">
                 <div class="mini-icon" @click="minimize">
-                    <div class="bg"></div>
                     <img src="/img/caption-minimize.svg" alt="" />
                 </div>
                 <div class="mini-icon" @click="resize">
-                    <div class="bg"></div>
                     <img src="/img/caption-resize.svg" alt="" />
                 </div>
                 <div class="mini-icon" @mouseup="emit('close', 'PAYLOAD')">
-                    <div class="bg"></div>
                     <img src="/img/caption-close.svg" alt="" />
                 </div>
             </div>
