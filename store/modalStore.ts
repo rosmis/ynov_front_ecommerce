@@ -31,6 +31,7 @@ export const useModalStore = defineStore("modal", () => {
         modalsState.value.set(type, {
             position: setInitialModalPosition(),
             isMinimized: false,
+            isFullscreen: false,
             zIndex: 0,
             isOpened: false,
             meta: appModalsMap.get(type)!,

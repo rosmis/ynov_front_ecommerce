@@ -18,15 +18,15 @@
                 <span class="text__glitched">{{ modal.meta.label }}</span>
             </div>
             <div class="action-tab">
-                <div class="mini-icon" @click="minimize">
+                <div class="mini-icon" @click.stop="minimize">
                     <div class="bg"></div>
                     <img src="/img/caption-minimize.svg" alt="" />
                 </div>
-                <div class="mini-icon" @click="resize">
+                <div class="mini-icon" @click.stop="resize">
                     <div class="bg"></div>
                     <img src="/img/caption-resize.svg" alt="" />
                 </div>
-                <div class="mini-icon" @mouseup="emit('close')">
+                <div class="mini-icon" @click.stop="emit('close')">
                     <div class="bg"></div>
                     <img src="/img/caption-close.svg" alt="" />
                 </div>
@@ -43,7 +43,7 @@
 </template>
 
 <script lang="ts" setup>
-import { IziBaiz, R } from "izibaiz";
+import { useMinimizeModal } from "~/composables/useMinimizeModal";
 import { useResizeModal } from "~/composables/useResizeModal";
 import type { ModalState } from "~/types/modalTypes";
 
@@ -59,9 +59,6 @@ const modalRef = ref<HTMLDivElement | null>(null);
 const tabBar = ref<HTMLDivElement | null>(null);
 const rezise = ref<HTMLDivElement | null>(null);
 
-const minimizing = ref(false);
-const resizing = ref(false);
-
 const initialModalRect = ref({
     width: 0,
     height: 0,
@@ -73,65 +70,44 @@ const emit = defineEmits<{
 
 // TODO this will go away once nav is implemented - temporary
 const reopen = (e: MouseEvent) => {
-    if (minimizing.value && modalRef.value) {
+    if (modal.value.isMinimized && modalRef.value) {
         useOpenModal(modalRef.value);
         modal.value.isMinimized = false;
     }
 };
 
-const minimize = (e: MouseEvent) => {
-    e.preventDefault();
-    if (modalRef.value) {
-        new IziBaiz().fromTo(
-            modalRef.value,
-            {
-                width: modalRef.value.getBoundingClientRect().width,
-                height: modalRef.value.getBoundingClientRect().height,
-                top: modalRef.value.getBoundingClientRect().top,
-                left: modalRef.value.getBoundingClientRect().left,
-            },
-            {
-                width: 100,
-                height: 50,
-                top: window.innerHeight - 50,
-                left: 0,
-                duration: 0.5,
-                ease: R.Ease4([0.6, 0, 0.1, 1]),
-                onComplete: function () {
-                    modal.value.isMinimized = true;
-                },
-            }
-        );
-    }
+const minimize = async () => {
+    if (modal.value.isMinimized || !modalRef.value) return;
+
+    await useMinimizeModal(modalRef.value);
+    modal.value.isMinimized = true;
 };
-const resize = async (e: MouseEvent) => {
+
+const resize = async () => {
     if (!modalRef.value) return;
 
     // need to await to wait for the modal to be resized
-    await useResizeModal(modalRef.value, resizing.value);
-    resizing.value = !resizing.value;
+    await useResizeModal(modalRef.value, modal.value.isFullscreen);
+    modal.value.isFullscreen = !modal.value.isFullscreen;
 };
 
 const handleResize = (e: MouseEvent) => {
-    e.preventDefault();
-    if (modalRef.value) {
-        initialModalRect.value.width = modalRef.value.offsetWidth;
-        initialModalRect.value.height = modalRef.value.offsetHeight;
-    }
+    if (!modalRef.value) return;
+
+    initialModalRect.value.width = modalRef.value.offsetWidth;
+    initialModalRect.value.height = modalRef.value.offsetHeight;
 
     document.onmouseup = closeResize;
     document.onmousemove = elementDragResize;
 };
 
 const elementDragResize = (e: MouseEvent) => {
-    e.preventDefault();
+    if (!modalRef.value) return;
 
-    if (modalRef.value) {
-        modalRef.value.style.width =
-            e.clientX + 3 - modalRef.value.offsetLeft + "px";
-        modalRef.value.style.height =
-            e.clientY + 3 - modalRef.value.offsetTop + "px";
-    }
+    modalRef.value.style.width =
+        e.clientX + 3 - modalRef.value.offsetLeft + "px";
+    modalRef.value.style.height =
+        e.clientY + 3 - modalRef.value.offsetTop + "px";
 };
 
 const closeResize = () => {
@@ -140,17 +116,20 @@ const closeResize = () => {
 };
 
 const onMouseDown = (e: MouseEvent) => {
-    e.preventDefault();
+    if (!modalRef.value) return;
+
     modal.value.position.pos3 = e.clientX;
     modal.value.position.pos4 = e.clientY;
-    if (modalRef.value) {
-        modalRef.value.style.zIndex = "10000";
-    }
+
+    modalRef.value.style.zIndex = "10000";
+
     document.onmouseup = closeDragElement;
     document.onmousemove = elementDrag;
 };
 
 const elementDrag = (e: MouseEvent) => {
+    if (!modalRef.value) return;
+
     const { pos1, pos2, pos3, pos4 } = modal.value.position;
 
     modal.value.position.pos1 = pos3 - e.clientX;
@@ -158,16 +137,14 @@ const elementDrag = (e: MouseEvent) => {
     modal.value.position.pos3 = e.clientX;
     modal.value.position.pos4 = e.clientY;
 
-    if (modalRef.value) {
-        modalRef.value.style.top = modalRef.value.offsetTop - pos2 + "px";
-        modalRef.value.style.left = modalRef.value.offsetLeft - pos1 + "px";
-    }
+    modalRef.value.style.top = modalRef.value.offsetTop - pos2 + "px";
+    modalRef.value.style.left = modalRef.value.offsetLeft - pos1 + "px";
 };
 
 const closeDragElement = () => {
-    if (modalRef.value) {
-        modalRef.value.style.zIndex = "10";
-    }
+    if (!modalRef.value) return;
+
+    modalRef.value.style.zIndex = "10";
     document.onmouseup = null;
     document.onmousemove = null;
 };

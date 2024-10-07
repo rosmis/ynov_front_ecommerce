@@ -3,8 +3,6 @@ import { IziBaiz, R } from "izibaiz";
 export const useResizeModal = (modal: HTMLDivElement, isResized: boolean) => {
     const izibaiz = new IziBaiz();
 
-    console.log("isResized", isResized);
-
     return !isResized
         ? izibaiz.fromTo(
               modal,

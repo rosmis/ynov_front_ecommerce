@@ -10,6 +10,7 @@ export interface ModalPosition {
 export interface ModalState {
     position: ModalPosition;
     isMinimized: boolean;
+    isFullscreen: boolean;
     zIndex: number;
     isOpened: boolean;
     meta: AppModal;
