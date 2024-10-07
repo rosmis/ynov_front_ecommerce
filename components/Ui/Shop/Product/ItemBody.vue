@@ -19,34 +19,41 @@ const setProductItem = (variant: ProductVariant, quantity: number) => {
 </script>
 
 <template>
-    <div v-if="store.selectedProduct" class="flex flex-col items-start gap-4">
-        <div class="flex items-center gap-4">
-            <div
-                v-for="variant in store.selectedProduct.variants"
-                class="size-4"
-                @click="selectedVariant = variant"
-            >
-                <span>{{ variant.title }}</span>
+    <div class="desc_product_wrapper">
+        <div class="info">
+            <div>
+                <span>T shirt</span>
+            </div>
+            <div>
+                <span>/Danger rapproché anniversary shirt 100% coton produced in France </span>
             </div>
         </div>
+        <div class="action">
+            <div class="btn_wrapper">
+                <div class="variant_wrapper">
+                    <button>S</button>
+                    <button class="--active">M</button>
+                    <button>L</button>
+                    <button class="--disable">XL</button>
+                </div>
+                <select v-model="selectedQuantity">
+                    <option :value="undefined">1</option>
+                    <option :value="1">1</option>
+                    <option :value="2">2</option>
+                    <option :value="2">3</option>
+                </select>
+               
 
-        <select v-model="selectedQuantity">
-            <option :value="undefined">Selectionner une quantité</option>
-            <option :value="1">1</option>
-            <option :value="2">2</option>
-            <option :value="2">3</option>
-        </select>
+              
+            </div>
+            <button class="button-primary">
+                Ajouter au panier
+            </button>
 
-        <button
-            v-if="selectedVariant && selectedQuantity"
-            @click="setProductItem(selectedVariant, selectedQuantity)"
-        >
-            Ajouter au panier
-        </button>
-
-        <pre>
-            {{ selectedVariant }}
-            {{ selectedQuantity }}
-        </pre>
+            <pre>
+                {{ selectedVariant }}
+                {{ selectedQuantity }}
+            </pre>
+        </div>
     </div>
 </template>

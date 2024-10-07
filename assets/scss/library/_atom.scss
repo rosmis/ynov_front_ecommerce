@@ -1,6 +1,10 @@
 .button-primary{
     padding: 0.85rem 1.5rem;
-    background: $menu-gradient;
+    background: linear-gradient(
+                                180deg,
+                                rgba(107, 44, 39, 1) 0%,
+                                rgba(187, 1, 6, 1) 100%
+                            );
     border-top: 0.1rem solid $white;
     border-left: 0.1rem solid $white;
     border-right: 0.1rem solid $grey;
