@@ -35,7 +35,7 @@
         <div class="w">
             <slot />
         </div>
-        <div class="rezise" @click.stop="resized"></div>
+        <div class="rezise" @mousedown="handleResize"></div>
         <div class="background">
             <div class="linear-white"></div>
         </div>
@@ -72,14 +72,14 @@ const emit = defineEmits<{
 }>();
 
 // TODO this will go away once nav is implemented - temporary
-function reopen(e: MouseEvent) {
+const reopen = (e: MouseEvent) => {
     if (minimizing.value && modalRef.value) {
         useOpenModal(modalRef.value);
         modal.value.isMinimized = false;
     }
-}
+};
 
-function minimize(e: MouseEvent) {
+const minimize = (e: MouseEvent) => {
     e.preventDefault();
     if (modalRef.value) {
         new IziBaiz().fromTo(
@@ -103,24 +103,16 @@ function minimize(e: MouseEvent) {
             }
         );
     }
-}
-function resize(e: MouseEvent) {
+};
+const resize = async (e: MouseEvent) => {
     if (!modalRef.value) return;
 
-    if (resizing.value) {
-        resizing.value = false;
-        useResizeModal(modalRef.value, resizing.value);
-        console.log("resize true");
+    // need to await to wait for the modal to be resized
+    await useResizeModal(modalRef.value, resizing.value);
+    resizing.value = !resizing.value;
+};
 
-        return;
-    }
-
-    resizing.value = true;
-    console.log("resize true");
-    useResizeModal(modalRef.value, resizing.value);
-}
-
-function resized(e: MouseEvent) {
+const handleResize = (e: MouseEvent) => {
     e.preventDefault();
     if (modalRef.value) {
         initialModalRect.value.width = modalRef.value.offsetWidth;
@@ -129,9 +121,9 @@ function resized(e: MouseEvent) {
 
     document.onmouseup = closeResize;
     document.onmousemove = elementDragResize;
-}
+};
 
-function elementDragResize(e: MouseEvent) {
+const elementDragResize = (e: MouseEvent) => {
     e.preventDefault();
 
     if (modalRef.value) {
@@ -140,14 +132,14 @@ function elementDragResize(e: MouseEvent) {
         modalRef.value.style.height =
             e.clientY + 3 - modalRef.value.offsetTop + "px";
     }
-}
+};
 
-function closeResize() {
+const closeResize = () => {
     document.onmouseup = null;
     document.onmousemove = null;
-}
+};
 
-function onMouseDown(e: MouseEvent) {
+const onMouseDown = (e: MouseEvent) => {
     e.preventDefault();
     modal.value.position.pos3 = e.clientX;
     modal.value.position.pos4 = e.clientY;
@@ -156,9 +148,9 @@ function onMouseDown(e: MouseEvent) {
     }
     document.onmouseup = closeDragElement;
     document.onmousemove = elementDrag;
-}
+};
 
-function elementDrag(e: MouseEvent) {
+const elementDrag = (e: MouseEvent) => {
     const { pos1, pos2, pos3, pos4 } = modal.value.position;
 
     modal.value.position.pos1 = pos3 - e.clientX;
@@ -170,22 +162,22 @@ function elementDrag(e: MouseEvent) {
         modalRef.value.style.top = modalRef.value.offsetTop - pos2 + "px";
         modalRef.value.style.left = modalRef.value.offsetLeft - pos1 + "px";
     }
-}
+};
 
-function closeDragElement() {
+const closeDragElement = () => {
     if (modalRef.value) {
         modalRef.value.style.zIndex = "10";
     }
     document.onmouseup = null;
     document.onmousemove = null;
-}
+};
 
 onMounted(() => {
     if (tabBar.value) {
         tabBar.value.onmousedown = onMouseDown;
     }
     if (rezise.value) {
-        rezise.value.onmousedown = resized;
+        rezise.value.onmousedown = handleResize;
     }
 });
 

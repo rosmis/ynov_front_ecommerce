@@ -32,15 +32,21 @@
             "
         />
 
-        <UiOsModal
-            v-if="!!activeTerminalModal"
-            :class="{ visible: !!activeTerminalModal }"
-            :modal="activeTerminalModal"
-            :index="0"
-            @close="modalStore.toggleModal(DeskType.Terminal)"
+        <template
+            v-for="(activeModal, index) in modalStore.modalsState.values()"
         >
-            <Terminal :modalType="DeskType.Terminal" />
-        </UiOsModal>
+            <UiOsModal
+                :modelValue="activeModal"
+                :class="{
+                    visible: modalStore.modalsState.get(activeModal.meta.type)
+                        ?.isOpened,
+                }"
+                :index="index"
+                @close="modalStore.toggleModal(DeskType.Terminal)"
+            >
+                <Terminal :modalType="DeskType.Terminal" />
+            </UiOsModal>
+        </template>
     </div>
 </template>
 
@@ -59,8 +65,4 @@ const credentials = ref({
 
 const deskStore = useDeskStore();
 const modalStore = useModalStore();
-
-const activeTerminalModal = computed(() =>
-    modalStore.activeModals.find((modal) => modal.id === DeskType.Terminal)
-);
 </script>
