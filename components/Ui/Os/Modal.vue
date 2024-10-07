@@ -3,7 +3,7 @@
         ref="modalRef"
         class="os-modal"
         :style="{
-            zIndex: (index + 1) * 10,
+            zIndex: modal.zIndex,
         }"
     >
         <div
@@ -45,15 +45,14 @@
 <script lang="ts" setup>
 import { useMinimizeModal } from "~/composables/useMinimizeModal";
 import { useResizeModal } from "~/composables/useResizeModal";
+import { useModalStore } from "~/store/modalStore";
 import type { ModalState } from "~/types/modalTypes";
-
-defineProps<{
-    index: number;
-}>();
 
 const modal = defineModel<ModalState>({
     default: undefined,
 });
+
+const modalStore = useModalStore();
 
 const modalRef = ref<HTMLDivElement | null>(null);
 const tabBar = ref<HTMLDivElement | null>(null);
@@ -68,12 +67,18 @@ const emit = defineEmits<{
     (event: "close"): void;
 }>();
 
+// TODO
+const handleModalClick = () => {
+    modalStore.setModalZIndex(modal.value.meta.type);
+    reopen();
+};
+
 // TODO this will go away once nav is implemented - temporary
-const reopen = (e: MouseEvent) => {
-    if (modal.value.isMinimized && modalRef.value) {
-        useOpenModal(modalRef.value);
-        modal.value.isMinimized = false;
-    }
+const reopen = () => {
+    if (!modal.value.isMinimized || !modalRef.value) return;
+
+    useOpenModal(modalRef.value);
+    modal.value.isMinimized = false;
 };
 
 const minimize = async () => {
