@@ -6,23 +6,22 @@
 
         <UiOsDesktop />
 
-        <template v-if="deskStore.activeModals.length">
-            <template v-for="(activeModal, index) in deskStore.activeModals">
-                <UiOsModal
-                    :class="{
-                        visible: deskStore.openModalsState[activeModal.id],
-                    }"
-                    :modal="activeModal"
-                    :index="index"
-                    @close="deskStore.toggleModal(activeModal.id)"
-                >
-                    <component
-                        :is="resolveComponent(activeModal.id)"
-                        :modal-type="activeModal.id"
-                    />
-                </UiOsModal>
-            </template>
+        <template v-for="activeModal in modalStore.modalsState.values()">
+            <UiOsModal
+                :modelValue="activeModal"
+                :class="{
+                    visible: modalStore.modalsState.get(activeModal.meta.type)
+                        ?.isOpened,
+                }"
+                @close="modalStore.toggleModal(activeModal.meta.type)"
+            >
+                <component
+                    :is="resolveComponent(activeModal.meta.type)"
+                    :modal-type="activeModal.meta.type"
+                />
+            </UiOsModal>
         </template>
+
         <UiOsBottomBar />
     </div>
 </template>
@@ -35,11 +34,13 @@ import ProductItem from "~/components/Ui/App/ProductItem.vue";
 import { useDeskStore } from "~/store/deskStore";
 import type { DeskType as DeskTypeType } from "~/types/deskTypes";
 import { DeskType } from "~/types/deskTypes";
+import { useModalStore } from "~/store/modalStore";
 
 const { logout } = useSanctumAuth();
 const user = useSanctumUser();
 
 const deskStore = useDeskStore();
+const modalStore = useModalStore();
 
 const resolveComponent = (component: DeskTypeType) => {
     switch (component) {

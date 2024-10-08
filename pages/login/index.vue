@@ -28,23 +28,28 @@
 
         <UiOsIcon
             :icon="
-                reactiveDeskIcons.find((icon) => icon.id === DeskType.Terminal)!
+                deskStore.reactiveDeskIcons.find((icon) => icon.id === DeskType.Terminal)!
             "
         />
 
-        <UiOsModal
-            v-if="!!activeTerminalModal"
-            :class="{ visible: !!activeTerminalModal }"
-            :modal="activeTerminalModal"
-            @close="toggleModal(DeskType.Terminal)"
-        >
-            <Terminal :modalType="DeskType.Terminal" />
-        </UiOsModal>
+        <template v-for="activeModal in modalStore.modalsState.values()">
+            <UiOsModal
+                :modelValue="activeModal"
+                :class="{
+                    visible: modalStore.modalsState.get(activeModal.meta.type)
+                        ?.isOpened,
+                }"
+                @close="modalStore.toggleModal(DeskType.Terminal)"
+            >
+                <Terminal :modalType="DeskType.Terminal" />
+            </UiOsModal>
+        </template>
     </div>
 </template>
 
 <script lang="ts" setup>
 import { useDeskStore } from "~/store/deskStore";
+import { useModalStore } from "~/store/modalStore";
 import { DeskType, type AppModal } from "~/types/deskTypes";
 
 const { login, logout } = useSanctumAuth();
@@ -55,10 +60,6 @@ const credentials = ref({
     password: "password",
 });
 
-const { reactiveDeskIcons, activeModals } = storeToRefs(useDeskStore());
-const { toggleModal } = useDeskStore();
-
-const activeTerminalModal = computed(() =>
-    activeModals.value.find((modal) => modal.id === DeskType.Terminal)
-);
+const deskStore = useDeskStore();
+const modalStore = useModalStore();
 </script>
