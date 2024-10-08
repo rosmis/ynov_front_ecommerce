@@ -33,15 +33,8 @@
         />
 
         <template v-for="activeModal in modalStore.modalsState.values()">
-            <UiOsModal
-                :modelValue="activeModal"
-                :class="{
-                    visible: modalStore.modalsState.get(activeModal.meta.type)
-                        ?.isOpened,
-                }"
-                @close="modalStore.toggleModal(DeskType.Terminal)"
-            >
-                <Terminal :modalType="DeskType.Terminal" />
+            <UiOsModal :modelValue="activeModal">
+                <UiAppTerminal :modalType="DeskType.Terminal" />
             </UiOsModal>
         </template>
     </div>

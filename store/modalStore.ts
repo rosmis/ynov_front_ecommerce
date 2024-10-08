@@ -12,13 +12,14 @@ export const useModalStore = defineStore("modal", () => {
     const modalsState = ref<Map<DeskType, ModalState>>(new Map());
 
     const toggleModal = (type: DeskType): void => {
-        if (!modalsState.value.has(type)) setInitialModalState(type);
+        const selectedModalState = modalsState.value.get(type);
 
-        const modalState = modalsState.value.get(type)!;
-        modalsState.value.set(type, {
-            ...modalState,
-            isOpened: !modalState.isOpened,
-        });
+        if (selectedModalState) {
+            modalsState.value.delete(type);
+            return;
+        }
+
+        setInitialModalState(type);
     };
 
     const setInitialModalState = (type: DeskType): void => {
@@ -27,7 +28,6 @@ export const useModalStore = defineStore("modal", () => {
             isMinimized: false,
             isFullscreen: false,
             zIndex: (modalsState.value.size + 1) * 10,
-            isOpened: false,
             meta: appModalsMap.get(type)!,
         });
     };

@@ -7,14 +7,7 @@
         <UiOsDesktop />
 
         <template v-for="activeModal in modalStore.modalsState.values()">
-            <UiOsModal
-                :modelValue="activeModal"
-                :class="{
-                    visible: modalStore.modalsState.get(activeModal.meta.type)
-                        ?.isOpened,
-                }"
-                @close="modalStore.toggleModal(activeModal.meta.type)"
-            >
+            <UiOsModal :modelValue="activeModal">
                 <component
                     :is="useResolveComponent(activeModal.meta.type)"
                     :modal-type="activeModal.meta.type"

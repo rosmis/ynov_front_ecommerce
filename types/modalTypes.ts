@@ -12,6 +12,5 @@ export interface ModalState {
     isMinimized: boolean;
     isFullscreen: boolean;
     zIndex: number;
-    isOpened: boolean;
     meta: AppModal;
 }

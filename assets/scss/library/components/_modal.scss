@@ -1,6 +1,5 @@
 
 .os-modal{
-    display: none;
     position: absolute;
     width: 50vw;
     top: 200px;
@@ -11,10 +10,6 @@
     border-right: 1px solid $blue-cyan;
     border-radius: 5px 5px 0px 0px;
     overflow: hidden;
-    z-index: 1;
-    &.visible{
-        display: block;
-    }
     .tab-bar{
         position: absolute;
         user-select: none;
