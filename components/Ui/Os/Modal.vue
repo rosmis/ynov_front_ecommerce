@@ -7,10 +7,9 @@
         }"
     >
         <div
-            ref="tabBar"
             class="tab-bar"
-            @mousedown.stop="onMouseDown"
-            @click.stop="reopen"
+            @mousedown="onMouseDown"
+            @click.stop="handleModalClick"
             @dblclick.stop="resize"
         >
             <div class="icon">
@@ -52,25 +51,15 @@ const modal = defineModel<ModalState>({
 const modalStore = useModalStore();
 
 const modalRef = ref<HTMLDivElement | null>(null);
-const tabBar = ref<HTMLDivElement | null>(null);
-const rezise = ref<HTMLDivElement | null>(null);
-
-const initialModalRect = ref({
-    width: 0,
-    height: 0,
-});
 
 const emit = defineEmits<{
     (event: "close"): void;
 }>();
 
-// TODO
+// TODO this will go away once nav is implemented - temporary
 const handleModalClick = () => {
-    modalStore.setModalZIndex(modal.value.meta.type);
     reopen();
 };
-
-// TODO this will go away once nav is implemented - temporary
 const reopen = () => {
     if (!modal.value.isMinimized || !modalRef.value) return;
 
@@ -93,17 +82,14 @@ const resize = async () => {
     modal.value.isFullscreen = !modal.value.isFullscreen;
 };
 
-const handleResize = (e: MouseEvent) => {
+const handleResize = () => {
     if (!modalRef.value) return;
 
-    initialModalRect.value.width = modalRef.value.offsetWidth;
-    initialModalRect.value.height = modalRef.value.offsetHeight;
-
-    document.onmouseup = closeResize;
-    document.onmousemove = elementDragResize;
+    document.onmouseup = resetMouseEvents;
+    document.onmousemove = resizeModal;
 };
 
-const elementDragResize = (e: MouseEvent) => {
+const resizeModal = (e: MouseEvent) => {
     if (!modalRef.value) return;
 
     modalRef.value.style.width =
@@ -112,24 +98,19 @@ const elementDragResize = (e: MouseEvent) => {
         e.clientY + 3 - modalRef.value.offsetTop + "px";
 };
 
-const closeResize = () => {
-    document.onmouseup = null;
-    document.onmousemove = null;
-};
-
 const onMouseDown = (e: MouseEvent) => {
     if (!modalRef.value) return;
+
+    modalStore.setModalZIndex(modal.value.meta.type);
 
     modal.value.position.pos3 = e.clientX;
     modal.value.position.pos4 = e.clientY;
 
-    modalRef.value.style.zIndex = "10000";
-
-    document.onmouseup = closeDragElement;
-    document.onmousemove = elementDrag;
+    document.onmouseup = resetMouseEvents;
+    document.onmousemove = dragModalPosition;
 };
 
-const elementDrag = (e: MouseEvent) => {
+const dragModalPosition = (e: MouseEvent) => {
     if (!modalRef.value) return;
 
     const { pos1, pos2, pos3, pos4 } = modal.value.position;
@@ -143,29 +124,8 @@ const elementDrag = (e: MouseEvent) => {
     modalRef.value.style.left = modalRef.value.offsetLeft - pos1 + "px";
 };
 
-const closeDragElement = () => {
-    if (!modalRef.value) return;
-
-    modalRef.value.style.zIndex = "10";
+const resetMouseEvents = () => {
     document.onmouseup = null;
     document.onmousemove = null;
 };
-
-onMounted(() => {
-    if (tabBar.value) {
-        tabBar.value.onmousedown = onMouseDown;
-    }
-    if (rezise.value) {
-        rezise.value.onmousedown = handleResize;
-    }
-});
-
-onUnmounted(() => {
-    if (tabBar.value) {
-        tabBar.value.onmousedown = null;
-    }
-    if (rezise.value) {
-        rezise.value.onmousedown = null;
-    }
-});
 </script>
