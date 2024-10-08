@@ -1,47 +1,44 @@
 <template>
-    <Transition name="modal_transition">
+    <div
+        ref="modalRef"
+        class="os-modal"
+        :style="{
+            zIndex: modal.zIndex,
+        }"
+    >
         <div
-            v-if="modal"
-            ref="modalRef"
-            class="os-modal"
-            :style="{
-                zIndex: modal.zIndex,
-            }"
+            class="tab-bar"
+            @mousedown="onMouseDown"
+            @click.stop="handleModalClick"
+            @dblclick.stop="resize"
         >
-            <div
-                class="tab-bar"
-                @mousedown="onMouseDown"
-                @click.stop="handleModalClick"
-                @dblclick.stop="resize"
-            >
-                <div class="icon">
-                    <img :src="modal.meta.icon" alt="" />
-                    <span class="text__glitched">{{ modal.meta.label }}</span>
-                </div>
-                <div class="action-tab">
-                    <div class="mini-icon" @click.stop="minimize">
-                        <img src="/img/caption-minimize.svg" alt="" />
-                    </div>
-                    <div class="mini-icon" @click.stop="resize">
-                        <img src="/img/caption-resize.svg" alt="" />
-                    </div>
-                    <div
-                        class="mini-icon"
-                        @click.stop="modalStore.toggleModal(modal.meta.type)"
-                    >
-                        <img src="/img/caption-close.svg" alt="" />
-                    </div>
-                </div>
+            <div class="icon">
+                <img :src="modal.meta.icon" alt="" />
+                <span class="text__glitched">{{ modal.meta.label }}</span>
             </div>
-            <div class="w">
-                <slot />
-            </div>
-            <div class="rezise" @mousedown="handleResize"></div>
-            <div class="background">
-                <div class="linear-white"></div>
+            <div class="action-tab">
+                <div class="mini-icon" @click.stop="minimize">
+                    <img src="/img/caption-minimize.svg" alt="" />
+                </div>
+                <div class="mini-icon" @click.stop="resize">
+                    <img src="/img/caption-resize.svg" alt="" />
+                </div>
+                <div
+                    class="mini-icon"
+                    @click.stop="modalStore.toggleModal(modal.meta.type)"
+                >
+                    <img src="/img/caption-close.svg" alt="" />
+                </div>
             </div>
         </div>
-    </Transition>
+        <div class="w">
+            <slot />
+        </div>
+        <div class="rezise" @mousedown="handleResize"></div>
+        <div class="background">
+            <div class="linear-white"></div>
+        </div>
+    </div>
 </template>
 
 <script lang="ts" setup>
@@ -145,18 +142,3 @@ const resetMouseEvents = () => {
     document.onmousemove = null;
 };
 </script>
-
-<style scoped>
-/* make a basic opacity transition */
-
-.modal_transition-enter-active,
-.modal_transition-leave-active {
-    transition: opacity 0.5s;
-    opacity: 1;
-}
-
-.modal_transition-enter,
-.modal_transition-leave-to {
-    opacity: 0;
-}
-</style>

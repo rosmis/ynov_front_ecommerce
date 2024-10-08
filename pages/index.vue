@@ -6,14 +6,18 @@
 
         <UiOsDesktop />
 
-        <template v-for="activeModal in modalStore.modalsState.values()">
-            <UiOsModal :modelValue="activeModal">
+        <TransitionGroup name="modal_transition">
+            <UiOsModal
+                v-for="(activeModal, index) in modalStore.modalsState.values()"
+                :modelValue="activeModal"
+                :key="`modal-${index}`"
+            >
                 <component
                     :is="useResolveComponent(activeModal.meta.type)"
                     :modal-type="activeModal.meta.type"
                 />
             </UiOsModal>
-        </template>
+        </TransitionGroup>
 
         <UiOsBottomBar />
     </div>
@@ -25,3 +29,15 @@ import { useModalStore } from "~/store/modalStore";
 
 const modalStore = useModalStore();
 </script>
+
+<style scoped>
+.modal_transition-enter-active,
+.modal_transition-leave-active {
+    transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+}
+.modal_transition-enter-from,
+.modal_transition-leave-to {
+    opacity: 0;
+    transform: scale(0.3);
+}
+</style>
