@@ -44,6 +44,7 @@ import { useResizeModal } from "~/composables/modal/useResizeModal";
 import { useOpenModal } from "~/composables/modal/useOpenModal";
 import { useModalStore } from "~/store/modalStore";
 import type { ModalState } from "~/types/modalTypes";
+import { useCalculateNewModalPosition } from "~/composables/modal/useCalculateNewModalPosition";
 
 const modal = defineModel<ModalState>({
     default: undefined,
@@ -114,15 +115,27 @@ const onMouseDown = (e: MouseEvent) => {
 const dragModalPosition = (e: MouseEvent) => {
     if (!modalRef.value) return;
 
-    const { pos1, pos2, pos3, pos4 } = modal.value.position;
+    updateModalPosition(e);
+    const { newTop, newLeft } = useCalculateNewModalPosition(
+        modal.value,
+        modalRef.value
+    );
+
+    applyConstrainedPosition(newTop, newLeft);
+};
+
+const updateModalPosition = (e: MouseEvent) => {
+    const { pos3, pos4 } = modal.value.position;
 
     modal.value.position.pos1 = pos3 - e.clientX;
     modal.value.position.pos2 = pos4 - e.clientY;
     modal.value.position.pos3 = e.clientX;
     modal.value.position.pos4 = e.clientY;
+};
 
-    modalRef.value.style.top = modalRef.value.offsetTop - pos2 + "px";
-    modalRef.value.style.left = modalRef.value.offsetLeft - pos1 + "px";
+const applyConstrainedPosition = (newTop: number, newLeft: number) => {
+    modalRef.value!.style.top = newTop + "px";
+    modalRef.value!.style.left = newLeft + "px";
 };
 
 const resetMouseEvents = () => {
