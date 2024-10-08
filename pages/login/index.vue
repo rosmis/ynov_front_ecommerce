@@ -50,7 +50,7 @@
 <script lang="ts" setup>
 import { useDeskStore } from "~/store/deskStore";
 import { useModalStore } from "~/store/modalStore";
-import { DeskType, type AppModal } from "~/types/deskTypes";
+import { DeskType } from "~/types/deskTypes";
 
 const { login, logout } = useSanctumAuth();
 const user = useSanctumUser();

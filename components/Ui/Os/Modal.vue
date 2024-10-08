@@ -39,8 +39,9 @@
 </template>
 
 <script lang="ts" setup>
-import { useMinimizeModal } from "~/composables/useMinimizeModal";
-import { useResizeModal } from "~/composables/useResizeModal";
+import { useMinimizeModal } from "~/composables/modal/useMinimizeModal";
+import { useResizeModal } from "~/composables/modal/useResizeModal";
+import { useOpenModal } from "~/composables/modal/useOpenModal";
 import { useModalStore } from "~/store/modalStore";
 import type { ModalState } from "~/types/modalTypes";
 
