@@ -1,6 +1,6 @@
 <template>
     <div class="os-bottom">
-        <div class="menu" ref="start">
+        <div class="menu" ref="start" :class="{ focused: startMenuIsActive }">
             <div class="icon">
                 <img src="/img/icon-start.png" alt="" />
             </div>
@@ -26,11 +26,11 @@ import UiOsStartMenu from "./StartMenu.vue";
 
 const start = ref<HTMLDivElement | null>(null);
 const startMenu = ref<InstanceType<typeof UiOsStartMenu> | null>(null);
-let startMenuIsActive = false;
+let startMenuIsActive = ref(false);
 
 function toggleStart() {
-    if (startMenuIsActive) {
-        startMenuIsActive = false;
+    if (startMenuIsActive.value) {
+        startMenuIsActive.value = false;
         if (startMenu.value) {
             startMenu.value.$el.style.pointerEvents = "none";
             startMenu.value.$el.style.zIndex = "-1";
@@ -49,7 +49,7 @@ function toggleStart() {
             );
         }
     } else {
-        startMenuIsActive = true;
+        startMenuIsActive.value = true;
         if (startMenu.value) {
             startMenu.value.$el.style.pointerEvents = "all";
             new IziBaiz().fromTo(
@@ -78,7 +78,7 @@ function handleDocumentClick(event: MouseEvent) {
         startMenu.value &&
         !start.value.contains(event.target as Node)
     ) {
-        if (startMenuIsActive) {
+        if (startMenuIsActive.value) {
             toggleStart();
         }
     }

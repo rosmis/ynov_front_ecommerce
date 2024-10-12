@@ -36,6 +36,20 @@
             background-color: $red-spk-700;
             border-radius: 0 40px 40px 0;
             box-shadow: inset 5px 20px 30px 5px #110101;
+            border: 2px solid #00000080;
+            transition: .5s ease background-color;
+        }
+        &:hover{
+            &:before{
+                background-color: $red-spk-500;
+            }
+            
+        }
+        &.focused{
+            &:before{
+                background-color: $red-spk-900;
+            }
+            
         }
     }
     .info{
