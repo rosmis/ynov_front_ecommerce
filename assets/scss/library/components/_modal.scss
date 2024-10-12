@@ -1,6 +1,4 @@
-
 .os-modal{
-    display: none;
     position: absolute;
     width: 50vw;
     top: 200px;
@@ -11,24 +9,19 @@
     border-right: 1px solid $blue-cyan;
     border-radius: 5px 5px 0px 0px;
     overflow: hidden;
-    z-index: 1;
-    &.visible{
-        display: block;
-    }
     .tab-bar{
         position: absolute;
         user-select: none;
         top: 0;
         background: $red-gradient;
-        height: 30px;
+        height: 28px;
         width: 100%;
-        padding: 5px;
         display: flex;
-        align-items: center;
         justify-content: space-between;
         .icon{
             display: flex;
             align-items: center;
+            padding: 5px;
             img{
                 width: 20px;
                 height: 20px;
@@ -41,31 +34,49 @@
         .action-tab{
             display: flex;
             justify-content: space-between;
+            margin-right: 6px;
+            margin-bottom: 15px;
+            outline: 1px solid $white;
+            border-radius: 0px 0px 3px 3px;
             .mini-icon{
                 position: relative;
-                padding: 4px 10px;
-                border-radius: 2px;
-                margin: 1px;
-                background-color: $red-termal-800;
+                padding: 2px 8px;
                 z-index: 1;
                 cursor: pointer;
-                .bg{
-                    position: absolute;
-                    inset: 1px;
-                    border-radius: 1px;
-                    border: 1px solid $white-50;
-                    background: $red-gradient-90;
-                    z-index: -1;
+                transition: .25s  box-shadow ease;
+                box-shadow: 0px 0px 0px 0px transparent;
+                background: transparent;
+                &:nth-child(1){
+                    border-right: 1px solid $white;
+                    border-radius: 0px 0px 0px 3px;
+                }
+                &:nth-child(3){
+                    border-left: 1px solid $white;
+                    border-radius: 0px 0px 3px 0px;
+                }
+                &:hover{
+                    &:nth-child(1){
+                        background: linear-gradient(180deg, rgba(202,165,2,1) 0%, rgba(190,155,0,1) 50%, rgba(108,88,0,1) 50%, rgba(72,59,0,1) 100%);
+                        box-shadow: 0px 0px 10px 0px #CAA502;
+                    }
+                    &:nth-child(2){
+                        background: linear-gradient(180deg, rgba(47,197,172,1) 0%, rgba(42,177,155,1) 50%, rgba(21,72,63,1) 50%, rgba(0,0,0,1) 100%);
+                        box-shadow: 0px 0px 10px 0px #2FC5AC;
+                    }
+                    &:nth-child(3){
+                        background: linear-gradient(180deg, rgba(203,37,55,1) 0%, rgba(166,30,45,1) 50%, rgba(59,11,16,1) 50%, rgba(36,7,10,1) 100%);
+                        box-shadow: 0px 0px 10px 0px #C22435;
+                    }
                 }
             }
         }
     }
     .w{
         margin: 5px;
-        margin-top: 30px;
+        margin-top: 28px;
         border: 1px solid $red-spk-700;
         width: calc(100% - 10px);
-        height: calc(100% - 35px);
+        height: calc(100% - 33px);
         overflow: hidden;
         .iframe{
             min-width: 400px;
