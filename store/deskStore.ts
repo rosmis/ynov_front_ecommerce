@@ -1,24 +1,7 @@
-import {
-    DeskType,
-    appModals,
-    deskIcons,
-    type AppModal,
-    type DeskIcon,
-} from "~/types/deskTypes";
+import { DeskType, deskIcons, type DeskIcon } from "~/types/deskTypes";
 
 export const useDeskStore = defineStore("desk", () => {
     const reactiveDeskIcons = ref<DeskIcon[]>(deskIcons);
-    const openModalsState = ref<{
-        [key in DeskType]?: boolean;
-    }>({});
-
-    const activeModals = computed<AppModal[]>(() => {
-        return appModals.filter((modal) => openModalsState.value[modal.id]);
-    });
-
-    const toggleModal = (id: DeskType): void => {
-        openModalsState.value[id] = !openModalsState.value[id];
-    };
 
     const toggleIconFocus = (id: DeskType): void => {
         reactiveDeskIcons.value = reactiveDeskIcons.value.map((icon) => {
@@ -39,10 +22,7 @@ export const useDeskStore = defineStore("desk", () => {
 
     return {
         reactiveDeskIcons,
-        openModalsState,
-        toggleModal,
         toggleIconFocus,
         toggleUnfocus,
-        activeModals,
     };
 });

@@ -78,6 +78,9 @@
         width: calc(100% - 10px);
         height: calc(100% - 33px);
         overflow: hidden;
+        background-color: $black;
+        min-width: 400px;
+        min-height: 600px;
         .iframe{
             min-width: 400px;
             min-height: 600px;

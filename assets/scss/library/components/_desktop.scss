@@ -11,4 +11,7 @@
     grid-template-rows: repeat(auto-fill, 125px);
     padding: 5px 0px;
     place-content: flex-start;
+    .redits{
+        grid-area: 1 / 2 / 2 / 2; 
+    }
 }
