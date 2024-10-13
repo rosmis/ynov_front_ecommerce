@@ -20,14 +20,27 @@
         </TransitionGroup>
 
         <UiOsBottomBar />
+
+        <div
+            class="absolute top-0 right-0 size-20 bg-white"
+            @click="notificationStore.toggleNotification"
+        >
+            <span>toggle</span>
+        </div>
+
+        <Transition name="notification">
+            <UiOsNotification v-if="notificationStore.isOpened" />
+        </Transition>
     </div>
 </template>
 
 <script lang="ts" setup>
 import { useResolveComponent } from "~/composables/utils/useResolveComponent";
 import { useModalStore } from "~/store/modalStore";
+import { useNotificationStore } from "~/store/notification";
 
 const modalStore = useModalStore();
+const notificationStore = useNotificationStore();
 </script>
 
 <style scoped>
@@ -39,5 +52,18 @@ const modalStore = useModalStore();
 .modal_transition-leave-to {
     opacity: 0;
     transform: scale(0.3);
+}
+
+.notification-enter-active,
+.notification-leave-active {
+    transition: all 0.3s;
+}
+.notification-enter-from,
+.notification-leave-to {
+    transform: translateX(100%);
+}
+.notification-enter-to,
+.notification-leave-from {
+    transform: translateX(0);
 }
 </style>
