@@ -2,8 +2,9 @@
 
 <template>
     <div class="shop-w">
+        <UiShopHeaderBrowser />
         <p>SPK SUPPLY</p>
-        <div>
+        <div class="s-w">
             <UiShopProductsWrapper />
             <span></span>
             <UiShopCartWrapper />
