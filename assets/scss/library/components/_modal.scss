@@ -1,6 +1,5 @@
 
 .os-modal{
-    display: none;
     position: absolute;
     width: 50vw;
     top: 200px;
@@ -11,10 +10,6 @@
     border-right: 1px solid $blue-cyan;
     border-radius: 5px 5px 0px 0px;
     overflow: hidden;
-    z-index: 1;
-    &.visible{
-        display: block;
-    }
     .tab-bar{
         position: absolute;
         user-select: none;
@@ -22,13 +17,12 @@
         background: $red-gradient;
         height: 30px;
         width: 100%;
-        padding: 5px;
         display: flex;
-        align-items: center;
         justify-content: space-between;
         .icon{
             display: flex;
             align-items: center;
+            padding: 5px;
             img{
                 width: 20px;
                 height: 20px;
@@ -41,21 +35,23 @@
         .action-tab{
             display: flex;
             justify-content: space-between;
+            padding-right: 6px;
+            padding-bottom: 10px;
             .mini-icon{
                 position: relative;
                 padding: 4px 10px;
-                border-radius: 2px;
-                margin: 1px;
-                background-color: $red-termal-800;
                 z-index: 1;
                 cursor: pointer;
-                .bg{
-                    position: absolute;
-                    inset: 1px;
-                    border-radius: 1px;
-                    border: 1px solid $white-50;
-                    background: $red-gradient-90;
-                    z-index: -1;
+                border: 1px solid $white;
+                transition: .25s filter ease;
+                &:nth-child(1){
+                    border-radius: 0 0 0 5px;
+                }
+                &:nth-child(3){
+                    border-radius: 0 0 5px 0;
+                }
+                &:hover{
+                    filter: brightness(0.5);
                 }
             }
         }
@@ -67,6 +63,9 @@
         width: calc(100% - 10px);
         height: calc(100% - 35px);
         overflow: hidden;
+        background-color: $black;
+        min-width: 400px;
+        min-height: 600px;
         .iframe{
             min-width: 400px;
             min-height: 600px;

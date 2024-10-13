@@ -1,23 +1,22 @@
 <template>
-    <div ref="desk" class="desk" @click="toggleUnfocus">
+    <div class="desk" @click="deskStore.toggleUnfocus">
         <template
-            v-for="(icon, index) in reactiveDeskIcons"
+            v-for="(icon, index) in deskStore.reactiveDeskIcons"
             :key="`icon-${index}`"
         >
             <UiOsIcon :icon="icon" />
         </template>
 
         <pre class="absolute top-0 right-0 text-white">
-                {{ openModalsState }}
+                {{ modalStore.modalsState }}
         </pre>
     </div>
 </template>
 
 <script lang="ts" setup>
 import { useDeskStore } from "~/store/deskStore";
+import { useModalStore } from "~/store/modalStore";
 
-const desk = ref<HTMLDivElement | null>(null);
-
-const { toggleUnfocus } = useDeskStore();
-const { openModalsState, reactiveDeskIcons } = storeToRefs(useDeskStore());
+const deskStore = useDeskStore();
+const modalStore = useModalStore();
 </script>

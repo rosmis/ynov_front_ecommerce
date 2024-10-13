@@ -6,43 +6,64 @@
 
         <UiOsDesktop />
 
-        <template v-if="activeModals.length">
-            <template v-for="activeModal in activeModals">
-                <UiOsModal
-                    :class="{ visible: openModalsState[activeModal.id] }"
-                    :modal="activeModal"
-                    @close="toggleModal(activeModal.id)"
-                >
-                    <component
-                        :is="resolveComponent(activeModal.id)"
-                        :modal-type="activeModal.id"
-                    />
-                </UiOsModal>
-            </template>
-        </template>
+        <TransitionGroup name="modal_transition">
+            <UiOsModal
+                v-for="(activeModal, index) in modalStore.modalsState.values()"
+                :modelValue="activeModal"
+                :key="`modal-${index}`"
+            >
+                <component
+                    :is="useResolveComponent(activeModal.meta.type)"
+                    :modal-type="activeModal.meta.type"
+                />
+            </UiOsModal>
+        </TransitionGroup>
+
         <UiOsBottomBar />
+
+        <div
+            class="absolute top-0 right-0 size-20 bg-white"
+            @click="notificationStore.toggleNotification"
+        >
+            <span>toggle</span>
+        </div>
+
+        <Transition name="notification">
+            <UiOsNotification v-if="notificationStore.isOpened" />
+        </Transition>
     </div>
 </template>
 
 <script lang="ts" setup>
-import Terminal from "~/components/Terminal.vue";
-import Iframe from "~/components/Ui/App/Iframe.vue";
-import { useDeskStore } from "~/store/deskStore";
-import type { DeskType as DeskTypeType } from "~/types/deskTypes";
-import { DeskType } from "~/types/deskTypes";
+import { useResolveComponent } from "~/composables/utils/useResolveComponent";
+import { useModalStore } from "~/store/modalStore";
+import { useNotificationStore } from "~/store/notification";
 
-const { logout } = useSanctumAuth();
-const user = useSanctumUser();
-
-const { toggleModal } = useDeskStore();
-const { openModalsState, activeModals } = storeToRefs(useDeskStore());
-
-const resolveComponent = (component: DeskTypeType) => {
-    switch (component) {
-        case DeskType.Terminal:
-            return Terminal;
-        default:
-            return Iframe;
-    }
-};
+const modalStore = useModalStore();
+const notificationStore = useNotificationStore();
 </script>
+
+<style scoped>
+.modal_transition-enter-active,
+.modal_transition-leave-active {
+    transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+}
+.modal_transition-enter-from,
+.modal_transition-leave-to {
+    opacity: 0;
+    transform: scale(0.3);
+}
+
+.notification-enter-active,
+.notification-leave-active {
+    transition: all 0.3s;
+}
+.notification-enter-from,
+.notification-leave-to {
+    transform: translateX(100%);
+}
+.notification-enter-to,
+.notification-leave-from {
+    transform: translateX(0);
+}
+</style>
