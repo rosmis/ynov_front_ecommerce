@@ -2,6 +2,7 @@
     <div
         ref="modalRef"
         class="os-modal"
+        :class="modal.meta.type"
         :style="{
             zIndex: modal.zIndex,
         }"
