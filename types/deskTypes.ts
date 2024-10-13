@@ -5,6 +5,7 @@ export interface DeskIcon {
     src: string;
     alt: string;
     isFocused: boolean;
+    isShortcut: boolean;
 }
 
 export interface AppModal {
@@ -71,6 +72,7 @@ export const deskIcons: DeskIcon[] = [
         src: "/img/terminal-img.png",
         alt: "Terminal Icon",
         isFocused: false,
+        isShortcut: true,
     },
     {
         id: DeskType.Player,
@@ -78,6 +80,7 @@ export const deskIcons: DeskIcon[] = [
         src: "/img/player-img.png",
         alt: "Player Icon",
         isFocused: false,
+        isShortcut: true,
     },
     {
         id: DeskType.SpkBrowser,
@@ -85,6 +88,7 @@ export const deskIcons: DeskIcon[] = [
         src: "/img/browser-img.png",
         alt: "browser Icon",
         isFocused: false,
+        isShortcut: true,
     },
     {
         id: DeskType.Shop,
@@ -92,6 +96,7 @@ export const deskIcons: DeskIcon[] = [
         src: "/img/shop-img.png",
         alt: "browser Icon",
         isFocused: false,
+        isShortcut: true,
     },
     {
         id: DeskType.ProductItem,
@@ -99,6 +104,7 @@ export const deskIcons: DeskIcon[] = [
         src: "/img/browser-img.png",
         alt: "browser Icon",
         isFocused: false,
+        isShortcut: true,
     },
     {
         id: DeskType.Credits,
@@ -106,5 +112,6 @@ export const deskIcons: DeskIcon[] = [
         src: "/img/credits-img.png",
         alt: "credits Icon",
         isFocused: false,
+        isShortcut: true,
     },
 ];

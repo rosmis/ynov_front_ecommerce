@@ -10,6 +10,7 @@
             <figure>
                 <picture>
                     <img :src="icon.src" :alt="icon.alt" />
+                    <img v-if="icon.isShortcut" src="/img/shortcut-icon.svg" alt="">
                 </picture>
                 <figcaption>{{ icon.label }}</figcaption>
             </figure>

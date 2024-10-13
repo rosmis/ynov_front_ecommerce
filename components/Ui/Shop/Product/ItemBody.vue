@@ -21,14 +21,14 @@ const setProductItem = (variant: ProductVariant, quantity: number) => {
 </script>
 
 <template>
-    <div v-if="store.selectedProduct" class="desc_product_wrapper">
+    <div class="desc_product_wrapper">
         <div class="info">
             <div>
                 <span>T shirt</span>
             </div>
             <div>
                 <span
-                    >/Danger rapproché anniversary shirt 100% coton produced in
+                    >/Danger rapprochÃ© anniversary shirt 100% coton produced in
                     France
                 </span>
                 <!-- <span v-html="store.selectedProduct.description"> </span> -->
@@ -37,13 +37,19 @@ const setProductItem = (variant: ProductVariant, quantity: number) => {
         <div class="action">
             <div class="btn_wrapper">
                 <div class="variant_wrapper">
-                    <UiShopProductItemVariant
+                    <!-- <UiShopProductItemVariant
                         v-for="variant in store.selectedProduct.variants"
                         :variant="variant"
                         :selectedVariant="selectedVariant"
                         :key="variant.id"
                         @variant="selectedVariant = $event"
-                    />
+                    /> -->
+
+                    <button class="product_item_variant">XS</button>
+                    <button class="product_item_variant">S</button>
+                    <button class="product_item_variant">M</button>
+                    <button class="product_item_variant --active">L</button>
+                    <button class="product_item_variant --disable">XL</button>
                 </div>
 
                 <select v-model="selectedQuantity">

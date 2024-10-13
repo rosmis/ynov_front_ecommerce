@@ -3,7 +3,7 @@ import { productCategories } from "~/types/cartTypes";
 </script>
 
 <template>
-    <div class="flex flex-col gap-1">
+    <div class="catW">
         <UiShopCategory
             v-for="category in productCategories"
             :category="category"
