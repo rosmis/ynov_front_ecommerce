@@ -12,7 +12,6 @@
         display: flex;
         align-items: flex-start;
         justify-content: flex-start;
-        position: relative;
         height: 100%;
         width: 100%;
         gap: 1rem;
@@ -24,6 +23,16 @@
             width: 1px;
             background: linear-gradient(180deg, rgba(201,213,219,0.25) 0%, rgba(201,213,219,1) 50%, rgba(201,213,219,0.25) 100%);
             margin: 32px .5rem 0 .5rem;
+        }
+    }
+    .checkout{
+        // justify-content: flex-end;
+        display: block;
+        width: max-content;
+        padding: 0;
+        .button-primary{
+            margin-left: calc(1307px - 2.9rem);
+            transform: translateX(-100%);
         }
     }
 }

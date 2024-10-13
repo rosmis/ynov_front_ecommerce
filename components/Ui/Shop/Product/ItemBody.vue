@@ -45,19 +45,20 @@ const setProductItem = (variant: ProductVariant, quantity: number) => {
                         @variant="selectedVariant = $event"
                     /> -->
 
-                    <button class="product_item_variant">XS</button>
-                    <button class="product_item_variant">S</button>
-                    <button class="product_item_variant">M</button>
-                    <button class="product_item_variant --active">L</button>
-                    <button class="product_item_variant --disable">XL</button>
+                    <button class="button-variant">XS</button>
+                    <button class="button-variant">S</button>
+                    <button class="button-variant">M</button>
+                    <button class="button-variant --active">L</button>
+                    <button class="button-variant --disable">XL</button>
                 </div>
-
-                <select v-model="selectedQuantity">
-                    <option :value="undefined">1</option>
-                    <option :value="1">1</option>
-                    <option :value="2">2</option>
-                    <option :value="2">3</option>
-                </select>
+                <div class="select-container">
+                    <select class="button-select" v-model="selectedQuantity">
+                        <option :value="undefined">0</option>
+                        <option :value="1">1</option>
+                        <option :value="2">2</option>
+                        <option :value="2">3</option>
+                    </select>
+                </div>
             </div>
 
             <button
