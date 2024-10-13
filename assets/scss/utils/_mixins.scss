@@ -33,3 +33,19 @@
 %page__wrapper {
     color: inherit;
 }
+
+@mixin stroke-gradient($gradient, $border-size) {
+    background-clip: padding-box;
+    border: solid $border-size transparent;
+    border-style: inset;
+    box-sizing: border-box;
+    &:after {
+        content: '';
+        position: absolute;
+        top: 0; right: 0; bottom: 0; left: 0;
+        z-index: -1;
+        margin: -$border-size;
+        border-radius: inherit;
+        background: $gradient;
+    }
+}

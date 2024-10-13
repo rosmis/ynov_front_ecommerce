@@ -1,0 +1,54 @@
+.credits{
+    .w{
+        padding: 30px;
+        overflow: scroll;
+        &>div>div:nth-child(1){
+            display: flex;
+            justify-content: center;
+            width: 100%;
+            p{
+                @extend %HEAD-48;
+                margin: 0 20px;
+            }
+        }
+        &>div>div.d{
+            text-align: center;
+            p:nth-child(1){
+                @extend %DESC-26;
+                margin: 20px 0px;
+            }
+            p:nth-child(2){
+                @extend %DESC-16;
+            }
+        }
+        ul{
+            li{
+                margin: 15px 0;
+                display: flex;
+                align-items: center;
+                &>div{
+                    margin-left: 30px;
+                    &>p:nth-child(1){
+                        @extend %DESC-26;
+                    }
+                    &>p:nth-child(2){
+                        @extend %DESC-20;
+                        margin: 10px 0;
+                    }
+                    &>div{
+                        display: flex;
+                        a{
+                            @extend %DESC-16;
+                            display: flex;
+                            align-items: center;
+                            margin-right: 50px;
+                            img{
+                                margin-right: 5px;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }   
+}

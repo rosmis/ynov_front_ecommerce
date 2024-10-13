@@ -1,0 +1,23 @@
+.arrow{
+    width: 0;
+    height: 0;
+    border-left: 6px solid $white;
+    border-top: 6px solid transparent;
+    border-bottom: 6px solid transparent;
+}
+div.w{
+    overflow-x: hidden !important; 
+}
+div.w::-webkit-scrollbar {
+    width: 20px;
+}
+div.w::-webkit-scrollbar-track {
+    position: relative;
+}
+div.w::-webkit-scrollbar-thumb {
+    background: #C7C7C9;
+    box-shadow: inset 0px 0px 0px 7px #000000;
+}
+div.w::-webkit-scrollbar-corner {
+    background: transparent;
+}

@@ -8,7 +8,7 @@ export interface DeskIcon {
 }
 
 export interface AppModal {
-    id: DeskType;
+    type: DeskType;
     label: string;
     icon: string;
 }
@@ -18,30 +18,51 @@ export enum DeskType {
     Player = "player",
     SpkBrowser = "spk-browser",
     Shop = "shop",
+    ProductItem = "product-item",
+    Credits = "credits",
 }
 
 export const appModals: AppModal[] = [
     {
-        id: DeskType.Terminal,
+        type: DeskType.Terminal,
         label: "Terminal",
         icon: "/img/terminal-img.png",
     },
     {
-        id: DeskType.Player,
+        type: DeskType.Player,
         label: "Player",
         icon: "/img/player-img.png",
     },
     {
-        id: DeskType.SpkBrowser,
+        type: DeskType.SpkBrowser,
         label: "SPK Browser",
         icon: "/img/browser-img.png",
     },
     {
-        id: DeskType.Shop,
+        type: DeskType.Shop,
         label: "SPK Shop",
+        icon: "/img/shop-img.png",
+    },
+    {
+        type: DeskType.ProductItem,
+        label: "Product item",
         icon: "/img/browser-img.png",
     },
+    {
+        type: DeskType.Credits,
+        label: "©redits",
+        icon: "/img/credits-img.png",
+    },
 ];
+
+export const appModalsMap = new Map<DeskType, AppModal>([
+    [DeskType.Terminal, appModals[0]],
+    [DeskType.Player, appModals[1]],
+    [DeskType.SpkBrowser, appModals[2]],
+    [DeskType.Shop, appModals[3]],
+    [DeskType.ProductItem, appModals[4]],
+    [DeskType.Credits, appModals[5]],
+]);
 
 export const deskIcons: DeskIcon[] = [
     {
@@ -53,7 +74,7 @@ export const deskIcons: DeskIcon[] = [
     },
     {
         id: DeskType.Player,
-        label: "spk_player wip GG",
+        label: "spk_player",
         src: "/img/player-img.png",
         alt: "Player Icon",
         isFocused: false,
@@ -68,8 +89,22 @@ export const deskIcons: DeskIcon[] = [
     {
         id: DeskType.Shop,
         label: "SPK Shop",
+        src: "/img/shop-img.png",
+        alt: "browser Icon",
+        isFocused: false,
+    },
+    {
+        id: DeskType.ProductItem,
+        label: "SPK Shop",
         src: "/img/browser-img.png",
         alt: "browser Icon",
+        isFocused: false,
+    },
+    {
+        id: DeskType.Credits,
+        label: "©redits",
+        src: "/img/credits-img.png",
+        alt: "credits Icon",
         isFocused: false,
     },
 ];

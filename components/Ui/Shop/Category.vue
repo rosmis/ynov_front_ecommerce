@@ -8,7 +8,7 @@ defineProps<{
 
 <template>
     <div
-        class="relative w-[40px] p-1 flex gradient-border items-center justify-center h-[40px]"
+        class="relative w-[50px] p-3 flex gradient-border items-center justify-center h-[50px]"
     >
         <img
             :src="category.iconPath"
@@ -26,8 +26,7 @@ $gradientBorder: linear-gradient(180deg, #c7c7c9ad 0%, #d8d8d8c1 86%);
     color: #fff;
     background: #000;
     background-clip: padding-box;
-    border: solid $border transparent;
-    border-top-left-radius: 5px;
+    border: solid 1px white;
     background-color: black;
 
     &:before {
