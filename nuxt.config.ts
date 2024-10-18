@@ -13,7 +13,7 @@ export default defineNuxtConfig({
   modules: ["nuxt-auth-sanctum", "@pinia/nuxt"],
 
   sanctum: {
-      baseUrl: "http://localhost:80",
+      baseUrl: process.env.VITE_BACKEND_URL || "http://localhost:80",
 
       redirect: {
           onAuthOnly: "/login",
@@ -26,7 +26,7 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
       public: {
-          apiBase: process.env.API_BASE || "http://localhost:80",
+          apiBase: process.env.VITE_BACKEND_URL || "http://localhost:80",
       },
   },
 
