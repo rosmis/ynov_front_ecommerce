@@ -70,9 +70,30 @@ export const useModalStore = defineStore("modal", () => {
         selectedModal.zIndex = modalsState.value.size * 10;
     };
 
+    const setFullScreenValue = (
+        type: DeskType,
+        isResized: boolean,
+        boundingRect: ModalBoundingRect
+    ): void => {
+        const selectedModalState = modalsState.value.get(type);
+
+        if (!selectedModalState) return;
+
+        selectedModalState.isFullscreen = !selectedModalState.isFullscreen;
+
+        if (!isResized) {
+            selectedModalState.boundingRect = boundingRect;
+
+            return;
+        }
+
+        selectedModalState.boundingRect = boundingRect;
+    };
+
     return {
         modalsState,
         toggleModal,
         setModalZIndex,
+        setFullScreenValue,
     };
 });

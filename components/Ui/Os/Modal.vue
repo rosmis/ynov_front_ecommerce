@@ -46,7 +46,7 @@
 
 <script lang="ts" setup>
 import { useMinimizeModal } from "~/composables/modal/useMinimizeModal";
-import { useResizeModal } from "~/composables/modal/useResizeModal";
+import { useFullScreenModal } from "~/composables/modal/useFullscreenModal";
 import { useOpenModal } from "~/composables/modal/useOpenModal";
 import { useModalStore } from "~/store/modalStore";
 import type { ModalState } from "~/types/modalTypes";
@@ -81,9 +81,11 @@ const minimize = async () => {
 const resize = async () => {
     if (!modalRef.value) return;
 
-    // need to await to wait for the modal to be resized
-    await useResizeModal(modalRef.value, modal.value.isFullscreen);
-    modal.value.isFullscreen = !modal.value.isFullscreen;
+    useFullScreenModal(
+        modalRef.value,
+        modal.value.isFullscreen,
+        modal.value.meta.type
+    );
 };
 
 const handleResize = () => {

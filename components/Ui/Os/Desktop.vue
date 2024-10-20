@@ -7,7 +7,7 @@
             <UiOsIcon :icon="icon" />
         </template>
         <pre class="absolute top-0 right-0 text-white">
-                {{ modalStore.modalsState }}
+            {{ modalStore.modalsState }}
         </pre>
     </div>
 </template>
