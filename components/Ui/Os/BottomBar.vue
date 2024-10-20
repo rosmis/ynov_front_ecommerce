@@ -8,35 +8,14 @@
         </div>
 
         <UiOsStartMenu ref="startMenu" />
+
         <div class="tab">
-            <div class="item --active">
-                <div>
-                    <picture>
-                        <img src="/img/browser-img.png" alt="">
-                    </picture>
-                    <p>spk_browser</p>
-                </div>
-                <img src="/img/caption-close.svg" alt="">
-            </div>
-            <div class="item">
-                <div>
-                    <picture>
-                        <img src="/img/player-img.png" alt="">
-                    </picture>
-                    <p>spk_player</p>
-                </div>
-                <img src="/img/caption-close.svg" alt="">
-            </div>
-            <div class="item">
-                <div>
-                    <picture>
-                        <img src="/img/shop-img.png" alt="">
-                    </picture>
-                    <p>spk_shop</p>
-                </div>
-                <img src="/img/caption-close.svg" alt="">
-            </div>
+            <UiOsBottomBarIcon
+                v-for="modal in modalStore.modalsState.values()"
+                :modal="modal"
+            />
         </div>
+
         <div class="info">
             <div class="location">
                 <img src="/img/icon-language.png" alt="" />
@@ -51,7 +30,9 @@
 import { ref, onMounted, onUnmounted } from "vue";
 import { IziBaiz, R } from "izibaiz";
 import UiOsStartMenu from "./StartMenu.vue";
+import { useModalStore } from "~/store/modalStore";
 
+const modalStore = useModalStore();
 const start = ref<HTMLDivElement | null>(null);
 const startMenu = ref<InstanceType<typeof UiOsStartMenu> | null>(null);
 let startMenuIsActive = ref(false);
