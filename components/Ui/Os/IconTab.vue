@@ -4,7 +4,7 @@
             ref="icon"
             class="os-icon-tab"
             :class="{ focused: icon.isFocused }"
-            @click="toggleModal(icon.id)"
+            @click="modalStore.toggleModal(icon.id)"
         >
             <figure>
                 <picture>
@@ -18,11 +18,12 @@
 
 <script lang="ts" setup>
 import { useDeskStore } from "~/store/deskStore";
+import { useModalStore } from "~/store/modalStore";
 import type { DeskIcon } from "~/types/deskTypes";
 
 defineProps<{
     icon: DeskIcon;
 }>();
 
-const { toggleModal } = useDeskStore();
+const modalStore = useModalStore();
 </script>
