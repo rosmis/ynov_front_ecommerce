@@ -21,35 +21,32 @@ const setProductItem = (variant: ProductVariant, quantity: number) => {
 </script>
 
 <template>
-    <div class="desc_product_wrapper">
+    <div v-if="store.selectedProduct" class="desc_product_wrapper">
         <div class="info">
             <div>
-                <span>T shirt</span>
+                <span>{{ store.selectedProduct.title }}</span>
             </div>
             <div>
-                <span
+                <!-- <span
                     >/Danger rapprochÃ© anniversary shirt 100% coton produced in
                     France
-                </span>
-                <!-- <span v-html="store.selectedProduct.description"> </span> -->
+                </span> -->
+                <span v-html="store.selectedProduct.description"> </span>
             </div>
         </div>
         <div class="action">
+            <pre>
+                {{ !selectedVariant && !selectedQuantity }}
+            </pre>
             <div class="btn_wrapper">
                 <div class="variant_wrapper">
-                    <!-- <UiShopProductItemVariant
+                    <UiShopProductItemVariant
                         v-for="variant in store.selectedProduct.variants"
                         :variant="variant"
                         :selectedVariant="selectedVariant"
                         :key="variant.id"
                         @variant="selectedVariant = $event"
-                    /> -->
-
-                    <button class="button-variant">XS</button>
-                    <button class="button-variant">S</button>
-                    <button class="button-variant">M</button>
-                    <button class="button-variant --active">L</button>
-                    <button class="button-variant --disable">XL</button>
+                    />
                 </div>
                 <div class="select-container">
                     <select class="button-select" v-model="selectedQuantity">
@@ -62,7 +59,10 @@ const setProductItem = (variant: ProductVariant, quantity: number) => {
             </div>
 
             <button
-                class="button-primary --disable"
+                class="button-primary"
+                :class="{
+                    '--disable': !selectedVariant || !selectedQuantity,
+                }"
                 :disabled="!selectedVariant && !selectedQuantity"
                 @click="setProductItem(selectedVariant!, selectedQuantity!)"
             >
