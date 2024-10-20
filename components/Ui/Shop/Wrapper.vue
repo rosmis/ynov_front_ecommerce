@@ -9,6 +9,7 @@
             <span></span>
             <UiShopCartWrapper />
         </div>
+
         <div class="checkout">
             <div class="button-primary --disable">
                 <div class="sub-button">

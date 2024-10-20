@@ -62,7 +62,7 @@ const setProductItem = (variant: ProductVariant, quantity: number) => {
             </div>
 
             <button
-                class="button-primary"
+                class="button-primary --disable"
                 :disabled="!selectedVariant && !selectedQuantity"
                 @click="setProductItem(selectedVariant!, selectedQuantity!)"
             >
