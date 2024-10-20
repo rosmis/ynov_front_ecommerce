@@ -6,7 +6,7 @@ defineProps<{
     modal: ModalState;
 }>();
 
-// const modalStore = useModalStore();
+const modalStore = useModalStore();
 </script>
 
 <template>
@@ -17,6 +17,9 @@ defineProps<{
             </picture>
             <p>{{ modal.meta.label }}</p>
         </div>
-        <img src="/img/caption-close.svg" alt="" />
+        <img
+            src="/img/caption-close.svg"
+            @click="modalStore.toggleModal(modal.meta.type)"
+        />
     </div>
 </template>
