@@ -5,13 +5,13 @@
 </template>
 
 <script lang="ts" setup>
-import { Terminal } from "@xterm/xterm";
+import XTerm from "@xterm/xterm";
 import { useTerminalStore } from "~/store/terminalStore";
 import type { DeskType } from "~/types/deskTypes";
 
 defineProps<{ modalType: DeskType }>();
 
-const term = new Terminal();
+const term = new XTerm.Terminal();
 const terminalRef = ref<HTMLDivElement | null>(null);
 const terminalStore = useTerminalStore();
 

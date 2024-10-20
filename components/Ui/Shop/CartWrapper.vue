@@ -6,8 +6,7 @@
         <div class="grid">
             <div class="products">
                 <draggable
-                    v-if="cartStore.activeCart"
-                    :list="cartStore.activeCart.items"
+                    :list="cartStore.activeCart?.items ?? []"
                     class="draggable"
                     item-key="id"
                     :group="{ name: 'products', put: true }"
