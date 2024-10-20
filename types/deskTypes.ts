@@ -23,46 +23,55 @@ export enum DeskType {
     Credits = "credits",
 }
 
-export const appModals: AppModal[] = [
-    {
-        type: DeskType.Terminal,
-        label: "Terminal",
-        icon: "/img/terminal-img.png",
-    },
-    {
-        type: DeskType.Player,
-        label: "Player",
-        icon: "/img/player-img.png",
-    },
-    {
-        type: DeskType.SpkBrowser,
-        label: "SPK Browser",
-        icon: "/img/browser-img.png",
-    },
-    {
-        type: DeskType.Shop,
-        label: "SPK Shop",
-        icon: "/img/shop-img.png",
-    },
-    {
-        type: DeskType.ProductItem,
-        label: "Product item",
-        icon: "/img/browser-img.png",
-    },
-    {
-        type: DeskType.Credits,
-        label: "©redits",
-        icon: "/img/credits-img.png",
-    },
-];
-
-export const appModalsMap = new Map<DeskType, AppModal>([
-    [DeskType.Terminal, appModals[0]],
-    [DeskType.Player, appModals[1]],
-    [DeskType.SpkBrowser, appModals[2]],
-    [DeskType.Shop, appModals[3]],
-    [DeskType.ProductItem, appModals[4]],
-    [DeskType.Credits, appModals[5]],
+export const appModalMapTypes = new Map<DeskType, AppModal>([
+    [
+        DeskType.Terminal,
+        {
+            type: DeskType.Terminal,
+            label: "Terminal",
+            icon: "/img/terminal-img.png",
+        },
+    ],
+    [
+        DeskType.Player,
+        {
+            type: DeskType.Player,
+            label: "Player",
+            icon: "/img/player-img.png",
+        },
+    ],
+    [
+        DeskType.SpkBrowser,
+        {
+            type: DeskType.SpkBrowser,
+            label: "SPK Browser",
+            icon: "/img/browser-img.png",
+        },
+    ],
+    [
+        DeskType.Shop,
+        {
+            type: DeskType.Shop,
+            label: "SPK Shop",
+            icon: "/img/shop-img.png",
+        },
+    ],
+    [
+        DeskType.ProductItem,
+        {
+            type: DeskType.ProductItem,
+            label: "Product item",
+            icon: "/img/browser-img.png",
+        },
+    ],
+    [
+        DeskType.Credits,
+        {
+            type: DeskType.Credits,
+            label: "©redits",
+            icon: "/img/credits-img.png",
+        },
+    ],
 ]);
 
 export const deskIcons: DeskIcon[] = [

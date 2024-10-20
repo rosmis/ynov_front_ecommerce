@@ -7,8 +7,16 @@ export interface ModalPosition {
     pos4: number;
 }
 
+export interface ModalBoundingRect {
+    top: number;
+    left: number;
+    width: number;
+    height: number;
+}
+
 export interface ModalState {
     position: ModalPosition;
+    boundingRect: ModalBoundingRect;
     isMinimized: boolean;
     isFullscreen: boolean;
     zIndex: number;
