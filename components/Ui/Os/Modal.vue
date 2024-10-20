@@ -5,6 +5,10 @@
         :class="modal.meta.type"
         :style="{
             zIndex: modal.zIndex,
+            top: modal.boundingRect.top + 'px',
+            left: modal.boundingRect.left + 'px',
+            width: modal.boundingRect.width + 'px',
+            height: modal.boundingRect.height + 'px',
         }"
     >
         <div
@@ -36,15 +40,13 @@
             <slot />
         </div>
         <div class="rezise" @mousedown="handleResize"></div>
-        <div class="background">
-            <div class="linear-white"></div>
-        </div>
+        <div class="background"></div>
     </div>
 </template>
 
 <script lang="ts" setup>
 import { useMinimizeModal } from "~/composables/modal/useMinimizeModal";
-import { useResizeModal } from "~/composables/modal/useResizeModal";
+import { useFullScreenModal } from "~/composables/modal/useFullscreenModal";
 import { useOpenModal } from "~/composables/modal/useOpenModal";
 import { useModalStore } from "~/store/modalStore";
 import type { ModalState } from "~/types/modalTypes";
@@ -79,9 +81,11 @@ const minimize = async () => {
 const resize = async () => {
     if (!modalRef.value) return;
 
-    // need to await to wait for the modal to be resized
-    await useResizeModal(modalRef.value, modal.value.isFullscreen);
-    modal.value.isFullscreen = !modal.value.isFullscreen;
+    useFullScreenModal(
+        modalRef.value,
+        modal.value.isFullscreen,
+        modal.value.meta.type
+    );
 };
 
 const handleResize = () => {
@@ -94,10 +98,8 @@ const handleResize = () => {
 const resizeModal = (e: MouseEvent) => {
     if (!modalRef.value) return;
 
-    modalRef.value.style.width =
-        e.clientX + 3 - modalRef.value.offsetLeft + "px";
-    modalRef.value.style.height =
-        e.clientY + 3 - modalRef.value.offsetTop + "px";
+    modal.value.boundingRect.width = e.clientX + 3 - modalRef.value.offsetLeft;
+    modal.value.boundingRect.height = e.clientY + 3 - modalRef.value.offsetTop;
 };
 
 const onMouseDown = (e: MouseEvent) => {
@@ -121,7 +123,9 @@ const dragModalPosition = (e: MouseEvent) => {
         modalRef.value
     );
 
-    applyConstrainedPosition(newTop, newLeft);
+    // update modal position
+    modal.value.boundingRect.top = newTop;
+    modal.value.boundingRect.left = newLeft;
 };
 
 const updateModalPosition = (e: MouseEvent) => {
@@ -131,11 +135,6 @@ const updateModalPosition = (e: MouseEvent) => {
     modal.value.position.pos2 = pos4 - e.clientY;
     modal.value.position.pos3 = e.clientX;
     modal.value.position.pos4 = e.clientY;
-};
-
-const applyConstrainedPosition = (newTop: number, newLeft: number) => {
-    modalRef.value!.style.top = newTop + "px";
-    modalRef.value!.style.left = newLeft + "px";
 };
 
 const resetMouseEvents = () => {

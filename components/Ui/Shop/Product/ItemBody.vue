@@ -24,14 +24,14 @@ const setProductItem = (variant: ProductVariant, quantity: number) => {
     <div v-if="store.selectedProduct" class="desc_product_wrapper">
         <div class="info">
             <div>
-                <span>T shirt</span>
+                <span>{{ store.selectedProduct.title }}</span>
             </div>
             <div>
-                <span
-                    >/Danger rapproché anniversary shirt 100% coton produced in
+                <!-- <span
+                    >/Danger rapprochÃ© anniversary shirt 100% coton produced in
                     France
-                </span>
-                <!-- <span v-html="store.selectedProduct.description"> </span> -->
+                </span> -->
+                <span v-html="store.selectedProduct.description"> </span>
             </div>
         </div>
         <div class="action">
@@ -45,17 +45,21 @@ const setProductItem = (variant: ProductVariant, quantity: number) => {
                         @variant="selectedVariant = $event"
                     />
                 </div>
-
-                <select v-model="selectedQuantity">
-                    <option :value="undefined">1</option>
-                    <option :value="1">1</option>
-                    <option :value="2">2</option>
-                    <option :value="2">3</option>
-                </select>
+                <div class="select-container">
+                    <select class="button-select" v-model="selectedQuantity">
+                        <option :value="undefined">0</option>
+                        <option :value="1">1</option>
+                        <option :value="2">2</option>
+                        <option :value="2">3</option>
+                    </select>
+                </div>
             </div>
 
             <button
                 class="button-primary"
+                :class="{
+                    '--disable': !selectedVariant || !selectedQuantity,
+                }"
                 :disabled="!selectedVariant && !selectedQuantity"
                 @click="setProductItem(selectedVariant!, selectedQuantity!)"
             >

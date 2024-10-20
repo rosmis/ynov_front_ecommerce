@@ -1,8 +1,6 @@
 li{
     display: flex;
     height: min-content;
-    outline-offset: -2px;
-    padding: 2px;
     .os-icon{
         position: relative;
         width: 100%;
@@ -12,8 +10,9 @@ li{
             pointer-events: none;
             display: flex;
             flex-direction: column;
-            margin-bottom: -2px;
+            margin-bottom: -6px;
             place-items: center;
+            padding: 8px 0 25px 0;
             figcaption{
                 margin-top: 5px;
                 line-height: 1.2;
@@ -22,9 +21,15 @@ li{
                 text-shadow: rgba(0, 0, 0, 0.75) 0px 0px 1px, rgba(0, 0, 0, 0.5) 0px 0px 2px, rgba(0, 0, 0, 0.75) 0px 1px 1px, rgba(0, 0, 0, 0.5) 0px 1px 2px, rgba(0, 0, 0, 0.75) 0px 2px 1px, rgba(0, 0, 0, 0.5) 0px 2px 2px;
                 word-break: break-word;
             }
-            picture, img{
-                height: 75px;
-                width: 75px;
+            picture{
+                img:nth-child(1){
+                    height: 75px;
+                    width: 75px;
+                }
+                img:nth-child(2){
+                    position: absolute;
+                    bottom: 45px;
+                }
             }
         }
     }
@@ -51,11 +56,9 @@ li{
         }
     }
     .focused{
-        background-color: rgba(162, 190, 248, 0.3);
-        outline: rgba(119, 190, 248, 0.4) solid 1px;
+        background-color: #D6F5F0B3;
     }
     &:hover {
-        background-color: rgba(162, 186, 205, 0.25);
-        outline: rgba(162, 186, 205, 0.3) solid 1px;
+        background-color: rgba(162, 190, 248, 0.3);
     }
 }

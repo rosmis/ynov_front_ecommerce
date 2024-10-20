@@ -1,0 +1,59 @@
+.header-browser{
+    position: relative;
+    width: 100%;
+    height: 100px;
+    background: $GRADIENT_RED_5;
+    padding: 8px 4px;
+    .t{
+        display: flex;
+        justify-content: space-between;
+        .action{
+            display: flex;
+            img{
+                margin-right: 10px;
+                cursor: pointer
+            }
+        }
+        .searchBar{
+            @extend %DESC-12;
+            font-weight: 600;
+            color: $black;
+            width: calc(100% - 100px);
+            height: 25px;
+            background-color: $white;
+            border-radius: 12.5px;
+            outline: 1px solid $red-spk-800;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 10px;
+            cursor: text
+        }
+    }
+    .b{
+        display:flex;
+        align-items: center;
+        justify-content: flex-end;
+        height: 50px;
+        .fav{
+            .item{
+                @extend %DESC-12;
+                font-weight: 600;
+                display: flex;
+                align-items: center;
+                img{
+                    width: 32px;
+                    height: 32px;
+                    margin-right: 8px;
+                }
+            }
+        }
+        span{
+            display: block;
+            height: 30px;
+            width: 1px;
+            background: linear-gradient(180deg, rgba(201,213,219,0.25) 0%, rgba(201,213,219,1) 50%, rgba(201,213,219,0.25) 100%);
+            margin: 0 8px;
+        }
+    }
+}

@@ -25,7 +25,15 @@
 @import './library/components/bottomBar';
 @import './library/components/startmenu';
 
+@import './library/components/BottomBar/TabBar.scss';
+
+@import './library/components/Shop/shopWrapper.scss';
 @import './library/components/Shop/Product/modalSingle.scss';
+@import './library/components/Shop/cartWrapper.scss';
+@import './library/components/Shop/category.scss';
+@import './library/components/Shop/productItem.scss';
+@import './library/components/Shop/productWrapper.scss';
+@import './library/components/Shop/headerBrowser.scss';
 
 @import './library/components/Credits/item.scss';
 

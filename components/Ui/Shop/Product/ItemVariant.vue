@@ -9,11 +9,12 @@ defineProps<{
 
 <template>
     <button
-        class="product_item_variant"
+        class="button-variant"
         :class="{
             '--active': selectedVariant?.id === variant.id,
             '--disable': variant.quantityAvailable === 0,
         }"
+        :disabled="variant.quantityAvailable === 0"
         @click="$emit('variant', variant)"
     >
         {{ variant.title }}
