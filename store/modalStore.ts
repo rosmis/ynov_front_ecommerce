@@ -1,9 +1,20 @@
-import { appModalMapTypes, type DeskType } from "~/types/deskTypes";
+import { appModalMapTypes, DeskType } from "~/types/deskTypes";
 import type {
     ModalBoundingRect,
     ModalPosition,
     ModalState,
 } from "~/types/modalTypes";
+
+const setInitialModalTypeWitdhDict = (
+    viewportWidth: number
+): Record<DeskType, number> => ({
+    [DeskType.Shop]: (viewportWidth * 5) / 6,
+    [DeskType.Terminal]: viewportWidth / 4,
+    [DeskType.Player]: viewportWidth / 3,
+    [DeskType.SpkBrowser]: viewportWidth / 2,
+    [DeskType.ProductItem]: viewportWidth / 4,
+    [DeskType.Credits]: viewportWidth / 3,
+});
 
 const setInitialModalPosition = (): ModalPosition => ({
     pos1: 0,
@@ -12,11 +23,11 @@ const setInitialModalPosition = (): ModalPosition => ({
     pos4: 0,
 });
 
-const setInitialModalBoundingRect = (): ModalBoundingRect => {
+const setInitialModalBoundingRect = (type: DeskType): ModalBoundingRect => {
     const viewportWidth = window.innerWidth;
     const viewportHeight = window.innerHeight;
 
-    const newWidth = viewportWidth / 2;
+    const newWidth = setInitialModalTypeWitdhDict(viewportWidth)[type];
     const newHeight = viewportHeight / 2;
     const bottomBarHeight = 50;
 
@@ -49,7 +60,7 @@ export const useModalStore = defineStore("modal", () => {
     const setInitialModalState = (type: DeskType): void => {
         modalsState.value.set(type, {
             position: setInitialModalPosition(),
-            boundingRect: setInitialModalBoundingRect(),
+            boundingRect: setInitialModalBoundingRect(type),
             isMinimized: false,
             isFullscreen: false,
             zIndex: (modalsState.value.size + 1) * 10,
@@ -83,7 +94,6 @@ export const useModalStore = defineStore("modal", () => {
 
         if (!isResized) {
             selectedModalState.boundingRect = boundingRect;
-
             return;
         }
 

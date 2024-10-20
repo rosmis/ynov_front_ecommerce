@@ -35,9 +35,6 @@ const setProductItem = (variant: ProductVariant, quantity: number) => {
             </div>
         </div>
         <div class="action">
-            <pre>
-                {{ !selectedVariant && !selectedQuantity }}
-            </pre>
             <div class="btn_wrapper">
                 <div class="variant_wrapper">
                     <UiShopProductItemVariant

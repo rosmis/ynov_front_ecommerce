@@ -108,14 +108,6 @@ export const deskIcons: DeskIcon[] = [
         isShortcut: true,
     },
     {
-        id: DeskType.ProductItem,
-        label: "SPK Shop",
-        src: "/img/browser-img.png",
-        alt: "browser Icon",
-        isFocused: false,
-        isShortcut: true,
-    },
-    {
         id: DeskType.Credits,
         label: "©redits",
         src: "/img/credits-img.png",
