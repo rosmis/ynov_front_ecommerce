@@ -4,7 +4,11 @@ import { useCartStore } from "~/store/cartStore";
 const store = useCartStore();
 
 const totalItemsPrice = computed<number | undefined>(() => {
+    if (!store.activeCart) return undefined;
+
     return store.activeCart?.items.reduce((acc, item) => {
+        if (!item.variant) return acc;
+
         return acc + +item.variant.price * item.quantity;
     }, 0);
 });
