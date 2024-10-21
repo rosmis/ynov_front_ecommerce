@@ -11,6 +11,7 @@ export const useCartStore = defineStore("cart", () => {
     const products = ref<Product[]>([]);
     const activeCart = ref<Cart>();
     const selectedProduct = ref<Product>();
+    const isCartUrlFetching = ref<boolean>(false);
 
     const fetchProducts = async () => {
         // TODO wrap this in a try/catch block after implementing error handling
@@ -74,14 +75,35 @@ export const useCartStore = defineStore("cart", () => {
         });
     };
 
+    const getCheckoutUrl = async (): Promise<void> => {
+        if (!activeCart.value) return;
+
+        isCartUrlFetching.value = true;
+
+        const response = await useApi<{ checkout_url: string }>(
+            `/api/cart/${activeCart.value.id}/checkout-url`,
+            {
+                method: "POST",
+            }
+        );
+
+        isCartUrlFetching.value = false;
+
+        if (response.data.value?.checkout_url) {
+            window.location.href = response.data.value.checkout_url;
+        }
+    };
+
     return {
         products,
         activeCart,
         selectedProduct,
+        isCartUrlFetching,
         fetchProducts,
         fetchCart,
         createCart,
         addProductToCart,
         removeItemFromCart,
+        getCheckoutUrl,
     };
 });

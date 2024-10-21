@@ -1,4 +1,20 @@
-<script lang="ts" setup></script>
+<script lang="ts" setup>
+import { useCartStore } from "~/store/cartStore";
+
+const store = useCartStore();
+
+const totalItemsPrice = computed<number | undefined>(() => {
+    return store.activeCart?.items.reduce((acc, item) => {
+        return acc + +item.variant.price * item.quantity;
+    }, 0);
+});
+
+const isCheckoutCtaDisabled = computed<boolean>(() => {
+    if (!store.activeCart) return true;
+
+    return store.activeCart.items.length === 0 || store.isCartUrlFetching;
+});
+</script>
 
 <template>
     <div class="shop-w">
@@ -11,12 +27,18 @@
         </div>
 
         <div class="checkout">
-            <div class="button-primary --disable">
+            <div
+                class="button-primary"
+                :class="{
+                    '--disable': isCheckoutCtaDisabled,
+                }"
+                @click="store.getCheckoutUrl"
+            >
                 <div class="sub-button">
-                    <img src="/img/shopping-cart-icon.svg" alt="">
+                    <img src="/img/shopping-cart-icon.svg" alt="" />
                     <p>BUY NOW</p>
                 </div>
-                <p class="price">0.00 EUR</p>
+                <p class="price">{{ totalItemsPrice ?? "0.00" }} EUR</p>
             </div>
         </div>
     </div>
