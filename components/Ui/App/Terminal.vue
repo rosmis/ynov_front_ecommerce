@@ -11,15 +11,17 @@ import type { DeskType } from "~/types/deskTypes";
 defineProps<{ modalType: DeskType }>();
 
 const term = new Terminal();
+
 const terminalRef = ref<HTMLDivElement | null>(null);
 const terminalStore = useTerminalStore();
 
-onMounted(() => {
+onMounted(async () => {
     if (!terminalRef.value) return;
 
-    term.open(terminalRef.value);
-    terminalStore.init(term);
+    await terminalStore.init(term, terminalRef.value);
 
     terminalStore.readLine();
 });
+
+onUnmounted(() => term.dispose());
 </script>

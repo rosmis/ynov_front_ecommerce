@@ -2,6 +2,7 @@ import type { Terminal } from "@xterm/xterm";
 import LocalEchoController from "local-echo";
 import { api } from "~/services/api";
 import type { User } from "~/types/deskTypes";
+import spkAsciiSixel from "~/public/img/spk.sixel?raw";
 import {
     TerminalCommands,
     TerminalPromptKeys,
@@ -61,22 +62,41 @@ export const useTerminalStore = defineStore("terminal", () => {
     const userPromptPrefix = computed<string>(() => {
         const user = useSanctumUser<User>();
 
-        if (!user.value) return '[spk_console]: ';
+        if (!user.value) return "[spk_console]: ";
 
         return `[${user.value.name}]: `;
     });
 
-    const init = async (terminal: Terminal) => {
-        terminal.resize(94, 24);
+    const setInitialTerminalGreetings = () => {
+        if (!terminalInstance.value) return;
+
+        terminalInstance.value.write(spkAsciiSixel);
+    };
+
+    const init = async (terminal: Terminal, terminalRef: HTMLDivElement) => {
+        const { ImageAddon } = await import("@xterm/addon-image");
+        const { FitAddon } = await import("@xterm/addon-fit");
+
+        const imageAddon = new ImageAddon({ pixelLimit: 16777216 });
+        const fitAddon = new FitAddon();
+
+        // Set up addons
+        terminal.loadAddon(localEcho);
+        terminal.loadAddon(imageAddon);
+        terminal.loadAddon(fitAddon);
+
+        // Attach the terminal to the div
+        terminal.open(terminalRef);
+        fitAddon.fit();
+
         terminal.focus();
 
-        terminal.loadAddon(localEcho);
         terminalInstance.value = terminal;
+
+        setInitialTerminalGreetings();
     };
 
     const readLine = (prompt?: string) => {
-        if (!terminalInstance.value) return;
-
         localEcho
             .read(prompt ?? userPromptPrefix.value)
             .then((input: string) => {
