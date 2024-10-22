@@ -19,9 +19,5 @@ onMounted(async () => {
     if (!terminalRef.value) return;
 
     await terminalStore.init(term, terminalRef.value);
-
-    terminalStore.readLine();
 });
-
-onUnmounted(() => term.dispose());
 </script>

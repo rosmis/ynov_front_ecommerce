@@ -9,6 +9,13 @@ import {
     UserRegisterState,
 } from "~/types/terminalTypes";
 
+interface UserRegisterCredentials {
+    email: string;
+    password: string;
+    passwordConfirmation: string;
+    username: string;
+}
+
 const terminalPromptsDict = {
     [TerminalPromptKeys.Email]: "Your email: ",
     [TerminalPromptKeys.Password]: "Your password: ",
@@ -45,12 +52,7 @@ export const useTerminalStore = defineStore("terminal", () => {
         email: "",
         password: "",
     });
-    const userRegisterCredentials = ref<{
-        email: string;
-        password: string;
-        passwordConfirmation: string;
-        username: string;
-    }>({
+    const userRegisterCredentials = ref<UserRegisterCredentials>({
         email: "",
         password: "",
         passwordConfirmation: "",
@@ -58,6 +60,7 @@ export const useTerminalStore = defineStore("terminal", () => {
     });
     const selectedCommand = ref<TerminalCommands | null>(null);
     const registerUserState = ref<UserRegisterState | null>(null);
+    const isTerminalInitialized = ref<boolean>(false);
 
     const userPromptPrefix = computed<string>(() => {
         const user = useSanctumUser<User>();
@@ -66,12 +69,6 @@ export const useTerminalStore = defineStore("terminal", () => {
 
         return `[${user.value.name}]: `;
     });
-
-    const setInitialTerminalGreetings = () => {
-        if (!terminalInstance.value) return;
-
-        terminalInstance.value.write(spkAsciiSixel);
-    };
 
     const init = async (terminal: Terminal, terminalRef: HTMLDivElement) => {
         const { ImageAddon } = await import("@xterm/addon-image");
@@ -87,13 +84,26 @@ export const useTerminalStore = defineStore("terminal", () => {
 
         // Attach the terminal to the div
         terminal.open(terminalRef);
-        fitAddon.fit();
 
+        // Wait for next frame to ensure DOM is ready
+        await new Promise((resolve) => requestAnimationFrame(resolve));
+
+        fitAddon.fit();
         terminal.focus();
 
         terminalInstance.value = terminal;
 
+        // Wait for another frame before writing the image
+        await new Promise((resolve) => requestAnimationFrame(resolve));
         setInitialTerminalGreetings();
+    };
+
+    const setInitialTerminalGreetings = () => {
+        if (!terminalInstance.value) return;
+
+        terminalInstance.value.writeln(spkAsciiSixel);
+
+        readLine();
     };
 
     const readLine = (prompt?: string) => {
@@ -112,6 +122,9 @@ export const useTerminalStore = defineStore("terminal", () => {
             });
     };
 
+    /**
+     * Command for logging in a user
+     */
     const loginCommand = (input: string) => {
         if (!!userLoginCredentials.value.email) {
             userLoginCredentials.value.password = input;
@@ -128,6 +141,9 @@ export const useTerminalStore = defineStore("terminal", () => {
         readLine(terminalPromptsDict[TerminalPromptKeys.Email]);
     };
 
+    /**
+     * Command for registering a user
+     */
     const register = async (input: string): Promise<void> => {
         switch (registerUserState.value) {
             case UserRegisterState.Username:
