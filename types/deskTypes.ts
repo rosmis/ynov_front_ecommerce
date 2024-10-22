@@ -13,6 +13,15 @@ export interface AppModal {
     icon: string;
 }
 
+export interface User {
+    id: number;
+    name: string;
+    email: string;
+    email_verified_at: Date | null;
+    created_at: Date | null;
+    updated_at: Date | null;
+}
+
 export enum DeskType {
     Terminal = "terminal",
     Player = "player",

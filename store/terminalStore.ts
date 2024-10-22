@@ -1,6 +1,7 @@
 import type { Terminal } from "@xterm/xterm";
 import LocalEchoController from "local-echo";
 import { api } from "~/services/api";
+import type { User } from "~/types/deskTypes";
 import {
     TerminalCommands,
     TerminalPromptKeys,
@@ -57,24 +58,38 @@ export const useTerminalStore = defineStore("terminal", () => {
     const selectedCommand = ref<TerminalCommands | null>(null);
     const registerUserState = ref<UserRegisterState | null>(null);
 
-    const init = (terminal: Terminal) => {
+    const userPromptPrefix = computed<string>(() => {
+        const user = useSanctumUser<User>();
+
+        if (!user.value) return '[spk_console]: ';
+
+        return `[${user.value.name}]: `;
+    });
+
+    const init = async (terminal: Terminal) => {
+        terminal.resize(94, 24);
+        terminal.focus();
+
         terminal.loadAddon(localEcho);
         terminalInstance.value = terminal;
-        // terminalInstance.value.focus();
     };
 
     const readLine = (prompt?: string) => {
-        localEcho.read(prompt ?? "~$ ").then((input: string) => {
-            // If a command is already selected, execute it
-            if (selectedCommand.value)
-                return commandHandlers[selectedCommand.value](input);
+        if (!terminalInstance.value) return;
 
-            if (input in commandHandlers)
-                return commandHandlers[input as TerminalCommands](input);
+        localEcho
+            .read(prompt ?? userPromptPrefix.value)
+            .then((input: string) => {
+                // If a command is already selected, execute it
+                if (selectedCommand.value)
+                    return commandHandlers[selectedCommand.value](input);
 
-            localEcho.println(`Command not found: ${input}`);
-            readLine();
-        });
+                if (input in commandHandlers)
+                    return commandHandlers[input as TerminalCommands](input);
+
+                localEcho.println(`Command not found: ${input}`);
+                readLine();
+            });
     };
 
     const loginCommand = (input: string) => {
@@ -146,7 +161,9 @@ export const useTerminalStore = defineStore("terminal", () => {
             default:
                 selectedCommand.value = TerminalCommands.Register;
                 registerUserState.value = UserRegisterState.Username;
-                return readLine(terminalPromptsDict[TerminalPromptKeys.Username]);
+                return readLine(
+                    terminalPromptsDict[TerminalPromptKeys.Username]
+                );
         }
     };
 
