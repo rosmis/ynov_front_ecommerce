@@ -3,6 +3,8 @@ import LocalEchoController from "local-echo";
 import { api } from "~/services/api";
 import type { User } from "~/types/deskTypes";
 import spkAsciiSixel from "~/public/img/spk.sixel?raw";
+import terminalHeaderGreet from "~/public/utils/terminalHeaderGreet.txt?raw";
+import terminalFooterGreet from "~/public/utils/terminalFooterGreet.txt?raw";
 import {
     TerminalCommands,
     TerminalPromptKeys,
@@ -71,22 +73,19 @@ export const useTerminalStore = defineStore("terminal", () => {
 
     const init = async (terminal: Terminal, terminalRef: HTMLDivElement) => {
         const { ImageAddon } = await import("@xterm/addon-image");
-        const { FitAddon } = await import("@xterm/addon-fit");
+
         const imageAddon = new ImageAddon({ pixelLimit: 16777216 });
-        const fitAddon = new FitAddon();
 
         // Set up addons
         terminal.loadAddon(localEcho);
         terminal.loadAddon(imageAddon);
-        terminal.loadAddon(fitAddon);
 
-        // Attach the terminal to the div
+        terminal.resize(96, 27);
         terminal.open(terminalRef);
 
         // Wait for next frame to ensure DOM is ready
         await new Promise((resolve) => requestAnimationFrame(resolve));
 
-        fitAddon.fit();
         terminal.focus();
 
         terminalInstance.value = terminal;
@@ -96,15 +95,47 @@ export const useTerminalStore = defineStore("terminal", () => {
         setInitialTerminalGreetings();
     };
 
-    const setInitialTerminalGreetings = () => {
+    const displaySpkAscii = () => {
         if (!terminalInstance.value) return;
 
-        terminalInstance.value.clear();
+        const imageWidth = 45;
+        const cols = terminalInstance.value.cols;
 
-        console.log("Setting initial terminal greetings");
-        // terminalInstance.value.writeln(spkAsciiSixel);
+        // Calculate horizontal padding
+        const horizontalPadding = Math.max(
+            0,
+            Math.floor((cols - imageWidth) / 2)
+        );
 
-        console.log("Setting initial terminal prompt");
+        // Add horizontal padding
+        const paddedImage = " ".repeat(horizontalPadding) + spkAsciiSixel;
+
+        terminalInstance.value.writeln(paddedImage);
+    };
+
+    const displayGreetHeader = (): void => {
+        if (!terminalInstance.value) return;
+
+        terminalInstance.value.writeln(terminalHeaderGreet);
+
+        terminalInstance.value.writeln(
+            "     Welcome in the spk_console. Please enter a command to initiate an action."
+        );
+        terminalInstance.value.writeln(
+            "     Type 'help' to see available commands. \n"
+        );
+    };
+
+    const displayGreetFooter = (): void => {
+        if (!terminalInstance.value) return;
+
+        terminalInstance.value.writeln(`${terminalFooterGreet}\n`);
+    };
+
+    const setInitialTerminalGreetings = () => {
+        displayGreetHeader();
+        displaySpkAscii();
+        displayGreetFooter();
     };
 
     const readLine = (prompt?: string) => {
