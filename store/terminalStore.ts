@@ -34,7 +34,7 @@ export const useTerminalStore = defineStore("terminal", () => {
     const { login } = useSanctumAuth();
 
     const localEcho = new LocalEchoController();
-    const terminalInstance = ref<Terminal | null>(null);
+    const terminalInstance = ref<Terminal>();
 
     const commandHandlers: {
         [key in TerminalCommands]: (input: string) => void;
@@ -58,9 +58,8 @@ export const useTerminalStore = defineStore("terminal", () => {
         passwordConfirmation: "",
         username: "",
     });
-    const selectedCommand = ref<TerminalCommands | null>(null);
-    const registerUserState = ref<UserRegisterState | null>(null);
-    const isTerminalInitialized = ref<boolean>(false);
+    const selectedCommand = ref<TerminalCommands>();
+    const registerUserState = ref<UserRegisterState>();
 
     const userPromptPrefix = computed<string>(() => {
         const user = useSanctumUser<User>();
@@ -73,7 +72,6 @@ export const useTerminalStore = defineStore("terminal", () => {
     const init = async (terminal: Terminal, terminalRef: HTMLDivElement) => {
         const { ImageAddon } = await import("@xterm/addon-image");
         const { FitAddon } = await import("@xterm/addon-fit");
-
         const imageAddon = new ImageAddon({ pixelLimit: 16777216 });
         const fitAddon = new FitAddon();
 
@@ -101,9 +99,12 @@ export const useTerminalStore = defineStore("terminal", () => {
     const setInitialTerminalGreetings = () => {
         if (!terminalInstance.value) return;
 
-        terminalInstance.value.writeln(spkAsciiSixel);
+        terminalInstance.value.clear();
 
-        readLine();
+        console.log("Setting initial terminal greetings");
+        // terminalInstance.value.writeln(spkAsciiSixel);
+
+        console.log("Setting initial terminal prompt");
     };
 
     const readLine = (prompt?: string) => {
@@ -205,7 +206,7 @@ export const useTerminalStore = defineStore("terminal", () => {
 
     const signUser = async () => {
         const reset = () => {
-            selectedCommand.value = null;
+            selectedCommand.value = undefined;
             userLoginCredentials.value = { email: "", password: "" };
             readLine();
         };
@@ -227,7 +228,7 @@ export const useTerminalStore = defineStore("terminal", () => {
 
     const registerUser = async () => {
         const reset = () => {
-            selectedCommand.value = null;
+            selectedCommand.value = undefined;
             userRegisterCredentials.value = {
                 email: "",
                 password: "",
@@ -313,6 +314,7 @@ export const useTerminalStore = defineStore("terminal", () => {
 
     return {
         localEcho,
+        terminalInstance,
         init,
         readLine,
     };

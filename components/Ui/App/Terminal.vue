@@ -19,5 +19,6 @@ onMounted(async () => {
     if (!terminalRef.value) return;
 
     await terminalStore.init(term, terminalRef.value);
+    terminalStore.readLine();
 });
 </script>
