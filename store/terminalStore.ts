@@ -48,6 +48,7 @@ export const useTerminalStore = defineStore("terminal", () => {
             terminalInstance.value?.clear();
             readLine();
         },
+        [TerminalCommands.help]: (_input: string) => help(),
     };
 
     const userLoginCredentials = ref<{ email: string; password: string }>({
@@ -80,7 +81,6 @@ export const useTerminalStore = defineStore("terminal", () => {
         terminal.loadAddon(localEcho);
         terminal.loadAddon(imageAddon);
 
-        terminal.resize(96, 27);
         terminal.open(terminalRef);
 
         // Wait for next frame to ensure DOM is ready
@@ -157,16 +157,20 @@ export const useTerminalStore = defineStore("terminal", () => {
     /**
      * Command for logging in a user
      */
-    const loginCommand = (input: string) => {
+    const loginCommand = async (input: string) => {
         if (!!userLoginCredentials.value.email) {
-            userLoginCredentials.value.password = input;
             return signUser();
         }
 
         if (selectedCommand.value === TerminalCommands.Login) {
             userLoginCredentials.value.email = input;
 
-            return readLine(terminalPromptsDict[TerminalPromptKeys.Password]);
+            terminalInstance.value?.writeln(
+                terminalPromptsDict[TerminalPromptKeys.Password]
+            );
+            await silentReadLine();
+
+            return loginCommand(userLoginCredentials.value.password);
         }
 
         selectedCommand.value = TerminalCommands.Login;
@@ -294,16 +298,29 @@ export const useTerminalStore = defineStore("terminal", () => {
         }
     };
 
+    const help = () => {
+        terminalInstance.value?.writeln("Available commands:");
+        Object.values(TerminalCommands).forEach((command) => {
+            terminalInstance.value?.writeln(`- ${command}`);
+        });
+
+        readLine();
+    };
+
     const validateEmail = (email: string) => {
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
         return emailRegex.test(email);
     };
 
-    const silentReadLine = async (state: UserRegisterState) => {
+    const silentReadLine = async (state?: UserRegisterState) => {
         // Create a promise that resolves when the Enter key is pressed
         const enterKeyPressed = new Promise<void>((resolve) => {
             const passwordListener = terminalInstance.value?.onData((data) => {
+                if (!state) {
+                    userLoginCredentials.value.password += data;
+                }
+
                 if (state === UserRegisterState.Password) {
                     userRegisterCredentials.value.password += data;
                 } else {

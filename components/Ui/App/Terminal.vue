@@ -10,7 +10,10 @@ import type { DeskType } from "~/types/deskTypes";
 
 defineProps<{ modalType: DeskType }>();
 
-const term = new Terminal();
+const term = new Terminal({
+    cols: 96,
+    rows: 27,
+});
 
 const terminalRef = ref<HTMLDivElement | null>(null);
 const terminalStore = useTerminalStore();
