@@ -11,7 +11,10 @@
                 modal.meta.type === 'terminal'
                     ? '900px'
                     : modal.boundingRect.width + 'px',
-            height: modal.boundingRect.height + 'px',
+            height:
+                modal.meta.type === 'terminal'
+                    ? '550px'
+                    : modal.boundingRect.height + 'px',
         }"
     >
         <div

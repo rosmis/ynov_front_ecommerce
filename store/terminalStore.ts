@@ -33,16 +33,17 @@ const errorMessagesDict: Record<number, string> = {
 };
 
 export const useTerminalStore = defineStore("terminal", () => {
-    const { login } = useSanctumAuth();
+    const { login, logout } = useSanctumAuth();
 
     const localEcho = new LocalEchoController();
     const terminalInstance = ref<Terminal>();
+    const user = useSanctumUser<User>();
 
     const commandHandlers: {
         [key in TerminalCommands]: (input: string) => void;
     } = {
         [TerminalCommands.Login]: (input: string) => loginCommand(input),
-        [TerminalCommands.Logout]: (_input: string) => "TODO",
+        [TerminalCommands.Logout]: (_input: string) => logoutCommand(),
         [TerminalCommands.Register]: (input: string) => register(input),
         [TerminalCommands.Clear]: (_input: string) => {
             terminalInstance.value?.clear();
@@ -65,8 +66,6 @@ export const useTerminalStore = defineStore("terminal", () => {
     const registerUserState = ref<UserRegisterState>();
 
     const userPromptPrefix = computed<string>(() => {
-        const user = useSanctumUser<User>();
-
         if (!user.value) return "[spk_console]: ";
 
         return `[${user.value.name}]: `;
@@ -239,6 +238,16 @@ export const useTerminalStore = defineStore("terminal", () => {
         }
     };
 
+    const logoutCommand = (): void => {
+        if (!user.value) {
+            terminalInstance.value?.writeln("User is not logged in");
+            return readLine();
+        }
+
+        logout();
+        terminalInstance.value?.writeln("User logged out successfully");
+    };
+
     const signUser = async () => {
         const reset = () => {
             selectedCommand.value = undefined;
@@ -249,14 +258,12 @@ export const useTerminalStore = defineStore("terminal", () => {
         try {
             await login(userLoginCredentials.value);
             localEcho.println("User signed in successfully");
-
-            reset();
         } catch (error: any) {
             localEcho.println(
                 errorMessagesDict[error.response.status] ?? "An error occurred"
             );
             console.error(error.response);
-
+        } finally {
             reset();
         }
     };
