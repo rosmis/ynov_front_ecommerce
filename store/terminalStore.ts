@@ -157,6 +157,11 @@ export const useTerminalStore = defineStore("terminal", () => {
      * Command for logging in a user
      */
     const loginCommand = async (input: string) => {
+        if (user.value) {
+            terminalInstance.value?.writeln("User is already logged in");
+            return readLine();
+        }
+
         if (!!userLoginCredentials.value.email) {
             return signUser();
         }
@@ -180,6 +185,11 @@ export const useTerminalStore = defineStore("terminal", () => {
      * Command for registering a user
      */
     const register = async (input: string): Promise<void> => {
+        if (user.value) {
+            terminalInstance.value?.writeln("User is already logged in");
+            return readLine();
+        }
+
         switch (registerUserState.value) {
             case UserRegisterState.Username:
                 userRegisterCredentials.value.username = input;
