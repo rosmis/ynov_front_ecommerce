@@ -36,7 +36,7 @@
                 </div>
                 <div
                     class="mini-icon"
-                    @click.stop="modalStore.toggleModal(modal.meta.type)"
+                    @click.stop="modalStore.handleCloseModal(modal.meta.type)"
                 >
                     <img src="/img/caption-close.svg" alt="" />
                 </div>

@@ -18,8 +18,8 @@
 </template>
 
 <script setup lang="ts">
-import { useIsCartItemType } from "~/composables/utils/useDetermineIsCartItemType";
-import { useIsProductVariantType } from "~/composables/utils/useDetermineIsProductVariantType";
+import { useIsCartItemType } from "~/composables/utils/useIsCartItemType";
+import { useIsProductVariantType } from "~/composables/utils/useIsProductVariantType";
 import type { CartItem, ProductVariantWithImage } from "~/types/cartTypes";
 
 defineProps<{

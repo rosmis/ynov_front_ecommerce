@@ -25,7 +25,7 @@
 
 <script setup lang="ts">
 import draggable from "vuedraggable";
-import { useIsProductVariantType } from "~/composables/utils/useDetermineIsProductVariantType";
+import { useIsProductVariantType } from "~/composables/utils/useIsProductVariantType";
 import { useCartStore } from "~/store/cartStore";
 import type { CartItem, ProductVariantWithImage } from "~/types/cartTypes";
 

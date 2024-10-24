@@ -19,7 +19,7 @@ const modalStore = useModalStore();
         </div>
         <img
             src="/img/caption-close.svg"
-            @click="modalStore.toggleModal(modal.meta.type)"
+            @click="modalStore.handleCloseModal(modal.meta.type)"
         />
     </div>
 </template>

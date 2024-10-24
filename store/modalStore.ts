@@ -8,6 +8,9 @@ import type {
     ModalPosition,
     ModalState,
 } from "~/types/modalTypes";
+import { useCartStore } from "./cartStore";
+import { useIsProductVariantType } from "~/composables/utils/useIsProductVariantType";
+import type { CartItem, ProductVariantWithImage } from "~/types/cartTypes";
 
 const setInitialModalTypeWitdhDict = (
     viewportWidth: number
@@ -48,6 +51,7 @@ const setInitialModalBoundingRect = (type: DeskType): ModalBoundingRect => {
 };
 
 export const useModalStore = defineStore("modal", () => {
+    const cartStore = useCartStore();
     const modalsState = ref<Map<DeskType, ModalState>>(new Map());
 
     /**
@@ -113,10 +117,35 @@ export const useModalStore = defineStore("modal", () => {
         selectedModalState.boundingRect = boundingRect;
     };
 
+    /**
+     * Handle closing modal
+     * NB: small edge case when product item modal opens once, an item is added to cart,
+     * this cart item is a temporary cart item and should be removed if the modal is closed
+     *
+     * @param type
+     */
+    const handleCloseModal = (type: DeskType): void => {
+        toggleModal(type);
+
+        if (type !== DeskType.ProductItem || !cartStore.activeCart) return;
+
+        // temporary cart item will always be at last index
+        const lastCartItem: CartItem | ProductVariantWithImage =
+            cartStore.activeCart?.items[cartStore.activeCart?.items.length - 1];
+
+        if (!useIsProductVariantType(lastCartItem)) return;
+
+        cartStore.activeCart?.items.splice(
+            cartStore.activeCart.items.length - 1,
+            1
+        );
+    };
+
     return {
         modalsState,
         toggleModal,
         setModalZIndex,
         setFullScreenValue,
+        handleCloseModal,
     };
 });

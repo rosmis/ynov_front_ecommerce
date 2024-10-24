@@ -9,7 +9,7 @@
                     :list="cartStore.activeCart?.items ?? []"
                     class="draggable"
                     item-key="id"
-                    :group="{ name: 'products', put: true }"
+                    :group="{ name: 'products', put: canCartItemBeAdded }"
                     @change="setCart"
                 >
                     <template #item="{ element, index }">
@@ -27,6 +27,7 @@
 
 <script setup lang="ts">
 import draggable from "vuedraggable";
+import { useIsProductVariantType } from "~/composables/utils/useIsProductVariantType";
 import { useCartStore } from "~/store/cartStore";
 import { useModalStore } from "~/store/modalStore";
 import {
@@ -40,6 +41,13 @@ import { appModalMapTypes, DeskType } from "~/types/deskTypes";
 const cartStore = useCartStore();
 const modalStore = useModalStore();
 
+// Other cart items can't be added if a temporary one is in the cart
+const canCartItemBeAdded = computed(() => {
+    return !cartStore.activeCart?.items.some((item) =>
+        useIsProductVariantType(item)
+    );
+});
+
 const setCart = async (event: DragEvent) => {
     switch (Object.keys(event)[0]) {
         case DragState.Added:
@@ -47,13 +55,6 @@ const setCart = async (event: DragEvent) => {
             const selectedProductVariant = event[DragState.Added]
                 .element as ProductVariantWithImage;
 
-            //TODO - remove this line after fixing the closing of the modal product item
-            // splice the last item from the cartStore.activeCart.items
-            // vue draggable next persists the dragged item when it's added...
-            // cartStore.activeCart?.items.splice(
-            //     cartStore.activeCart.items.length - 1,
-            //     1
-            // );
             cartStore.selectedProductId = selectedProductVariant.productId;
 
             // open product item modal
