@@ -12,7 +12,7 @@
   "dependencies": {
     "@pinia/nuxt": "^0.5.1",
     "@xterm/addon-image": "^0.8.0",
-    "@xterm/xterm": "^5.6.0-beta.67",
+    "@xterm/xterm": "^5.5.0",
     "axios": "^1.7.2",
     "izibaiz": "^0.9.34",
     "local-echo": "github:wavesoft/local-echo",
