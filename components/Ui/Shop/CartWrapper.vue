@@ -47,10 +47,17 @@ const setCart = async (event: DragEvent) => {
             const selectedProductVariant = event[DragState.Added]
                 .element as ProductVariantWithImage;
 
+            //TODO - remove this line after fixing the closing of the modal product item
+            // splice the last item from the cartStore.activeCart.items
+            // vue draggable next persists the dragged item when it's added...
+            // cartStore.activeCart?.items.splice(
+            //     cartStore.activeCart.items.length - 1,
+            //     1
+            // );
             cartStore.selectedProductId = selectedProductVariant.productId;
 
             // open product item modal
-            const modalTypeMeta = appModalMapTypes.get(DeskType.ProductItem)!
+            const modalTypeMeta = appModalMapTypes.get(DeskType.ProductItem)!;
             modalStore.toggleModal(DeskType.ProductItem, {
                 ...modalTypeMeta,
                 label: selectedProductVariant.productTitle,

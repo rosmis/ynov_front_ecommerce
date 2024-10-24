@@ -15,7 +15,7 @@ defineProps<{
             '--disable': variant.quantityAvailable === 0,
         }"
         :disabled="variant.quantityAvailable === 0"
-        @click="$emit('variant', variant)"
+        @click="$emit('variant', variant.id)"
     >
         {{ variant.title }}
     </button>

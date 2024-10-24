@@ -25,16 +25,22 @@
 
 <script setup lang="ts">
 import draggable from "vuedraggable";
+import { useIsProductVariantType } from "~/composables/utils/useDetermineIsProductVariantType";
 import { useCartStore } from "~/store/cartStore";
-import type { ProductVariantWithImage } from "~/types/cartTypes";
+import type { CartItem, ProductVariantWithImage } from "~/types/cartTypes";
 
 const cartStore = useCartStore();
+
+onMounted(
+    async () =>
+        await Promise.all([cartStore.fetchProducts(), cartStore.fetchCart()])
+);
 
 const productVariantItems = computed<ProductVariantWithImage[]>(() => {
     if (!cartStore.products) return [];
 
     // bad DB architecture, should have had images linked to variant instead of product
-    return cartStore.products
+    const mappedProductVariants = cartStore.products
         .map((product) =>
             product.variants.map(
                 (variant): ProductVariantWithImage => ({
@@ -46,10 +52,26 @@ const productVariantItems = computed<ProductVariantWithImage[]>(() => {
             )
         )
         .flat();
+
+    // filter the product variant that are already in the cart
+    return mappedProductVariants.filter(
+        (productVariant) =>
+            !cartStore.activeCart?.items.some(
+                // item could be both type because when item is first added to cart wrapper, it is of type ProductVariantWithImage
+                (item: CartItem | ProductVariantWithImage) =>
+                    checkCartItemType(item, productVariant)
+            )
+    );
 });
 
-onMounted(
-    async () =>
-        await Promise.all([cartStore.fetchProducts(), cartStore.fetchCart()])
-);
+const checkCartItemType = (
+    item: CartItem | ProductVariantWithImage,
+    productVariant: ProductVariantWithImage
+): boolean => {
+    if (useIsProductVariantType(item)) {
+        return item.id === productVariant.id;
+    }
+
+    return item.variant.id === productVariant.id;
+};
 </script>

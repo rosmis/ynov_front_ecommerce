@@ -3,34 +3,26 @@
         <div class="border"></div>
 
         <div v-if="product" class="content">
-            <template v-if="isProductVariantType(product)">
+            <template v-if="useIsProductVariantType(product)">
                 <img :src="product.imageUrl" class="w-1/2" />
                 <span>{{ product.title }}</span>
             </template>
 
-            <template v-else-if="isCartItemType(product)">
+            <template v-else-if="useIsCartItemType(product)">
                 <img :src="product.imageUrl" class="w-1/2" />
+                <span>{{ product.quantity }}</span>
+                <span>{{ product.variant.title }}</span>
             </template>
         </div>
     </div>
 </template>
 
 <script setup lang="ts">
-import type {
-    CartItem,
-    ProductVariantWithImage,
-} from "~/types/cartTypes";
+import { useIsCartItemType } from "~/composables/utils/useDetermineIsCartItemType";
+import { useIsProductVariantType } from "~/composables/utils/useDetermineIsProductVariantType";
+import type { CartItem, ProductVariantWithImage } from "~/types/cartTypes";
 
 defineProps<{
     product?: ProductVariantWithImage | CartItem;
 }>();
-
-const isProductVariantType = (
-    product: ProductVariantWithImage | CartItem
-): product is ProductVariantWithImage =>
-    (product as ProductVariantWithImage).price !== undefined;
-
-const isCartItemType = (
-    product: ProductVariantWithImage | CartItem
-): product is CartItem => !Array.isArray((product as CartItem).imageUrl);
 </script>
