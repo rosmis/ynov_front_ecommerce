@@ -3,6 +3,7 @@ export enum TerminalCommands {
     Logout = "logout",
     Register = "register",
     Clear = "clear",
+    help = "help",
 }
 
 export enum TerminalPromptKeys {

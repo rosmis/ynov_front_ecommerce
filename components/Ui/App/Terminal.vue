@@ -1,25 +1,23 @@
 <template>
-    <div class="container">
-        <div ref="terminalRef"></div>
-    </div>
+    <div ref="terminalRef" />
 </template>
 
 <script lang="ts" setup>
-import XTerm from "@xterm/xterm";
+import { useTerminal } from "~/composables/utils/useTerminal";
 import { useTerminalStore } from "~/store/terminalStore";
 import type { DeskType } from "~/types/deskTypes";
 
 defineProps<{ modalType: DeskType }>();
 
-const term = new XTerm.Terminal();
+const term = useTerminal();
+
 const terminalRef = ref<HTMLDivElement | null>(null);
 const terminalStore = useTerminalStore();
 
-onMounted(() => {
+onMounted(async () => {
     if (!terminalRef.value) return;
 
-    term.open(terminalRef.value);
-    terminalStore.init(term);
+    await terminalStore.init(term, terminalRef.value);
 
     terminalStore.readLine();
 });

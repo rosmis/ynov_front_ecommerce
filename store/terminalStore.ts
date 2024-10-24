@@ -1,11 +1,22 @@
 import type { Terminal } from "@xterm/xterm";
 import LocalEchoController from "local-echo";
 import { api } from "~/services/api";
+import type { User } from "~/types/deskTypes";
+import spkAsciiSixel from "~/public/img/spk.sixel?raw";
+import terminalHeaderGreet from "~/public/utils/terminalHeaderGreet.txt?raw";
+import terminalFooterGreet from "~/public/utils/terminalFooterGreet.txt?raw";
 import {
     TerminalCommands,
     TerminalPromptKeys,
     UserRegisterState,
 } from "~/types/terminalTypes";
+
+interface UserRegisterCredentials {
+    email: string;
+    password: string;
+    passwordConfirmation: string;
+    username: string;
+}
 
 const terminalPromptsDict = {
     [TerminalPromptKeys.Email]: "Your email: ",
@@ -22,78 +33,163 @@ const errorMessagesDict: Record<number, string> = {
 };
 
 export const useTerminalStore = defineStore("terminal", () => {
-    const { login } = useSanctumAuth();
+    const { login, logout } = useSanctumAuth();
 
     const localEcho = new LocalEchoController();
-    const terminalInstance = ref<Terminal | null>(null);
+    const terminalInstance = ref<Terminal>();
+    const user = useSanctumUser<User>();
 
     const commandHandlers: {
         [key in TerminalCommands]: (input: string) => void;
     } = {
         [TerminalCommands.Login]: (input: string) => loginCommand(input),
-        [TerminalCommands.Logout]: (_input: string) => "TODO",
+        [TerminalCommands.Logout]: (_input: string) => logoutCommand(),
         [TerminalCommands.Register]: (input: string) => register(input),
         [TerminalCommands.Clear]: (_input: string) => {
             terminalInstance.value?.clear();
             readLine();
         },
+        [TerminalCommands.help]: (_input: string) => help(),
     };
 
     const userLoginCredentials = ref<{ email: string; password: string }>({
         email: "",
         password: "",
     });
-    const userRegisterCredentials = ref<{
-        email: string;
-        password: string;
-        passwordConfirmation: string;
-        username: string;
-    }>({
+    const userRegisterCredentials = ref<UserRegisterCredentials>({
         email: "",
         password: "",
         passwordConfirmation: "",
         username: "",
     });
-    const selectedCommand = ref<TerminalCommands | null>(null);
-    const registerUserState = ref<UserRegisterState | null>(null);
+    const selectedCommand = ref<TerminalCommands>();
+    const registerUserState = ref<UserRegisterState>();
 
-    const init = (terminal: Terminal) => {
+    const userPromptPrefix = computed<string>(() => {
+        if (!user.value) return "[spk_console]: ";
+
+        return `[${user.value.name}]: `;
+    });
+
+    const init = async (terminal: Terminal, terminalRef: HTMLDivElement) => {
+        const { ImageAddon } = await import("@xterm/addon-image");
+
+        const imageAddon = new ImageAddon({ pixelLimit: 16777216 });
+
+        // Set up addons
         terminal.loadAddon(localEcho);
+        terminal.loadAddon(imageAddon);
+
+        terminal.open(terminalRef);
+
+        // Wait for next frame to ensure DOM is ready
+        await new Promise((resolve) => requestAnimationFrame(resolve));
+
+        terminal.focus();
+
         terminalInstance.value = terminal;
-        // terminalInstance.value.focus();
+
+        // Wait for another frame before writing the image
+        await new Promise((resolve) => requestAnimationFrame(resolve));
+        setInitialTerminalGreetings();
+    };
+
+    const displaySpkAscii = () => {
+        if (!terminalInstance.value) return;
+
+        const imageWidth = 45;
+        const cols = terminalInstance.value.cols;
+
+        // Calculate horizontal padding
+        const horizontalPadding = Math.max(
+            0,
+            Math.floor((cols - imageWidth) / 2)
+        );
+
+        // Add horizontal padding
+        const paddedImage = " ".repeat(horizontalPadding) + spkAsciiSixel;
+
+        terminalInstance.value.writeln(paddedImage);
+    };
+
+    const displayGreetHeader = (): void => {
+        if (!terminalInstance.value) return;
+
+        terminalInstance.value.writeln(terminalHeaderGreet);
+
+        terminalInstance.value.writeln(
+            "     Welcome in the spk_console. Please enter a command to initiate an action."
+        );
+        terminalInstance.value.writeln(
+            "     Type 'help' to see available commands. \n"
+        );
+    };
+
+    const displayGreetFooter = (): void => {
+        if (!terminalInstance.value) return;
+
+        terminalInstance.value.writeln(`${terminalFooterGreet}\n`);
+    };
+
+    const setInitialTerminalGreetings = () => {
+        displayGreetHeader();
+        displaySpkAscii();
+        displayGreetFooter();
     };
 
     const readLine = (prompt?: string) => {
-        localEcho.read(prompt ?? "~$ ").then((input: string) => {
-            // If a command is already selected, execute it
-            if (selectedCommand.value)
-                return commandHandlers[selectedCommand.value](input);
+        localEcho
+            .read(prompt ?? userPromptPrefix.value)
+            .then((input: string) => {
+                // If a command is already selected, execute it
+                if (selectedCommand.value)
+                    return commandHandlers[selectedCommand.value](input);
 
-            if (input in commandHandlers)
-                return commandHandlers[input as TerminalCommands](input);
+                if (input in commandHandlers)
+                    return commandHandlers[input as TerminalCommands](input);
 
-            localEcho.println(`Command not found: ${input}`);
-            readLine();
-        });
+                localEcho.println(`Command not found: ${input}`);
+                readLine();
+            });
     };
 
-    const loginCommand = (input: string) => {
+    /**
+     * Command for logging in a user
+     */
+    const loginCommand = async (input: string) => {
+        if (user.value) {
+            terminalInstance.value?.writeln("User is already logged in");
+            return readLine();
+        }
+
         if (!!userLoginCredentials.value.email) {
-            userLoginCredentials.value.password = input;
             return signUser();
         }
 
         if (selectedCommand.value === TerminalCommands.Login) {
             userLoginCredentials.value.email = input;
 
-            return readLine(terminalPromptsDict[TerminalPromptKeys.Password]);
+            terminalInstance.value?.writeln(
+                terminalPromptsDict[TerminalPromptKeys.Password]
+            );
+            await silentReadLine();
+
+            return loginCommand(userLoginCredentials.value.password);
         }
 
         selectedCommand.value = TerminalCommands.Login;
         readLine(terminalPromptsDict[TerminalPromptKeys.Email]);
     };
 
+    /**
+     * Command for registering a user
+     */
     const register = async (input: string): Promise<void> => {
+        if (user.value) {
+            terminalInstance.value?.writeln("User is already logged in");
+            return readLine();
+        }
+
         switch (registerUserState.value) {
             case UserRegisterState.Username:
                 userRegisterCredentials.value.username = input;
@@ -146,13 +242,25 @@ export const useTerminalStore = defineStore("terminal", () => {
             default:
                 selectedCommand.value = TerminalCommands.Register;
                 registerUserState.value = UserRegisterState.Username;
-                return readLine(terminalPromptsDict[TerminalPromptKeys.Username]);
+                return readLine(
+                    terminalPromptsDict[TerminalPromptKeys.Username]
+                );
         }
+    };
+
+    const logoutCommand = (): void => {
+        if (!user.value) {
+            terminalInstance.value?.writeln("User is not logged in");
+            return readLine();
+        }
+
+        logout();
+        terminalInstance.value?.writeln("User logged out successfully");
     };
 
     const signUser = async () => {
         const reset = () => {
-            selectedCommand.value = null;
+            selectedCommand.value = undefined;
             userLoginCredentials.value = { email: "", password: "" };
             readLine();
         };
@@ -160,21 +268,19 @@ export const useTerminalStore = defineStore("terminal", () => {
         try {
             await login(userLoginCredentials.value);
             localEcho.println("User signed in successfully");
-
-            reset();
         } catch (error: any) {
             localEcho.println(
                 errorMessagesDict[error.response.status] ?? "An error occurred"
             );
             console.error(error.response);
-
+        } finally {
             reset();
         }
     };
 
     const registerUser = async () => {
         const reset = () => {
-            selectedCommand.value = null;
+            selectedCommand.value = undefined;
             userRegisterCredentials.value = {
                 email: "",
                 password: "",
@@ -209,16 +315,29 @@ export const useTerminalStore = defineStore("terminal", () => {
         }
     };
 
+    const help = () => {
+        terminalInstance.value?.writeln("Available commands:");
+        Object.values(TerminalCommands).forEach((command) => {
+            terminalInstance.value?.writeln(`- ${command}`);
+        });
+
+        readLine();
+    };
+
     const validateEmail = (email: string) => {
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
         return emailRegex.test(email);
     };
 
-    const silentReadLine = async (state: UserRegisterState) => {
+    const silentReadLine = async (state?: UserRegisterState) => {
         // Create a promise that resolves when the Enter key is pressed
         const enterKeyPressed = new Promise<void>((resolve) => {
             const passwordListener = terminalInstance.value?.onData((data) => {
+                if (!state) {
+                    userLoginCredentials.value.password += data;
+                }
+
                 if (state === UserRegisterState.Password) {
                     userRegisterCredentials.value.password += data;
                 } else {
@@ -260,6 +379,7 @@ export const useTerminalStore = defineStore("terminal", () => {
 
     return {
         localEcho,
+        terminalInstance,
         init,
         readLine,
     };

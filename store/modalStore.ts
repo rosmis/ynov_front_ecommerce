@@ -9,7 +9,7 @@ const setInitialModalTypeWitdhDict = (
     viewportWidth: number
 ): Record<DeskType, number> => ({
     [DeskType.Shop]: (viewportWidth * 5) / 6,
-    [DeskType.Terminal]: viewportWidth / 4,
+    [DeskType.Terminal]: viewportWidth,
     [DeskType.Player]: viewportWidth / 3,
     [DeskType.SpkBrowser]: viewportWidth / 2,
     [DeskType.ProductItem]: viewportWidth / 4,

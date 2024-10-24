@@ -7,8 +7,14 @@
             zIndex: modal.zIndex,
             top: modal.boundingRect.top + 'px',
             left: modal.boundingRect.left + 'px',
-            width: modal.boundingRect.width + 'px',
-            height: modal.boundingRect.height + 'px',
+            width:
+                modal.meta.type === 'terminal'
+                    ? '900px'
+                    : modal.boundingRect.width + 'px',
+            height:
+                modal.meta.type === 'terminal'
+                    ? '550px'
+                    : modal.boundingRect.height + 'px',
         }"
     >
         <div
