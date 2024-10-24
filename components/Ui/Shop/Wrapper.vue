@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { useIsProductVariantType } from "~/composables/utils/useIsProductVariantType";
 import { useCartStore } from "~/store/cartStore";
 
 const store = useCartStore();
@@ -13,8 +14,11 @@ const totalItemsPrice = computed<number | undefined>(() => {
     }, 0);
 });
 
+// Edge case, the checkout button should be disabled if there are temporary cart items in
 const isCheckoutCtaDisabled = computed<boolean>(() => {
     if (!store.activeCart) return true;
+    if (store.activeCart.items.some((item) => useIsProductVariantType(item)))
+        return true;
 
     return store.activeCart.items.length === 0 || store.isCartUrlFetching;
 });
