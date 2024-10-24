@@ -3,13 +3,16 @@
 </template>
 
 <script lang="ts" setup>
-import { useTerminal } from "~/composables/utils/useTerminal";
+import { Terminal } from "@xterm/xterm";
 import { useTerminalStore } from "~/store/terminalStore";
 import type { DeskType } from "~/types/deskTypes";
 
 defineProps<{ modalType: DeskType }>();
 
-const term = useTerminal();
+const term = new Terminal({
+    cols: 96,
+    rows: 27,
+});
 
 const terminalRef = ref<HTMLDivElement | null>(null);
 const terminalStore = useTerminalStore();
