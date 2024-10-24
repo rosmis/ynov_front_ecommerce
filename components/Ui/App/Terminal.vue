@@ -3,17 +3,13 @@
 </template>
 
 <script lang="ts" setup>
-//TODO rollback for production (isolate different import depending on APP_ENV)
-import XTerm, { Terminal } from "@xterm/xterm";
+import { useTerminal } from "~/composables/utils/useTerminal";
 import { useTerminalStore } from "~/store/terminalStore";
 import type { DeskType } from "~/types/deskTypes";
 
 defineProps<{ modalType: DeskType }>();
 
-const term = new Terminal({
-    cols: 96,
-    rows: 27,
-});
+const term = useTerminal();
 
 const terminalRef = ref<HTMLDivElement | null>(null);
 const terminalStore = useTerminalStore();
