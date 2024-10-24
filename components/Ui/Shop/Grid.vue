@@ -6,11 +6,10 @@
         <div class="grid">
             <div class="products">
                 <draggable
-                    :list="cartStore.products"
+                    :list="productVariantItems"
                     :group="{ name: 'products', pull: 'clone', put: true }"
                     class="draggable"
                     item-key="id"
-                    @change="cartStore.fetchProducts"
                 >
                     <template #item="{ element, index }">
                         <UiShopGridProduct :product="element" />
@@ -27,8 +26,26 @@
 <script setup lang="ts">
 import draggable from "vuedraggable";
 import { useCartStore } from "~/store/cartStore";
+import type { ProductVariantWithImage } from "~/types/cartTypes";
 
 const cartStore = useCartStore();
+
+const productVariantItems = computed<ProductVariantWithImage[]>(() => {
+    if (!cartStore.products) return [];
+
+    // bad db architecture, should have had images linked to variant instead of product
+    return cartStore.products
+        .map((product) =>
+            product.variants.map(
+                (variant): ProductVariantWithImage => ({
+                    ...variant,
+                    productId: product.id,
+                    imageUrl: product.images[0].url,
+                })
+            )
+        )
+        .flat();
+});
 
 onMounted(
     async () =>

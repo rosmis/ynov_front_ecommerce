@@ -10,8 +10,11 @@ import type {
 export const useCartStore = defineStore("cart", () => {
     const products = ref<Product[]>([]);
     const activeCart = ref<Cart>();
-    const selectedProduct = ref<Product>();
+    const selectedProductId = ref<number>();
     const isCartUrlFetching = ref<boolean>(false);
+    const selectedProduct = computed<Product | undefined>(() =>
+        products.value.find((product) => product.id === selectedProductId.value)
+    );
 
     const fetchProducts = async () => {
         // TODO wrap this in a try/catch block after implementing error handling
@@ -98,6 +101,7 @@ export const useCartStore = defineStore("cart", () => {
         products,
         activeCart,
         selectedProduct,
+        selectedProductId,
         isCartUrlFetching,
         fetchProducts,
         fetchCart,

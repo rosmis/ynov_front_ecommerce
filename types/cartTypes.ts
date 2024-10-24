@@ -13,6 +13,11 @@ export interface ProductVariant {
     quantityAvailable: number;
 }
 
+export interface ProductVariantWithImage extends ProductVariant {
+    productId: number;
+    imageUrl: string;
+}
+
 export interface ProductImage {
     id: number;
     url: string;
@@ -26,7 +31,7 @@ export enum DragState {
 }
 
 export interface DragCartItem {
-    element: Product | CartItem;
+    element: ProductVariantWithImage | CartItem;
 }
 
 export type DragEvent = {
