@@ -14,7 +14,7 @@
             >
                 <component
                     :is="useResolveComponent(activeModal.meta.type)"
-                    :modal-type="activeModal.meta.type"
+                    :modal="activeModal.meta"
                 />
             </UiOsModal>
         </TransitionGroup>

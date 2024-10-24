@@ -15,6 +15,7 @@ export interface ProductVariant {
 
 export interface ProductVariantWithImage extends ProductVariant {
     productId: number;
+    productTitle: string;
     imageUrl: string;
 }
 

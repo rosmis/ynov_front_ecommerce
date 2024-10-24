@@ -1,5 +1,11 @@
-<script lang="ts" setup></script>
+<script lang="ts" setup>
+import type { AppModalMeta } from "~/types/deskTypes";
+
+defineProps<{
+    modal: AppModalMeta;
+}>();
+</script>
 
 <template>
-    <UiShopProductItemWrapper />
+    <UiShopProductItemWrapper :modalMeta="modal" />
 </template>

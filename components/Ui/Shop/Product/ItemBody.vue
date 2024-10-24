@@ -1,21 +1,28 @@
 <script lang="ts" setup>
 import { useCartStore } from "~/store/cartStore";
-import { useDeskStore } from "~/store/deskStore";
 import { useModalStore } from "~/store/modalStore";
-import type { ProductVariant } from "~/types/cartTypes";
-import { DeskType } from "~/types/deskTypes";
+import { DeskType, type AppModalMeta } from "~/types/deskTypes";
+
+const props = defineProps<{
+    modalMeta: AppModalMeta;
+}>();
 
 const store = useCartStore();
-const deskStore = useDeskStore();
 const modalStore = useModalStore();
 
-const selectedVariant = ref<ProductVariant>();
+const selectedVariantId = ref<number | undefined>(
+    props.modalMeta.productVariantId
+);
 const selectedQuantity = ref<number>();
 
-const setProductItem = (variant: ProductVariant, quantity: number) => {
+const setProductItem = (variantId: number, quantity: number) => {
     if (!store.selectedProduct) return;
 
-    store.addProductToCart(quantity, variant, store.selectedProduct.images[0]);
+    store.addProductToCart(
+        quantity,
+        variantId,
+        store.selectedProduct.images[0]
+    );
     modalStore.toggleModal(DeskType.ProductItem);
 };
 </script>
@@ -40,9 +47,9 @@ const setProductItem = (variant: ProductVariant, quantity: number) => {
                     <UiShopProductItemVariant
                         v-for="variant in store.selectedProduct.variants"
                         :variant="variant"
-                        :selectedVariant="selectedVariant"
+                        :selectedVariantId="selectedVariantId"
                         :key="variant.id"
-                        @variant="selectedVariant = $event"
+                        @variant="selectedVariantId = $event"
                     />
                 </div>
                 <div class="select-container">
@@ -58,10 +65,10 @@ const setProductItem = (variant: ProductVariant, quantity: number) => {
             <button
                 class="button-primary"
                 :class="{
-                    '--disable': !selectedVariant || !selectedQuantity,
+                    '--disable': !selectedVariantId || !selectedQuantity,
                 }"
-                :disabled="!selectedVariant && !selectedQuantity"
-                @click="setProductItem(selectedVariant!, selectedQuantity!)"
+                :disabled="!selectedVariantId && !selectedQuantity"
+                @click="setProductItem(selectedVariantId!, selectedQuantity!)"
             >
                 Ajouter au panier
             </button>

@@ -33,13 +33,14 @@ const cartStore = useCartStore();
 const productVariantItems = computed<ProductVariantWithImage[]>(() => {
     if (!cartStore.products) return [];
 
-    // bad db architecture, should have had images linked to variant instead of product
+    // bad DB architecture, should have had images linked to variant instead of product
     return cartStore.products
         .map((product) =>
             product.variants.map(
                 (variant): ProductVariantWithImage => ({
                     ...variant,
                     productId: product.id,
+                    productTitle: product.title,
                     imageUrl: product.images[0].url,
                 })
             )

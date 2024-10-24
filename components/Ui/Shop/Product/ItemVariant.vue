@@ -2,7 +2,7 @@
 import type { ProductVariant } from "~/types/cartTypes";
 
 defineProps<{
-    selectedVariant?: ProductVariant;
+    selectedVariantId?: number;
     variant: ProductVariant;
 }>();
 </script>
@@ -11,7 +11,7 @@ defineProps<{
     <button
         class="button-variant"
         :class="{
-            '--active': selectedVariant?.id === variant.id,
+            '--active': selectedVariantId === variant.id,
             '--disable': variant.quantityAvailable === 0,
         }"
         :disabled="variant.quantityAvailable === 0"

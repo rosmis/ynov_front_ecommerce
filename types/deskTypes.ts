@@ -13,6 +13,10 @@ export interface AppModal {
     icon: string;
 }
 
+export interface AppModalMeta extends AppModal {
+    productVariantId?: number;
+}
+
 export interface User {
     id: number;
     name: string;

@@ -1,4 +1,8 @@
-import { appModalMapTypes, DeskType } from "~/types/deskTypes";
+import {
+    appModalMapTypes,
+    DeskType,
+    type AppModalMeta,
+} from "~/types/deskTypes";
 import type {
     ModalBoundingRect,
     ModalPosition,
@@ -46,7 +50,13 @@ const setInitialModalBoundingRect = (type: DeskType): ModalBoundingRect => {
 export const useModalStore = defineStore("modal", () => {
     const modalsState = ref<Map<DeskType, ModalState>>(new Map());
 
-    const toggleModal = (type: DeskType): void => {
+    /**
+     * Toggles modal visibility
+     *
+     * @param type
+     * @param modalMeta required for creating product item modal with prefilled data, nullable otherwise
+     */
+    const toggleModal = (type: DeskType, modalMeta?: AppModalMeta): void => {
         const selectedModalState = modalsState.value.get(type);
 
         if (selectedModalState) {
@@ -54,17 +64,20 @@ export const useModalStore = defineStore("modal", () => {
             return;
         }
 
-        setInitialModalState(type);
+        setInitialModalState(type, modalMeta);
     };
 
-    const setInitialModalState = (type: DeskType): void => {
+    const setInitialModalState = (
+        type: DeskType,
+        modalMeta?: AppModalMeta
+    ): void => {
         modalsState.value.set(type, {
             position: setInitialModalPosition(),
             boundingRect: setInitialModalBoundingRect(type),
             isMinimized: false,
             isFullscreen: false,
             zIndex: (modalsState.value.size + 1) * 10,
-            meta: appModalMapTypes.get(type)!,
+            meta: modalMeta ?? appModalMapTypes.get(type)!,
         });
     };
 

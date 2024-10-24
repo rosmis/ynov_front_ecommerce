@@ -47,7 +47,7 @@ export const useCartStore = defineStore("cart", () => {
 
     const addProductToCart = async (
         quantity: number,
-        variant: ProductVariant,
+        variantId: number,
         image: ProductImage
     ) => {
         if (!activeCart.value) {
@@ -59,7 +59,7 @@ export const useCartStore = defineStore("cart", () => {
         }>(`/api/cart/${activeCart.value?.id}`, {
             method: "PUT",
             body: {
-                variantId: variant.id,
+                variantId,
                 quantity,
                 imageUrl: image.url,
             },
