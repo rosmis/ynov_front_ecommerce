@@ -13,7 +13,6 @@
         <div v-if="product" class="content">
             <template v-if="useIsProductVariantType(product)">
                 <img :src="product.imageUrl" class="w-1/2" />
-                <!-- TODO rems à enlever et à mettre au bon endroit + styliser -->
                 <div class="info">
                     <span class="variant">{{ product.title }}</span>
                 </div>
@@ -21,9 +20,12 @@
 
             <template v-else-if="useIsCartItemType(product)">
                 <img :src="product.imageUrl" class="w-1/2" />
-                <!-- TODO rems à enlever et à mettre au bon endroit + styliser -->
                 <div class="info">
-                    <img class="delete" src="/img/trash-icon.svg" alt="" />
+                    <img
+                        class="delete"
+                        src="/img/trash-icon.svg"
+                        @click.stop="cartStore.removeItemFromCart(product)"
+                    />
                     <span class="variant">{{ product.variant.title }}</span>
                     <span class="qty">x{{ product.quantity }}</span>
                 </div>
