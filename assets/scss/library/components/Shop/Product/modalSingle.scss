@@ -31,7 +31,13 @@
     .desc_product_wrapper{
         @extend %DESC-16;
         width: 100%;
-        margin-top: 5rem;
+        margin-top: 50px;
+        .price{
+            @extend %DESC-26;
+            position: absolute;
+            top: 3.2rem;
+            right: 3.2rem;
+        }
         .info{
             padding: 1rem;
             margin-bottom: 4rem;

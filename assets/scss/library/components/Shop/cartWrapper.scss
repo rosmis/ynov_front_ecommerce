@@ -30,6 +30,17 @@
             flex-wrap: wrap;
             gap: 0.1rem;
             align-content: flex-start;
+            .product{
+                &.--disable{
+                    pointer-events: none;
+                    .content{
+                        box-shadow: inset 0px 0px 25rem 0px rgba(255,255,255,0.25);
+                        img{
+                            opacity: 0.3;
+                        }
+                    }
+                }
+            }
         }
     }
     .grid {

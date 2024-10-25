@@ -2,7 +2,7 @@
     <div class="os-bottom">
         <div class="menu" ref="start" :class="{ focused: startMenuIsActive }">
             <div class="icon">
-                <img src="/img/icon-start.png" alt="" />
+                <img src="/img/spk_logo.svg" alt="" />
             </div>
             <p>Start</p>
         </div>
@@ -18,7 +18,7 @@
 
         <div class="info">
             <div class="location">
-                <img src="/img/icon-language.png" alt="" />
+                <img src="public/img/icon-language.svg" />
                 <span>Europe/Paris (CEST)</span>
             </div>
             <UiOsClock />
@@ -42,7 +42,6 @@ function toggleStart() {
         startMenuIsActive.value = false;
         if (startMenu.value) {
             startMenu.value.$el.style.pointerEvents = "none";
-            startMenu.value.$el.style.zIndex = "-1";
             new IziBaiz().fromTo(
                 startMenu.value.$el,
                 {
@@ -72,9 +71,6 @@ function toggleStart() {
                     y: "0%",
                     duration: 0.5,
                     ease: R.Ease.o6,
-                    onComplete: function () {
-                        startMenu.value.$el.style.zIndex = "0";
-                    },
                 }
             );
         }
