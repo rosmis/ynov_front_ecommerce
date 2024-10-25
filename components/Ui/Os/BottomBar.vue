@@ -18,7 +18,7 @@
 
         <div class="info">
             <div class="location">
-                <img src="/img/icon-language.png" alt="" />
+                <img src="/img/icon-language.svg" alt="" />
                 <span>Europe/Paris (CEST)</span>
             </div>
             <UiOsClock />
