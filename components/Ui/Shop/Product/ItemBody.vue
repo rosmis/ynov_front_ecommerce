@@ -13,7 +13,9 @@ const modalStore = useModalStore();
 const selectedVariantId = ref<number | undefined>(
     props.modalMeta.productVariantId
 );
-const selectedQuantity = ref<number>();
+const selectedQuantity = ref<number | undefined>(
+    props.modalMeta.selectedQuantity
+);
 
 const setProductItem = (variantId: number, quantity: number) => {
     if (!store.selectedProduct) return;
@@ -34,10 +36,6 @@ const setProductItem = (variantId: number, quantity: number) => {
                 <span>{{ store.selectedProduct.title }}</span>
             </div>
             <div>
-                <!-- <span
-                    >/Danger rapprochÃ© anniversary shirt 100% coton produced in
-                    France
-                </span> -->
                 <span v-html="store.selectedProduct.description"> </span>
             </div>
         </div>
@@ -70,7 +68,11 @@ const setProductItem = (variantId: number, quantity: number) => {
                 :disabled="!selectedVariantId && !selectedQuantity"
                 @click="setProductItem(selectedVariantId!, selectedQuantity!)"
             >
-                Ajouter au panier
+                {{
+                    modalMeta.selectedQuantity
+                        ? "Update"
+                        : "Add to cart"
+                }}
             </button>
         </div>
     </div>

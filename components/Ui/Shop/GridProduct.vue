@@ -1,5 +1,5 @@
 <template>
-    <div class="product">
+    <div class="product" @click="handleVariantClick()">
         <div class="border"></div>
 
         <div v-if="product" class="content">
@@ -20,9 +20,58 @@
 <script setup lang="ts">
 import { useIsCartItemType } from "~/composables/utils/useIsCartItemType";
 import { useIsProductVariantType } from "~/composables/utils/useIsProductVariantType";
+import { useCartStore } from "~/store/cartStore";
+import { useModalStore } from "~/store/modalStore";
 import type { CartItem, ProductVariantWithImage } from "~/types/cartTypes";
+import { appModalMapTypes, DeskType } from "~/types/deskTypes";
 
-defineProps<{
-    product?: ProductVariantWithImage | CartItem;
+const props = defineProps<{
+    product: ProductVariantWithImage | CartItem;
 }>();
+
+const modalStore = useModalStore();
+const cartStore = useCartStore();
+/**
+ * Handle the click event on the product variant
+ * Heavy logic but i didn't find a better way to handle this
+ */
+const handleVariantClick = (): void => {
+    if (useIsProductVariantType(props.product)) {
+        handleProductVariantDoubleClick(props.product);
+    } else if (useIsCartItemType(props.product)) {
+        handleCartItemDoubleClick(props.product);
+    }
+};
+
+const handleProductVariantDoubleClick = (product: ProductVariantWithImage): void => {
+    cartStore.selectedProductId = product.productId;
+
+    const modalTypeMeta = appModalMapTypes.get(DeskType.ProductItem)!;
+    modalStore.toggleModal(DeskType.ProductItem, {
+        ...modalTypeMeta,
+        label: product.productTitle,
+        productVariantId: product.id,
+    });
+};
+
+const handleCartItemDoubleClick = (cartItem: CartItem): void => {
+    const selectedProduct = cartStore.products.find(
+        (product) =>
+            product.variants.find(
+                (variant) => cartItem.variant.id === variant.id
+            )?.id === cartItem.variant.id
+    );
+
+    if (!selectedProduct) return;
+
+    cartStore.selectedProductId = selectedProduct.id;
+
+    const modalTypeMeta = appModalMapTypes.get(DeskType.ProductItem)!;
+    modalStore.toggleModal(DeskType.ProductItem, {
+        ...modalTypeMeta,
+        label: selectedProduct.title,
+        productVariantId: cartItem.variant.id,
+        selectedQuantity: cartItem.quantity,
+    });
+};
 </script>
