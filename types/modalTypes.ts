@@ -1,4 +1,4 @@
-import type { AppModal } from "./deskTypes";
+import type { AppModalMeta } from "./deskTypes";
 
 export interface ModalPosition {
     pos1: number;
@@ -20,5 +20,5 @@ export interface ModalState {
     isMinimized: boolean;
     isFullscreen: boolean;
     zIndex: number;
-    meta: AppModal;
+    meta: AppModalMeta;
 }

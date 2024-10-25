@@ -1,9 +1,16 @@
-import { appModalMapTypes, DeskType } from "~/types/deskTypes";
+import {
+    appModalMapTypes,
+    DeskType,
+    type AppModalMeta,
+} from "~/types/deskTypes";
 import type {
     ModalBoundingRect,
     ModalPosition,
     ModalState,
 } from "~/types/modalTypes";
+import { useCartStore } from "./cartStore";
+import { useIsProductVariantType } from "~/composables/utils/useIsProductVariantType";
+import type { CartItem, ProductVariantWithImage } from "~/types/cartTypes";
 
 const setInitialModalTypeWitdhDict = (
     viewportWidth: number
@@ -44,9 +51,16 @@ const setInitialModalBoundingRect = (type: DeskType): ModalBoundingRect => {
 };
 
 export const useModalStore = defineStore("modal", () => {
+    const cartStore = useCartStore();
     const modalsState = ref<Map<DeskType, ModalState>>(new Map());
 
-    const toggleModal = (type: DeskType): void => {
+    /**
+     * Toggles modal visibility
+     *
+     * @param type
+     * @param modalMeta required for creating product item modal with prefilled data, nullable otherwise
+     */
+    const toggleModal = (type: DeskType, modalMeta?: AppModalMeta): void => {
         const selectedModalState = modalsState.value.get(type);
 
         if (selectedModalState) {
@@ -54,17 +68,20 @@ export const useModalStore = defineStore("modal", () => {
             return;
         }
 
-        setInitialModalState(type);
+        setInitialModalState(type, modalMeta);
     };
 
-    const setInitialModalState = (type: DeskType): void => {
+    const setInitialModalState = (
+        type: DeskType,
+        modalMeta?: AppModalMeta
+    ): void => {
         modalsState.value.set(type, {
             position: setInitialModalPosition(),
             boundingRect: setInitialModalBoundingRect(type),
             isMinimized: false,
             isFullscreen: false,
             zIndex: (modalsState.value.size + 1) * 10,
-            meta: appModalMapTypes.get(type)!,
+            meta: modalMeta ?? appModalMapTypes.get(type)!,
         });
     };
 
@@ -100,10 +117,35 @@ export const useModalStore = defineStore("modal", () => {
         selectedModalState.boundingRect = boundingRect;
     };
 
+    /**
+     * Handle closing modal
+     * NB: small edge case when product item modal opens once, an item is added to cart,
+     * this cart item is a temporary cart item and should be removed if the modal is closed
+     *
+     * @param type
+     */
+    const handleCloseModal = (type: DeskType): void => {
+        toggleModal(type);
+
+        if (type !== DeskType.ProductItem || !cartStore.activeCart) return;
+
+        // temporary cart item will always be at last index
+        const lastCartItem: CartItem | ProductVariantWithImage =
+            cartStore.activeCart?.items[cartStore.activeCart?.items.length - 1];
+
+        if (!useIsProductVariantType(lastCartItem)) return;
+
+        cartStore.activeCart?.items.splice(
+            cartStore.activeCart.items.length - 1,
+            1
+        );
+    };
+
     return {
         modalsState,
         toggleModal,
         setModalZIndex,
         setFullScreenValue,
+        handleCloseModal,
     };
 });

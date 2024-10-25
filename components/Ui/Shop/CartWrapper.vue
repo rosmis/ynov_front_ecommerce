@@ -9,7 +9,7 @@
                     :list="cartStore.activeCart?.items ?? []"
                     class="draggable"
                     item-key="id"
-                    :group="{ name: 'products', put: true }"
+                    :group="{ name: 'products', put: canCartItemBeAdded }"
                     @change="setCart"
                 >
                     <template #item="{ element, index }">
@@ -27,29 +27,43 @@
 
 <script setup lang="ts">
 import draggable from "vuedraggable";
+import { useIsProductVariantType } from "~/composables/utils/useIsProductVariantType";
 import { useCartStore } from "~/store/cartStore";
-import { useDeskStore } from "~/store/deskStore";
 import { useModalStore } from "~/store/modalStore";
 import {
     DragState,
     type CartItem,
     type DragEvent,
-    type Product,
+    type ProductVariantWithImage,
 } from "~/types/cartTypes";
-import { DeskType } from "~/types/deskTypes";
+import { appModalMapTypes, DeskType } from "~/types/deskTypes";
 
 const cartStore = useCartStore();
-const deskStore = useDeskStore();
 const modalStore = useModalStore();
+
+// Other cart items can't be added if a temporary one is in the cart
+const canCartItemBeAdded = computed(() => {
+    return !cartStore.activeCart?.items.some((item) =>
+        useIsProductVariantType(item)
+    );
+});
 
 const setCart = async (event: DragEvent) => {
     switch (Object.keys(event)[0]) {
         case DragState.Added:
             if (!event[DragState.Added]) return;
-            const selectedProduct = event[DragState.Added].element as Product;
+            const selectedProductVariant = event[DragState.Added]
+                .element as ProductVariantWithImage;
 
-            cartStore.selectedProduct = selectedProduct;
-            modalStore.toggleModal(DeskType.ProductItem);
+            cartStore.selectedProductId = selectedProductVariant.productId;
+
+            // open product item modal
+            const modalTypeMeta = appModalMapTypes.get(DeskType.ProductItem)!;
+            modalStore.toggleModal(DeskType.ProductItem, {
+                ...modalTypeMeta,
+                label: selectedProductVariant.productTitle,
+                productVariantId: selectedProductVariant.id,
+            });
             break;
         case DragState.Removed:
             if (!event[DragState.Removed]) return;

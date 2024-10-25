@@ -10,8 +10,11 @@ import type {
 export const useCartStore = defineStore("cart", () => {
     const products = ref<Product[]>([]);
     const activeCart = ref<Cart>();
-    const selectedProduct = ref<Product>();
+    const selectedProductId = ref<number>();
     const isCartUrlFetching = ref<boolean>(false);
+    const selectedProduct = computed<Product | undefined>(() =>
+        products.value.find((product) => product.id === selectedProductId.value)
+    );
 
     const fetchProducts = async () => {
         // TODO wrap this in a try/catch block after implementing error handling
@@ -44,7 +47,7 @@ export const useCartStore = defineStore("cart", () => {
 
     const addProductToCart = async (
         quantity: number,
-        variant: ProductVariant,
+        variantId: number,
         image: ProductImage
     ) => {
         if (!activeCart.value) {
@@ -56,7 +59,7 @@ export const useCartStore = defineStore("cart", () => {
         }>(`/api/cart/${activeCart.value?.id}`, {
             method: "PUT",
             body: {
-                variantId: variant.id,
+                variantId,
                 quantity,
                 imageUrl: image.url,
             },
@@ -98,6 +101,7 @@ export const useCartStore = defineStore("cart", () => {
         products,
         activeCart,
         selectedProduct,
+        selectedProductId,
         isCartUrlFetching,
         fetchProducts,
         fetchCart,

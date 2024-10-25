@@ -1,14 +1,14 @@
 <template>
     <div class="iframe">
-        <iframe :src="iframeUrlsDict[modalType]" frameborder="0"></iframe>
+        <iframe :src="iframeUrlsDict[modal.type]" frameborder="0"></iframe>
     </div>
 </template>
 
 <script lang="ts" setup>
-import type { DeskType as DeskTypeType } from "~/types/deskTypes";
+import type { AppModalMeta, DeskType as DeskTypeType } from "~/types/deskTypes";
 import { DeskType } from "~/types/deskTypes";
 
-defineProps<{ modalType: DeskTypeType }>();
+defineProps<{ modal: AppModalMeta }>();
 
 const iframeUrlsDict: {
     [key in DeskTypeType]: string | undefined;

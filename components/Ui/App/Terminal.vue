@@ -4,9 +4,6 @@
 
 <script lang="ts" setup>
 import { useTerminalStore } from "~/store/terminalStore";
-import type { DeskType } from "~/types/deskTypes";
-
-defineProps<{ modalType: DeskType }>();
 
 const terminalRef = ref<HTMLDivElement | null>(null);
 const terminalStore = useTerminalStore();
