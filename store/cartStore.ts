@@ -80,6 +80,10 @@ export const useCartStore = defineStore("cart", () => {
         }>(`/api/cart/${activeCart.value?.id}/cart-item/${cartItem.id}`, {
             method: "DELETE",
         });
+
+        activeCart.value.items = activeCart.value.items.filter(
+            (item) => item.id !== cartItem.id
+        );
     };
 
     const getCheckoutUrl = async (): Promise<void> => {
