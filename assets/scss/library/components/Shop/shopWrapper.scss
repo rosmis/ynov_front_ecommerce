@@ -3,7 +3,7 @@
     flex-direction: column;
     align-items: start;
     & > p {
-        @extend %HEAD-48;
+        @extend %HEAD-34;
         padding: 2.5rem;
     }
 
@@ -19,15 +19,15 @@
 
         & > span {
             position: relative;
-            height: 468px;
-            width: 1px;
+            height: 38.2rem;
+            width: 0.1rem;
             background: linear-gradient(
                 180deg,
                 rgba(201, 213, 219, 0.25) 0%,
                 rgba(201, 213, 219, 1) 50%,
                 rgba(201, 213, 219, 0.25) 100%
             );
-            margin: 32px 0.5rem 0 0.5rem;
+            margin: 3.2rem 0.5rem 0 0.5rem;
         }
     }
     .checkout {
@@ -36,7 +36,7 @@
         width: max-content;
         padding: 0;
         .button-primary {
-            margin-left: calc(1307px - 2.9rem);
+            margin-left: calc(105rem - 2.9rem);
             transform: translateX(-100%);
         }
     }

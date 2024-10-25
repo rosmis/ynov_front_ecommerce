@@ -3,14 +3,32 @@ html{
     @extend %cover;
     background-color: $black;
     color: $white;
-    font-size: calc(100vw / 1920 * 10);
+    font-size: calc(100vw / 1440 * 10);
     overflow: hidden;
     position: fixed;
     text-rendering: optimizeLegibility;
     -webkit-text-size-adjust: none;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    user-select: none
+    user-select: none;
+    @include media('<=desktop') {
+        font-size: calc(100vw / 1440 * 10);
+    }
+    @include media('>=desktop') {
+        font-size: calc(100vw / 1440 * 10);
+    }
+    @include media('>=13p') {
+        font-size: calc(100vw / 1440 * 10);
+    }
+    @include media('>=HD') {
+        font-size: calc(100vw / 1700 * 10);
+    }
+    @include media('>=FULLHD') {
+        font-size: calc(100vw / 1920 * 10);
+    }
+    @include media('>=UHD') {
+        font-size: calc(100vw / 2440 * 10);
+    }
 }
 body{
     @extend %cover;

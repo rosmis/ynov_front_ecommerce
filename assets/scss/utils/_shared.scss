@@ -1,22 +1,22 @@
 .arrow{
     width: 0;
     height: 0;
-    border-left: 6px solid $white;
-    border-top: 6px solid transparent;
-    border-bottom: 6px solid transparent;
+    border-left: 0.6rem solid $white;
+    border-top: 0.6rem solid transparent;
+    border-bottom: 0.6rem solid transparent;
 }
 div.w{
     overflow-x: hidden !important; 
 }
 div.w::-webkit-scrollbar {
-    width: 20px;
+    width: 2rem;
 }
 div.w::-webkit-scrollbar-track {
     position: relative;
 }
 div.w::-webkit-scrollbar-thumb {
     background: #C7C7C9;
-    box-shadow: inset 0px 0px 0px 7px #000000;
+    box-shadow: inset 0rem 0rem 0rem 0.7rem #000000;
 }
 div.w::-webkit-scrollbar-corner {
     background: transparent;

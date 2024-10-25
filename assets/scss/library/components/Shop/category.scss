@@ -1,16 +1,16 @@
 .catW{
-    margin-top: 31px;
+    margin-top: 3.1rem;
     display: flex;
     gap: 0.25rem;
     flex-direction: column;
     .cat{
         @extend %center;
         position: relative;
-        height: 50px;
-        width: 50px;
-        padding: 10px;
-        border: solid 1px $white;
-        border-radius: 5px 0 0 0;
+        height: 4rem;
+        width: 4rem;
+        padding: 1rem;
+        border: solid 0.1rem $white;
+        border-radius: 0.5rem 0 0 0;
         background-color: $black;
     }
 }

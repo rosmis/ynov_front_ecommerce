@@ -4,10 +4,10 @@
     @extend %center;
     font-weight: 600;
     text-transform: uppercase;
-    padding: 10px 16px;
+    padding: 1rem 1.6rem;
     background: $GRADIENT_RED_3;
-    box-shadow: 0px 0px 0px 0px #9598A0;
-    border: #9598A0 solid 1px;
+    box-shadow: 0rem 0rem 0rem 0rem #9598A0;
+    border: #9598A0 solid 0.1rem;
     transition: 0.25s ease box-shadow;
     cursor: pointer;
     &:before{
@@ -15,7 +15,7 @@
         position: absolute;
         top: 0;
         width: 100%;
-        height: 10px;
+        height: 1rem;
         background: linear-gradient(180deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.2) 20%, rgba(255,255,255,0) 100%);
     }
     &:after{
@@ -23,11 +23,11 @@
         position: absolute;
         bottom: 0;
         width: 100%;
-        height: 10px;
+        height: 1rem;
         background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.2) 80%);
     }
     &:hover{
-        box-shadow: 0px 0px 8px 0px #CB2537;
+        box-shadow: 0rem 0rem 0.8rem 0rem #CB2537;
     }
     &:active {
         background: linear-gradient(180deg, rgba(107,44,39,1) 0%, rgba(187,1,6,0.5) 52%, rgba(187,1,6,0.5) 100%);
@@ -35,13 +35,13 @@
     .sub-button{
         display: flex;
         background: $GRADIENT_BLACK_3;
-        border: 1px solid black;
-        box-shadow: 0px 0px 2px 0px #000;
-        padding: 8px;
+        border: 0.1rem solid black;
+        box-shadow: 0rem 0rem 0.2rem 0rem #000;
+        padding: 0.8rem;
         img{
-            margin-right: 5px;
+            margin-right: 0.5rem;
         }
-        margin-right: 15px;
+        margin-right: 1.5rem;
     }
     &.--disable{
         filter: brightness(0.5);
@@ -53,14 +53,14 @@
 
 .button-variant{
     background: linear-gradient(180deg, #000000 0%, #0D0D0D 100%);
-    width: 50px;
-    height: 50px;
+    width: 5rem;
+    height: 5rem;
     position: relative;
     z-index: 0;
-    border: 0px rgb(169, 169, 169) solid;
-    border-radius: 0 0 5px 0;
-    box-shadow: 0px 0px 0px 0px #AF4C4C, inset 0px 26px 4px 0px rgba(255,255,255,0.1), 0px 4px 8px 0px rgba(0,0,0,0.25), inset 0px -1px 0px 0px rgba(255,255,255,0.31);
-    margin: 0 8px 0 8px;
+    border: 0rem rgb(169, 169, 169) solid;
+    border-radius: 0 0 0.5rem 0;
+    box-shadow: 0rem 0rem 0rem 0rem #AF4C4C, inset 0rem 2.6rem 0.4rem 0rem rgba(255,255,255,0.1), 0rem 0.4rem 0.8rem 0rem rgba(0,0,0,0.25), inset 0rem -0.1rem 0rem 0rem rgba(255,255,255,0.31);
+    margin: 0 0.8rem 0 0.8rem;
     transition: 0.25s ease box-shadow;
     &:after {
         content: "";
@@ -71,12 +71,12 @@
         width: 100%;
         height: 50%;
         z-index: -1;
-        box-shadow: inset 0px 2px 2px 1px rgba(255,255,255,0.25), 0px 4px 4px 0px rgba(255,255,255,0.12);
+        box-shadow: inset 0rem 0.2rem 0.2rem 0.1rem rgba(255,255,255,0.25), 0rem 0.4rem 0.4rem 0rem rgba(255,255,255,0.12);
     }
     &.--active {
         background: $GRADIENT_RED_3;
-        outline: 1px rgb(169, 169, 169) solid;
-        box-shadow: 0px 4px 8px 0px rgba(0,0,0,0.25), inset 0px -3px 0px 0px rgba(255,255,255,0.31);
+        outline: 0.1rem rgb(169, 169, 169) solid;
+        box-shadow: 0rem 0.4rem 0.8rem 0rem rgba(0,0,0,0.25), inset 0rem -0.3rem 0rem 0rem rgba(255,255,255,0.31);
         &:after {
             background: linear-gradient(
                 180deg,
@@ -97,7 +97,7 @@
             position: absolute;
             display: block;
             background-color: #B6B6B6;
-            height: 1px;
+            height: 0.1rem;
             width: 140%;
             transform: rotate(-45deg);
             transform-origin: bottom left;
@@ -105,13 +105,13 @@
         }
     }
     &:hover{
-        box-shadow:0px 0px 10px 0px #AF4C4C, inset 0px 26px 4px 0px rgba(255,255,255,0.1), 0px 4px 8px 0px rgba(0,0,0,0.25), inset 0px -1px 0px 0px rgba(255,255,255,0.31);
+        box-shadow:0rem 0rem 1rem 0rem #AF4C4C, inset 0rem 2.6rem 0.4rem 0rem rgba(255,255,255,0.1), 0rem 0.4rem 0.8rem 0rem rgba(0,0,0,0.25), inset 0rem -0.1rem 0rem 0rem rgba(255,255,255,0.31);
     }
 }
 .select-container{
     position: relative;
-    min-width: 100px;
-    margin-left: 100px;
+    min-width: 10rem;
+    margin-left: 10rem;
     &:before {
         content: "";
         display: block;
@@ -120,7 +120,7 @@
         width: 100%;
         height: 45%;
         z-index: 0;
-        box-shadow: inset 0px 2px 2px 1px rgba(255,255,255,0.25), 0px 4px 4px 0px rgba(255,255,255,0.12);
+        box-shadow: inset 0rem 0.2rem 0.2rem 0.1rem rgba(255,255,255,0.25), 0rem 0.4rem 0.4rem 0rem rgba(255,255,255,0.12);
         background: linear-gradient(
             180deg,
             #714949 0%,
@@ -134,15 +134,15 @@
         @extend %DESC-16;
         outline: none;
         width: 100%;
-        box-shadow: 0px 0px 0px 0px #AF4C4C, inset 0px 26px 4px 0px rgba(255,255,255,0.1), 0px 4px 8px 0px rgba(0,0,0,0.25), inset 0px -1px 0px 0px rgba(255,255,255,0.31);
+        box-shadow: 0rem 0rem 0rem 0rem #AF4C4C, inset 0rem 2.6rem 0.4rem 0rem rgba(255,255,255,0.1), 0rem 0.4rem 0.8rem 0rem rgba(0,0,0,0.25), inset 0rem -0.1rem 0rem 0rem rgba(255,255,255,0.31);
     }
 }
 
 
 .input-c{
     position: relative;
-    height: 4rem;
-    max-width: 20rem;
+    height: 0.4rem;
+    max-width: 2rem;
     #input-w{
         height: 100%;
         input{
