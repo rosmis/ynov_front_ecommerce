@@ -3,11 +3,18 @@ import type { ProductCategory } from "~/types/cartTypes";
 
 defineProps<{
     category: ProductCategory;
+    isActive: boolean;
 }>();
 </script>
 
 <template>
-    <div class="cat">
+    <div
+        class="cat"
+        :class="{
+            '--disable': category.isLocked,
+            '--active': isActive,
+        }"
+    >
         <img :src="category.iconPath" :alt="category.title" />
     </div>
 </template>

@@ -12,5 +12,16 @@
         border: solid 1px $white;
         border-radius: 5px 0 0 0;
         background-color: $black;
+        &.--active{
+            background: radial-gradient(circle, rgba(26,0,0,1) 0%, rgba(102,0,0,0.3) 0%, rgba(26,0,0,1) 100%);
+            box-shadow: 0px 0px 1rem 0px rgba(255,0,0,0.25);
+        }
+        &.--disable{
+            pointer-events: none;
+            box-shadow: inset 0px 0px 6.5rem 0px rgba(255,255,255,0.25);
+            img{
+                opacity: 0.3;
+            }
+        }
     }
 }

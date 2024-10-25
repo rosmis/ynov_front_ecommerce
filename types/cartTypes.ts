@@ -73,41 +73,41 @@ export const productCategories: ProductCategory[] = [
     {
         title: "tshirts",
         iconPath: "img/categories/tshirts.png",
-        isLocked: false,
+        isLocked: true,
     },
     {
         title: "sweatshirts",
         iconPath: "img/categories/sweatshirts.png",
-        isLocked: false,
+        isLocked: true,
     },
     {
         title: "jackets",
         iconPath: "img/categories/jackets.png",
-        isLocked: false,
+        isLocked: true,
     },
     {
         title: "pants",
         iconPath: "img/categories/pants.png",
-        isLocked: false,
+        isLocked: true,
     },
     {
         title: "gloves",
         iconPath: "img/categories/gloves.png",
-        isLocked: false,
+        isLocked: true,
     },
     {
         title: "headwear",
         iconPath: "img/categories/headwear.png",
-        isLocked: false,
+        isLocked: true,
     },
     {
         title: "shoes",
         iconPath: "img/categories/footwear.png",
-        isLocked: false,
+        isLocked: true,
     },
     {
         title: "accessories",
         iconPath: "img/categories/accessories.png",
-        isLocked: false,
+        isLocked: true,
     },
 ];
