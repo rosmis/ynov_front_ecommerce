@@ -5,8 +5,9 @@ import { productCategories } from "~/types/cartTypes";
 <template>
     <div class="catW">
         <UiShopCategory
-            v-for="category in productCategories"
+            v-for="(category, index) in productCategories"
             :category="category"
+            :isActive="index === 0"
         />
     </div>
 </template>
