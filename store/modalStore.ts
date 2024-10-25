@@ -127,13 +127,19 @@ export const useModalStore = defineStore("modal", () => {
     const handleCloseModal = (type: DeskType): void => {
         toggleModal(type);
 
-        if (type !== DeskType.ProductItem || !cartStore.activeCart) return;
+        if (type !== DeskType.ProductItem) return;
+
+        // usecase where first cart item is added into cart and activeCart is still undefined
+        if (!cartStore.activeCart && cartStore.temporaryCartItems.length > 0) {
+            cartStore.temporaryCartItems = [];
+            return;
+        }
 
         // temporary cart item will always be at last index
-        const lastCartItem: CartItem | ProductVariantWithImage =
+        const lastCartItem: CartItem | ProductVariantWithImage | undefined =
             cartStore.activeCart?.items[cartStore.activeCart?.items.length - 1];
 
-        if (!useIsProductVariantType(lastCartItem)) return;
+        if (lastCartItem && !useIsProductVariantType(lastCartItem)) return;
 
         cartStore.activeCart?.items.splice(
             cartStore.activeCart.items.length - 1,
