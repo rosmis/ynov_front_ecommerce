@@ -42,7 +42,7 @@ function toggleStart() {
         startMenuIsActive.value = false;
         if (startMenu.value) {
             startMenu.value.$el.style.pointerEvents = "none";
-            startMenu.value.$el.style.zIndex = "-1";
+            // startMenu.value.$el.style.zIndex = "9999";
             new IziBaiz().fromTo(
                 startMenu.value.$el,
                 {
@@ -72,9 +72,9 @@ function toggleStart() {
                     y: "0%",
                     duration: 0.5,
                     ease: R.Ease.o6,
-                    onComplete: function () {
-                        startMenu.value.$el.style.zIndex = "0";
-                    },
+                    // onComplete: function () {
+                    //     startMenu.value.$el.style.zIndex = "9999";
+                    // },
                 }
             );
         }
