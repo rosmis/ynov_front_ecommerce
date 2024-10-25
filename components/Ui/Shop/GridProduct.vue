@@ -1,5 +1,13 @@
 <template>
-    <div class="product" @click="handleVariantClick()">
+    <div
+        class="product"
+        @click="handleVariantClick()"
+        :class="{
+            '--disable':
+                useIsProductVariantType(product) &&
+                product.quantityAvailable === 0,
+        }"
+    >
         <div class="border"></div>
 
         <div v-if="product" class="content">

@@ -4,7 +4,7 @@
             <p>basket</p>
         </div>
         <div class="grid">
-            <div class="products --disable">
+            <div class="products">
                 <draggable
                     :list="cartStore.activeCart?.items ?? []"
                     class="draggable"
