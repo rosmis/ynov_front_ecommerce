@@ -5,11 +5,13 @@
         <div v-if="product" class="content">
             <template v-if="useIsProductVariantType(product)">
                 <img :src="product.imageUrl" class="w-1/2" />
+                <!-- TODO rems à enlever et à mettre au bon endroit + styliser -->
                 <span>{{ product.title }}</span>
             </template>
 
             <template v-else-if="useIsCartItemType(product)">
                 <img :src="product.imageUrl" class="w-1/2" />
+                <!-- TODO rems à enlever et à mettre au bon endroit + styliser -->
                 <span>{{ product.quantity }}</span>
                 <span>{{ product.variant.title }}</span>
             </template>
@@ -43,7 +45,9 @@ const handleVariantClick = (): void => {
     }
 };
 
-const handleProductVariantDoubleClick = (product: ProductVariantWithImage): void => {
+const handleProductVariantDoubleClick = (
+    product: ProductVariantWithImage
+): void => {
     cartStore.selectedProductId = product.productId;
 
     const modalTypeMeta = appModalMapTypes.get(DeskType.ProductItem)!;
