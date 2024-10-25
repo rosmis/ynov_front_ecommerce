@@ -104,8 +104,14 @@ const handleResize = () => {
 const resizeModal = (e: MouseEvent) => {
     if (!modalRef.value) return;
 
-    modal.value.boundingRect.width = e.clientX + 3 - modalRef.value.offsetLeft;
-    modal.value.boundingRect.height = e.clientY + 3 - modalRef.value.offsetTop;
+    const newWidth = e.clientX + 3 - modalRef.value.offsetLeft;
+    const newHeight = e.clientY + 3 - modalRef.value.offsetTop;
+
+    const maxWidth = window.innerWidth - modalRef.value.offsetLeft;
+    const maxHeight = window.innerHeight - modalRef.value.offsetTop - 50;
+
+    modal.value.boundingRect.width = Math.min(newWidth, maxWidth);
+    modal.value.boundingRect.height = Math.min(newHeight, maxHeight);
 };
 
 const onMouseDown = (e: MouseEvent) => {
