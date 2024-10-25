@@ -33,6 +33,9 @@ const setProductItem = (variantId: number, quantity: number) => {
     <div v-if="store.selectedProduct" class="desc_product_wrapper">
         <div class="info">
             <div>
+                <span class="price">{{ store.selectedProduct.variants[0].price }}</span>
+            </div>
+            <div>
                 <span>{{ store.selectedProduct.title }}</span>
             </div>
             <div>
