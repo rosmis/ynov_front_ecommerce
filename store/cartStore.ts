@@ -4,7 +4,7 @@ import type {
     CartItem,
     Product,
     ProductImage,
-    ProductVariant,
+    ProductVariantWithImage,
 } from "~/types/cartTypes";
 
 export const useCartStore = defineStore("cart", () => {
@@ -15,6 +15,9 @@ export const useCartStore = defineStore("cart", () => {
     const selectedProduct = computed<Product | undefined>(() =>
         products.value.find((product) => product.id === selectedProductId.value)
     );
+
+    // temporary cart items for when activeCart is not yet created
+    const temporaryCartItems = ref<ProductVariantWithImage[]>([]);
 
     const fetchProducts = async () => {
         // TODO wrap this in a try/catch block after implementing error handling
@@ -42,6 +45,7 @@ export const useCartStore = defineStore("cart", () => {
             method: "POST",
         });
 
+        temporaryCartItems.value = [];
         activeCart.value = dataCart.value?.data;
     };
 
@@ -103,6 +107,7 @@ export const useCartStore = defineStore("cart", () => {
         selectedProduct,
         selectedProductId,
         isCartUrlFetching,
+        temporaryCartItems,
         fetchProducts,
         fetchCart,
         createCart,

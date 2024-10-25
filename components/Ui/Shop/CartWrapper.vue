@@ -6,7 +6,10 @@
         <div class="grid">
             <div class="products">
                 <draggable
-                    :list="cartStore.activeCart?.items ?? []"
+                    :list="
+                        cartStore.activeCart?.items ??
+                        cartStore.temporaryCartItems
+                    "
                     class="draggable"
                     item-key="id"
                     :group="{ name: 'products', put: canCartItemBeAdded }"
