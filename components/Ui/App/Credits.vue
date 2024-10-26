@@ -65,6 +65,16 @@
      twitterHandle: "rosmis",
    },
    {
+     name: "okdeadend",
+     role: "graphic designer",
+     avatar: "/img/okdeadend-avatar.jpg",
+     altText: "okdeadend avatar",
+     instagramUrl: "https://www.instagram.com/okdeadend/",
+     instagramHandle: "okdeadend",
+     twitterUrl: "https://x.com/okdeadend",
+     twitterHandle: "okdeadend",
+   },
+   {
      name: "nomorecihan",
      role: "motion designer - 3D artist",
      avatar: "/img/nomorecihan-avatar.jpg",
