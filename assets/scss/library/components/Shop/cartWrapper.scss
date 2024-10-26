@@ -2,20 +2,20 @@
     
     .label {
         @extend %DESC-14;
-        padding: 7px;
-        box-shadow: -1px -1px 0px 0px $white;
+        padding: 0.7rem;
+        box-shadow: -0.1rem -0.1rem 0rem 0rem $white;
         border-right: none;
         width: max-content;
         position: relative;
         &:after{
             content: "";
             display: block;
-            width: 100px;
-            height: 1px;
+            width: 10rem;
+            height: 0.1rem;
             background-color: $white;
             position: absolute;
-            top: -1.2px;
-            right: -99px;
+            top: -0.12rem;
+            right: -9.9rem;
             transform: rotate(18.40deg);
             transform-origin: left bottom;
         }
@@ -24,11 +24,11 @@
     .products {
         z-index: 1;
         .draggable {
-            width: 350px;
-            height: 450px;
+            width: 28rem;
+            height: 36rem;
             display: flex;
             flex-wrap: wrap;
-            gap: 1px;
+            gap: 0.1rem;
             align-content: flex-start;
             .product{
                 &.--disable{
@@ -45,13 +45,13 @@
     }
     .grid {
         position: relative;
-        width: 372px;
-        height: 472px;
-        padding: 10px;
+        width: 30.2rem;
+        height: 38.2rem;
+        padding: 1rem;
         user-select: none;
-        outline: 1px solid $white;
+        outline: 0.1rem solid $white;
         .ruler {
-            padding: 10px;
+            padding: 1rem;
             position: absolute;
             top: 0;
             left: 0;
@@ -62,21 +62,21 @@
             height: 100%;
             div {
                 position: relative;
-                height: 50px;
-                width: 50px;
+                height: 4rem;
+                width: 4rem;
                 &:before {
                     content: "";
                     position: absolute;
-                    top: 2px;
-                    left: 2px;
-                    width: calc(100% - 2px);
-                    height: calc(100% - 2px); // calc is hacking
+                    top: 0.2rem;
+                    left: 0.2rem;
+                    width: calc(100% - 0.2rem);
+                    height: calc(100% - 0.2rem); // calc is hacking
                     box-sizing: border-box;
                     background: linear-gradient(180deg, #0f0f0f 0%, #202020 100%);
                 }
     
                 &:hover:before {
-                    border: 3px dashed #888;
+                    border: 0.3rem dashed #888;
                 }
             }
         }

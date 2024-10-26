@@ -23,7 +23,7 @@
             align-items: center;
             img:nth-child(1){
                 transform: rotate(-180deg);
-                margin-right: 100px;
+                margin-right: 10rem;
 
             }
         }
@@ -39,17 +39,17 @@
             right: 3.2rem;
         }
         .info{
-            padding: 10px;
-            margin-bottom: 40px;
+            padding: 1rem;
+            margin-bottom: 4rem;
         }
         .action{
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: 10px;
+            padding: 1rem;
             background: linear-gradient(0deg, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 30%, rgba(26,26,26,0.50) 77%, rgba(39,39,39,0.50) 87%, rgba(27,27,27,0.50) 100%, rgba(0,0,0,0.50) 100%);
             &>button{
-                margin-top: 30px;
+                margin-top: 3rem;
             }
             .btn_wrapper{
                 display: flex;

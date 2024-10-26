@@ -10,25 +10,25 @@ li{
             pointer-events: none;
             display: flex;
             flex-direction: column;
-            margin-bottom: -6px;
+            margin-bottom: -0.6rem;
             place-items: center;
-            padding: 8px 0 25px 0;
+            padding: 0.8rem 0 2.5rem 0;
             figcaption{
-                margin-top: 5px;
+                margin-top: 0.5rem;
                 line-height: 1.2;
-                margin: 1px 0px;
-                padding: 2px 0px;
-                text-shadow: rgba(0, 0, 0, 0.75) 0px 0px 1px, rgba(0, 0, 0, 0.5) 0px 0px 2px, rgba(0, 0, 0, 0.75) 0px 1px 1px, rgba(0, 0, 0, 0.5) 0px 1px 2px, rgba(0, 0, 0, 0.75) 0px 2px 1px, rgba(0, 0, 0, 0.5) 0px 2px 2px;
+                margin: 0.1rem 0rem;
+                padding: 0.2rem 0rem;
+                text-shadow: rgba(0, 0, 0, 0.75) 0rem 0rem 0.1rem, rgba(0, 0, 0, 0.5) 0rem 0rem 0.2rem, rgba(0, 0, 0, 0.75) 0rem 0.1rem 0.1rem, rgba(0, 0, 0, 0.5) 0rem 0.1rem 0.2rem, rgba(0, 0, 0, 0.75) 0rem 0.2rem 0.1rem, rgba(0, 0, 0, 0.5) 0rem 0.2rem 0.2rem;
                 word-break: break-word;
             }
             picture{
                 img:nth-child(1){
-                    height: 75px;
-                    width: 75px;
+                    height: 7.5rem;
+                    width: 7.5rem;
                 }
                 img:nth-child(2){
                     position: absolute;
-                    bottom: 45px;
+                    bottom: 4.5rem;
                 }
             }
         }
@@ -42,16 +42,16 @@ li{
             pointer-events: none;
             display: flex;
             align-items: center;
-            padding: 4px 8px;
-            margin-bottom: -2px;
+            padding: 0.4rem 0.8rem;
+            margin-bottom: -0.2rem;
             figcaption{
-                margin-left: 5px;
+                margin-left: 0.5rem;
                 text-align: left;
-                text-shadow: rgba(0, 0, 0, 0.75) 0px 0px 1px, rgba(0, 0, 0, 0.5) 0px 0px 2px, rgba(0, 0, 0, 0.75) 0px 1px 1px, rgba(0, 0, 0, 0.5) 0px 1px 2px, rgba(0, 0, 0, 0.75) 0px 2px 1px, rgba(0, 0, 0, 0.5) 0px 2px 2px;
+                text-shadow: rgba(0, 0, 0, 0.75) 0rem 0rem 0.1rem, rgba(0, 0, 0, 0.5) 0rem 0rem 0.2rem, rgba(0, 0, 0, 0.75) 0rem 0.1rem 0.1rem, rgba(0, 0, 0, 0.5) 0rem 0.1rem 0.2rem, rgba(0, 0, 0, 0.75) 0rem 0.2rem 0.1rem, rgba(0, 0, 0, 0.5) 0rem 0.2rem 0.2rem;
             }
             picture, img{
-                height: 36px;
-                width: 36px;
+                height: 3.6rem;
+                width: 3.6rem;
             }
         }
     }

@@ -1,15 +1,15 @@
 .desk{
     grid-auto-flow: column;
-    height: calc(100% - 40px);
+    height: calc(100% - 4rem);
     overflow: visible;
-    padding-bottom: 21px;
+    padding-bottom: 2.1rem;
 
     contain: strict;
     display: grid;
-    gap: 28px 1px;
-    grid-template-columns: repeat(auto-fill, 100px);
-    grid-template-rows: repeat(auto-fill, 125px);
-    padding: 5px 0px;
+    gap: 2.8rem 0.1rem;
+    grid-template-columns: repeat(auto-fill, 10rem);
+    grid-template-rows: repeat(auto-fill, 12.5rem);
+    padding: 0.5rem 0rem;
     place-content: flex-start;
     .redits{
         grid-area: 1 / 2 / 2 / 2; 
