@@ -16,7 +16,7 @@ export interface ModalBoundingRect {
 
 export interface ModalState {
     position: ModalPosition;
-    boundingRect: ModalBoundingRect;
+    boundingRect?: ModalBoundingRect;
     isMinimized: boolean;
     isFullscreen: boolean;
     zIndex: number;
