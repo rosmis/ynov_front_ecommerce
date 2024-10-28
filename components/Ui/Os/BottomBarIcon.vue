@@ -7,6 +7,17 @@ const modal = defineModel<ModalState>({
 });
 
 const modalStore = useModalStore();
+const bottomIconRef = ref<HTMLDivElement | null>(null);
+
+onMounted(() => {
+    if (!bottomIconRef.value) return;
+
+    const itemBoundingRect = bottomIconRef.value.getBoundingClientRect();
+
+    // set minimize left position to center of bottom icon
+    modal.value.meta.minimizeLeftPosition =
+        itemBoundingRect.left + bottomIconRef.value.offsetWidth / 2;
+});
 
 const handleOpenMinimizeModal = () => {
     if (!modal.value.isMinimized) {
@@ -21,6 +32,7 @@ const handleOpenMinimizeModal = () => {
 <template>
     <div
         class="item"
+        ref="bottomIconRef"
         :class="{
             '--active': !modal.isMinimized,
         }"

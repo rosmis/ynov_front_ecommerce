@@ -7,11 +7,13 @@ export const useMinimizeModal = (modal: HTMLDivElement, type: DeskType) => {
     const modalStore = useModalStore();
     const selectedModal = modalStore.modalsState.get(type)!;
 
+    if (!selectedModal.meta.minimizeLeftPosition) return;
+
     return izibaiz.fromTo(modal, selectedModal.boundingRect, {
         width: 0,
         height: 0,
         top: window.innerHeight,
-        left: 0,
+        left: selectedModal.meta.minimizeLeftPosition,
         duration: 0.5,
         ease: R.Ease4([0.6, 0, 0.1, 1]),
     });

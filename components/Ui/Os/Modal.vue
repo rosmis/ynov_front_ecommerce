@@ -7,6 +7,7 @@
             zIndex: modal.zIndex,
             ...dynamicBoundingRectModalSize,
         }"
+        @click.stop="modalStore.setModalZIndex(modal.meta.type)"
     >
         <div class="tab-bar" @mousedown="onMouseDown" @dblclick.stop="resize">
             <div class="icon">
