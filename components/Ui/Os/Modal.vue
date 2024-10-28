@@ -5,16 +5,7 @@
         :class="modal.meta.type"
         :style="{
             zIndex: modal.zIndex,
-            top: modal.boundingRect.top + 'px',
-            left: modal.boundingRect.left + 'px',
-            width:
-                modal.meta.type === 'terminal'
-                    ? '900px'
-                    : modal.boundingRect.width + 'px',
-            height:
-                modal.meta.type === 'terminal'
-                    ? '550px'
-                    : modal.boundingRect.height + 'px',
+            ...dynamicBoundingRectModalSize,
         }"
     >
         <div
@@ -57,6 +48,7 @@ import { useOpenModal } from "~/composables/modal/useOpenModal";
 import { useModalStore } from "~/store/modalStore";
 import type { ModalState } from "~/types/modalTypes";
 import { useCalculateNewModalPosition } from "~/composables/modal/useCalculateNewModalPosition";
+import { DeskType } from "~/types/deskTypes";
 
 const modal = defineModel<ModalState>({
     default: undefined,
@@ -65,6 +57,31 @@ const modal = defineModel<ModalState>({
 const modalStore = useModalStore();
 
 const modalRef = ref<HTMLDivElement | null>(null);
+
+onMounted(() => {
+    if (!modalRef.value) return;
+
+    // set modal bounding rect
+    modal.value.boundingRect = modalStore.setInitialModalBoundingRect(
+        modalRef.value
+    );
+});
+
+const dynamicBoundingRectModalSize = computed(() => {
+    if (!modal.value.boundingRect) {
+        return {};
+    }
+
+    return {
+        top: modal.value.boundingRect.top + "px",
+        left: modal.value.boundingRect.left + "px",
+        width:
+            modal.value.meta.type === DeskType.Terminal
+                ? "900px"
+                : modal.value.boundingRect.width + "px",
+        height: modal.value.boundingRect.height + "px",
+    };
+});
 
 // TODO this will go away once nav is implemented - temporary
 const handleModalClick = () => {
@@ -102,10 +119,16 @@ const handleResize = () => {
 };
 
 const resizeModal = (e: MouseEvent) => {
-    if (!modalRef.value) return;
+    if (!modalRef.value || !modal.value.boundingRect) return;
 
-    modal.value.boundingRect.width = e.clientX + 3 - modalRef.value.offsetLeft;
-    modal.value.boundingRect.height = e.clientY + 3 - modalRef.value.offsetTop;
+    const newWidth = e.clientX + 3 - modalRef.value.offsetLeft;
+    const newHeight = e.clientY + 3 - modalRef.value.offsetTop;
+
+    const maxWidth = window.innerWidth - modalRef.value.offsetLeft;
+    const maxHeight = window.innerHeight - modalRef.value.offsetTop - 50;
+
+    modal.value.boundingRect.width = Math.min(newWidth, maxWidth);
+    modal.value.boundingRect.height = Math.min(newHeight, maxHeight);
 };
 
 const onMouseDown = (e: MouseEvent) => {
@@ -121,7 +144,7 @@ const onMouseDown = (e: MouseEvent) => {
 };
 
 const dragModalPosition = (e: MouseEvent) => {
-    if (!modalRef.value) return;
+    if (!modalRef.value || !modal.value.boundingRect) return;
 
     updateModalPosition(e);
     const { newTop, newLeft } = useCalculateNewModalPosition(

@@ -31,13 +31,9 @@
         }
     }
     .checkout {
-        // justify-content: flex-end;
-        display: block;
-        width: max-content;
+        display: flex;
+        justify-content: flex-end;
+        width: 100%;
         padding: 0;
-        .button-primary {
-            margin-left: calc(105rem - 2.9rem);
-            transform: translateX(-100%);
-        }
     }
 }

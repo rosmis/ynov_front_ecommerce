@@ -30,12 +30,14 @@ const setInitialModalPosition = (): ModalPosition => ({
     pos4: 0,
 });
 
-const setInitialModalBoundingRect = (type: DeskType): ModalBoundingRect => {
+const setInitialModalBoundingRect = (
+    modalRef: HTMLDivElement
+): ModalBoundingRect => {
     const viewportWidth = window.innerWidth;
     const viewportHeight = window.innerHeight;
 
-    const newWidth = setInitialModalTypeWitdhDict(viewportWidth)[type];
-    const newHeight = viewportHeight / 2;
+    const newWidth = modalRef.offsetWidth;
+    const newHeight = modalRef.offsetHeight;
     const bottomBarHeight = 50;
 
     // Generate random top and left values within the viewport boundaries
@@ -77,7 +79,7 @@ export const useModalStore = defineStore("modal", () => {
     ): void => {
         modalsState.value.set(type, {
             position: setInitialModalPosition(),
-            boundingRect: setInitialModalBoundingRect(type),
+            boundingRect: undefined,
             isMinimized: false,
             isFullscreen: false,
             zIndex: (modalsState.value.size + 1) * 10,
@@ -153,5 +155,6 @@ export const useModalStore = defineStore("modal", () => {
         setModalZIndex,
         setFullScreenValue,
         handleCloseModal,
+        setInitialModalBoundingRect,
     };
 });

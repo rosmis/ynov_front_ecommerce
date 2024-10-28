@@ -18,7 +18,7 @@ html{
         font-size: calc(100vw / 1440 * 10);
     }
     @include media('>=13p') {
-        font-size: calc(100vw / 1440 * 10);
+        font-size: calc(100vw / 1920 * 10);
     }
     @include media('>=HD') {
         font-size: calc(100vw / 1700 * 10);
