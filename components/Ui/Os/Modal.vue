@@ -48,7 +48,6 @@ import { useOpenModal } from "~/composables/modal/useOpenModal";
 import { useModalStore } from "~/store/modalStore";
 import type { ModalState } from "~/types/modalTypes";
 import { useCalculateNewModalPosition } from "~/composables/modal/useCalculateNewModalPosition";
-import { DeskType } from "~/types/deskTypes";
 
 const modal = defineModel<ModalState>({
     default: undefined,
@@ -75,10 +74,7 @@ const dynamicBoundingRectModalSize = computed(() => {
     return {
         top: modal.value.boundingRect.top + "px",
         left: modal.value.boundingRect.left + "px",
-        width:
-            modal.value.meta.type === DeskType.Terminal
-                ? "900px"
-                : modal.value.boundingRect.width + "px",
+        width: modal.value.boundingRect.width + "px",
         height: modal.value.boundingRect.height + "px",
     };
 });

@@ -12,17 +12,6 @@ import { useCartStore } from "./cartStore";
 import { useIsProductVariantType } from "~/composables/utils/useIsProductVariantType";
 import type { CartItem, ProductVariantWithImage } from "~/types/cartTypes";
 
-const setInitialModalTypeWitdhDict = (
-    viewportWidth: number
-): Record<DeskType, number> => ({
-    [DeskType.Shop]: (viewportWidth * 5) / 6,
-    [DeskType.Terminal]: viewportWidth,
-    [DeskType.Player]: viewportWidth / 3,
-    [DeskType.SpkBrowser]: viewportWidth / 2,
-    [DeskType.ProductItem]: viewportWidth / 4,
-    [DeskType.Credits]: viewportWidth / 3,
-});
-
 const setInitialModalPosition = (): ModalPosition => ({
     pos1: 0,
     pos2: 0,
@@ -100,25 +89,6 @@ export const useModalStore = defineStore("modal", () => {
         selectedModal.zIndex = modalsState.value.size * 10;
     };
 
-    const setFullScreenValue = (
-        type: DeskType,
-        isResized: boolean,
-        boundingRect: ModalBoundingRect
-    ): void => {
-        const selectedModalState = modalsState.value.get(type);
-
-        if (!selectedModalState) return;
-
-        selectedModalState.isFullscreen = !selectedModalState.isFullscreen;
-
-        if (!isResized) {
-            selectedModalState.boundingRect = boundingRect;
-            return;
-        }
-
-        selectedModalState.boundingRect = boundingRect;
-    };
-
     /**
      * Handle closing modal
      * NB: small edge case when product item modal opens once, an item is added to cart,
@@ -153,7 +123,6 @@ export const useModalStore = defineStore("modal", () => {
         modalsState,
         toggleModal,
         setModalZIndex,
-        setFullScreenValue,
         handleCloseModal,
         setInitialModalBoundingRect,
     };

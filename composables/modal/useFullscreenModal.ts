@@ -10,40 +10,21 @@ export const useFullScreenModal = (
 ): void => {
     const izibaiz = new IziBaiz();
     const modalStore = useModalStore();
+    const selectedModal = modalStore.modalsState.get(type)!;
 
     if (!isResized) {
-        const newBoundingRect: ModalBoundingRect = {
+        izibaiz.fromTo(modal, selectedModal.boundingRect, {
             width: window.innerWidth,
             height: window.innerHeight - 50,
             top: 0,
             left: 0,
-        };
 
-        izibaiz.fromTo(
-            modal,
-            {
-                width: modal.getBoundingClientRect().width,
-                height: modal.getBoundingClientRect().height,
-                top: modal.getBoundingClientRect().top,
-                left: modal.getBoundingClientRect().left,
-            },
-            {
-                ...newBoundingRect,
-                duration: 0.5,
-                ease: R.Ease4([0.6, 0, 0.1, 1]),
-                onComplete: () => {
-                    modalStore.setFullScreenValue(type, isResized, newBoundingRect);
-                },
-            }
-        );
+            duration: 0.5,
+            ease: R.Ease4([0.6, 0, 0.1, 1]),
+            onComplete: () =>
+                (selectedModal.isFullscreen = !selectedModal.isFullscreen),
+        });
     } else {
-        const newBoundingRect: ModalBoundingRect = {
-            width: window.innerWidth / 2,
-            height: window.innerHeight / 2,
-            top: window.innerHeight / 4,
-            left: window.innerWidth / 4,
-        };
-
         izibaiz.fromTo(
             modal,
             {
@@ -53,12 +34,11 @@ export const useFullScreenModal = (
                 left: 0,
             },
             {
-                ...newBoundingRect,
+                ...selectedModal.boundingRect,
                 duration: 0.5,
                 ease: R.Ease4([0.6, 0, 0.1, 1]),
-                onComplete: () => {
-                    modalStore.setFullScreenValue(type, isResized, newBoundingRect);
-                },
+                onComplete: () =>
+                    (selectedModal.isFullscreen = !selectedModal.isFullscreen),
             }
         );
     }
