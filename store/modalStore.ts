@@ -37,7 +37,7 @@ const setInitialModalBoundingRect = (
     const viewportHeight = window.innerHeight;
 
     const newWidth = modalRef.offsetWidth;
-    const newHeight = modalRef.offsetHeight - 100;
+    const newHeight = modalRef.offsetHeight;
     const bottomBarHeight = 50;
 
     // Generate random top and left values within the viewport boundaries

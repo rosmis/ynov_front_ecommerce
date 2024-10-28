@@ -78,7 +78,6 @@
         overflow: scroll;
         background-color: $black;
         min-width: 40rem;
-        min-height: 60rem;
         .iframe{
             min-width: 40rem;
             min-height: 60rem;
@@ -91,6 +90,22 @@
                 height: 100%;
             }
         }
+    }
+    
+    &.product-item {
+        height: 75vh;
+        width: 65rem;
+    }
+
+    &.credits {
+        width: 75rem;
+        height: 75vh;
+    }
+
+    &.terminal {
+        // had to hardcode px instead of rem because of the xterm.js library initialization
+        width: 900px;
+        height: 65rem;
     }
     .rezise{
         position: absolute;

@@ -61,7 +61,6 @@ const modalRef = ref<HTMLDivElement | null>(null);
 onMounted(() => {
     if (!modalRef.value) return;
 
-    console.log("modalRef.offsetWidth", modalRef.value.offsetWidth);
     // set modal bounding rect
     modal.value.boundingRect = modalStore.setInitialModalBoundingRect(
         modalRef.value
