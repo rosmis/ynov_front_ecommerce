@@ -46,7 +46,7 @@ const handleOpenMinimizeModal = () => {
         </div>
         <img
             src="/img/caption-close.svg"
-            @click="modalStore.handleCloseModal(modal.meta.type)"
+            @click.stop="modalStore.handleCloseModal(modal.meta.type)"
         />
     </div>
 </template>
