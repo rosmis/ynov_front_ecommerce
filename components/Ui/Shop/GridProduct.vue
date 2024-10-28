@@ -1,7 +1,7 @@
 <template>
     <div
         class="product"
-        @click="handleVariantClick()"
+        @click.stop="handleVariantClick()"
         :class="{
             '--disable':
                 useIsProductVariantType(product) &&

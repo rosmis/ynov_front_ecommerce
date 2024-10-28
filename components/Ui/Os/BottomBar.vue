@@ -12,7 +12,7 @@
         <div class="tab">
             <UiOsBottomBarIcon
                 v-for="modal in modalStore.modalsState.values()"
-                :modal="modal"
+                :modelValue="modal"
             />
         </div>
 

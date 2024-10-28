@@ -16,6 +16,7 @@ export interface AppModal {
 export interface AppModalMeta extends AppModal {
     productVariantId?: number;
     selectedQuantity?: number;
+    minimizeLeftPosition?: number;
 }
 
 export interface User {

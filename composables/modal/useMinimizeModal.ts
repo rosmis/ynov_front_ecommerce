@@ -1,23 +1,20 @@
 import { IziBaiz, R } from "izibaiz";
+import { useModalStore } from "~/store/modalStore";
+import type { DeskType } from "~/types/deskTypes";
 
-export const useMinimizeModal = (modal: HTMLDivElement) => {
+export const useMinimizeModal = (modal: HTMLDivElement, type: DeskType) => {
     const izibaiz = new IziBaiz();
+    const modalStore = useModalStore();
+    const selectedModal = modalStore.modalsState.get(type)!;
 
-    return izibaiz.fromTo(
-        modal,
-        {
-            width: modal.getBoundingClientRect().width,
-            height: modal.getBoundingClientRect().height,
-            top: modal.getBoundingClientRect().top,
-            left: modal.getBoundingClientRect().left,
-        },
-        {
-            width: 100,
-            height: 50,
-            top: window.innerHeight - 50,
-            left: 0,
-            duration: 0.5,
-            ease: R.Ease4([0.6, 0, 0.1, 1]),
-        }
-    );
+    if (!selectedModal.meta.minimizeLeftPosition) return;
+
+    return izibaiz.fromTo(modal, selectedModal.boundingRect, {
+        width: 0,
+        height: 0,
+        top: window.innerHeight,
+        left: selectedModal.meta.minimizeLeftPosition,
+        duration: 0.5,
+        ease: R.Ease4([0.6, 0, 0.1, 1]),
+    });
 };
