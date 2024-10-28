@@ -1,19 +1,22 @@
 import { IziBaiz, R } from "izibaiz";
+import { useModalStore } from "~/store/modalStore";
+import type { DeskType } from "~/types/deskTypes";
 
-export const useOpenModal = (modal: HTMLDivElement) => {
-    return new IziBaiz().fromTo(
+export const useOpenModal = (modal: HTMLDivElement, type: DeskType) => {
+    const izibaiz = new IziBaiz();
+    const modalStore = useModalStore();
+    const selectedModal = modalStore.modalsState.get(type)!;
+
+    return izibaiz.fromTo(
         modal,
         {
-            width: 100,
-            height: 50,
-            top: window.innerHeight - 50,
+            width: 0,
+            height: 0,
+            top: window.innerHeight,
             left: 0,
         },
         {
-            width: window.innerWidth / 2,
-            height: window.innerHeight / 2,
-            top: window.innerHeight / 4,
-            left: window.innerWidth / 4,
+            ...selectedModal.boundingRect,
             duration: 0.5,
             ease: R.Ease4([0.6, 0, 0.1, 1]),
         }

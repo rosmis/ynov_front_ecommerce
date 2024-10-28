@@ -8,12 +8,7 @@
             ...dynamicBoundingRectModalSize,
         }"
     >
-        <div
-            class="tab-bar"
-            @mousedown="onMouseDown"
-            @click.stop="handleModalClick"
-            @dblclick.stop="resize"
-        >
+        <div class="tab-bar" @mousedown="onMouseDown" @dblclick.stop="resize">
             <div class="icon">
                 <img :src="modal.meta.icon" alt="" />
                 <span class="text__glitched">{{ modal.meta.label }}</span>
@@ -66,6 +61,15 @@ onMounted(() => {
     );
 });
 
+watch(
+    () => modal.value.isMinimized,
+    () => {
+        if (!modalRef.value || modal.value.isMinimized) return;
+
+        useOpenModal(modalRef.value, modal.value.meta.type);
+    }
+);
+
 const dynamicBoundingRectModalSize = computed(() => {
     if (!modal.value.boundingRect) {
         return {};
@@ -79,21 +83,10 @@ const dynamicBoundingRectModalSize = computed(() => {
     };
 });
 
-// TODO this will go away once nav is implemented - temporary
-const handleModalClick = () => {
-    reopen();
-};
-const reopen = () => {
-    if (!modal.value.isMinimized || !modalRef.value) return;
-
-    useOpenModal(modalRef.value);
-    modal.value.isMinimized = false;
-};
-
 const minimize = async () => {
     if (modal.value.isMinimized || !modalRef.value) return;
 
-    await useMinimizeModal(modalRef.value);
+    await useMinimizeModal(modalRef.value, modal.value.meta.type);
     modal.value.isMinimized = true;
 };
 
