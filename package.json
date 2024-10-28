@@ -14,7 +14,7 @@
     "@xterm/addon-image": "^0.8.0",
     "@xterm/xterm": "^5.5.0",
     "axios": "^1.7.2",
-    "izibaiz": "^0.9.34",
+    "izibaiz": "^0.9.37",
     "local-echo": "github:wavesoft/local-echo",
     "nuxt": "^3.11.2",
     "nuxt-auth-sanctum": "^0.3.4",
