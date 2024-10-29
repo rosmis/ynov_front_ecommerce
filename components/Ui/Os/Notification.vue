@@ -1,7 +1,11 @@
-<script lang="ts" setup></script>
+<script lang="ts" setup>
+import Notification from '../Notification/item.vue';
+</script>
 
 <template>
-    <div class="bg-white absolute bottom-[5rem] h-40 w-[30rem] right-0">
-        <p>test</p>
-    </div>
+    <Notification
+        type="success"
+        title="success"
+        msg="Your order as been canceled due to an error"
+    />
 </template>

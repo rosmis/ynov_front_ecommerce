@@ -12,7 +12,7 @@ export const useNotificationStore = defineStore("notification", () => {
     }
 
     const setNotification = (item: NotificationType) => {
-
+        
     }
 
     return {
