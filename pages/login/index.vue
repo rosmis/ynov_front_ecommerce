@@ -53,8 +53,8 @@ const { login, logout } = useSanctumAuth();
 const user = useSanctumUser();
 
 const credentials = ref({
-    email: "rosmis1@gmail.com",
-    password: "password",
+    email: "",
+    password: "",
 });
 
 const deskStore = useDeskStore();
