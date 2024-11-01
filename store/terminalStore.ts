@@ -93,7 +93,7 @@ export const useTerminalStore = defineStore("terminal", () => {
 
         // Wait for another frame before writing the image
         await new Promise((resolve) => requestAnimationFrame(resolve));
-        setInitialTerminalGreetings();
+        // setInitialTerminalGreetings();
     };
 
     const displaySpkAscii = () => {
