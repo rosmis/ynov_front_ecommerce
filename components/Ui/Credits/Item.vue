@@ -1,38 +1,54 @@
 <template>
     <li>
-      <picture>
-        <img :src="avatar" :alt="altText" />
-      </picture>
-      <div>
-        <p>{{ name }}</p>
-        <p>{{ role }}</p>
+        <picture>
+            <img :src="credit.avatar" :alt="credit.altText" />
+        </picture>
         <div>
-          <a :href="instagramUrl" target="_blank">
-            <picture>
-              <img src="../../../public/img/insta-icon.svg" alt="Instagram icon" />
-            </picture>
-            <p>@{{ instagramHandle }}</p>
-          </a>
-          <a :href="twitterUrl" target="_blank">
-            <picture>
-              <img src="../../../public/img/x-icon.svg" alt="Twitter icon" />
-            </picture>
-            <p>@{{ twitterHandle }}</p>
-          </a>
+            <p>{{ credit.name }}</p>
+            <p>{{ credit.role }}</p>
+            <div>
+                <a :href="credit.instagramUrl" target="_blank">
+                    <picture>
+                        <img
+                            src="/img/insta-icon.svg"
+                            alt="Instagram icon"
+                            loading="lazy"
+                        />
+                    </picture>
+                    <p>@{{ credit.instagramHandle }}</p>
+                </a>
+                <a
+                    v-if="credit.twitterHandle && credit.twitterUrl"
+                    :href="credit.twitterUrl"
+                    target="_blank"
+                >
+                    <picture>
+                        <img
+                            src="/img/x-icon.svg"
+                            alt="Twitter icon"
+                            loading="lazy"
+                        />
+                    </picture>
+                    <p>@{{ credit.twitterHandle }}</p>
+                </a>
+            </div>
         </div>
-      </div>
     </li>
-  </template>
-  
-  <script lang="ts" setup>
-  defineProps<{
+</template>
+
+<script lang="ts" setup>
+interface Credit {
     name: string;
     role: string;
     avatar: string;
     altText: string;
     instagramUrl: string;
     instagramHandle: string;
-    twitterUrl: string;
-    twitterHandle: string;
-  }>();
-  </script>
+    twitterUrl?: string;
+    twitterHandle?: string;
+}
+
+defineProps<{
+    credit: Credit;
+}>();
+</script>
