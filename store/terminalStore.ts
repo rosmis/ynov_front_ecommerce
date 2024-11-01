@@ -103,15 +103,15 @@ export const useTerminalStore = defineStore("terminal", () => {
         const cols = terminalInstance.value.cols;
 
         // Calculate horizontal padding
-        const horizontalPadding = Math.max(
-            0,
-            Math.floor((cols - imageWidth) / 2)
-        );
+        // const horizontalPadding = Math.max(
+        //     0,
+        //     Math.floor((cols - imageWidth) / 2)
+        // );
 
         // Add horizontal padding
-        const paddedImage = " ".repeat(horizontalPadding) + spkAsciiSixel;
+        // const paddedImage = " ".repeat(horizontalPadding) + spkAsciiSixel;
 
-        terminalInstance.value.writeln(paddedImage);
+        terminalInstance.value.writeln(spkAsciiSixel);
     };
 
     const displayGreetHeader = (): void => {
@@ -135,7 +135,7 @@ export const useTerminalStore = defineStore("terminal", () => {
 
     const setInitialTerminalGreetings = () => {
         displayGreetHeader();
-        // displaySpkAscii();
+        displaySpkAscii();
         displayGreetFooter();
     };
 
