@@ -47,7 +47,9 @@ export const useTerminalStore = defineStore("terminal", () => {
         [TerminalCommands.Register]: (input: string) => register(input),
         [TerminalCommands.Clear]: (_input: string) => {
             terminalInstance.value?.clear();
+            setInitialTerminalGreetings();
             readLine();
+            
         },
         [TerminalCommands.help]: (_input: string) => help(),
     };

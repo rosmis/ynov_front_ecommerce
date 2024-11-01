@@ -9,18 +9,15 @@ export const useOpenModal = (modal: HTMLDivElement, type: DeskType) => {
 
     if (!selectedModal.meta.minimizeLeftPosition) return;
 
-    return izibaiz.fromTo(
-        modal,
-        {
-            width: 0,
-            height: 0,
-            top: window.innerHeight,
-            left: selectedModal.meta.minimizeLeftPosition,
+    return izibaiz.fromTo(modal, selectedModal.boundingRect, {
+        ...selectedModal.lastBoundingRect,
+        duration: 0.5,
+        ease: R.Ease4([0.6, 0, 0.1, 1]),
+        onComplete: () => {
+            selectedModal.boundingRect = selectedModal.lastBoundingRect!;
+
+            // reset lastBoundingRect
+            selectedModal.lastBoundingRect = undefined;
         },
-        {
-            ...selectedModal.boundingRect,
-            duration: 0.5,
-            ease: R.Ease4([0.6, 0, 0.1, 1]),
-        }
-    );
+    });
 };

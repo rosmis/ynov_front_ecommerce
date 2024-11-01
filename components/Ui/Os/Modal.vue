@@ -51,7 +51,7 @@ const modal = defineModel<ModalState>({
 
 const modalStore = useModalStore();
 
-const modalRef = ref<HTMLDivElement | null>(null);
+const modalRef = useTemplateRef<HTMLDivElement | null>("modalRef");
 
 onMounted(() => {
     if (!modalRef.value) return;
@@ -66,6 +66,9 @@ watch(
     () => modal.value.isMinimized,
     () => {
         if (!modalRef.value || modal.value.isMinimized) return;
+
+        // trigger z-index update before open modal
+        modalStore.setModalZIndex(modal.value.meta.type);
 
         useOpenModal(modalRef.value, modal.value.meta.type);
     }
@@ -87,8 +90,7 @@ const dynamicBoundingRectModalSize = computed(() => {
 const minimize = async () => {
     if (modal.value.isMinimized || !modalRef.value) return;
 
-    await useMinimizeModal(modalRef.value, modal.value.meta.type);
-    modal.value.isMinimized = true;
+    useMinimizeModal(modalRef.value, modal.value.meta.type);
 };
 
 const resize = async () => {

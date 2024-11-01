@@ -17,6 +17,7 @@ export interface ModalBoundingRect {
 export interface ModalState {
     position: ModalPosition;
     boundingRect?: ModalBoundingRect;
+    lastBoundingRect?: ModalBoundingRect; // used for maximizing after minimizing back to previous position
     isMinimized: boolean;
     isFullscreen: boolean;
     zIndex: number;
