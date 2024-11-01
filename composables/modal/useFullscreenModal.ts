@@ -13,33 +13,44 @@ export const useFullScreenModal = (
     const selectedModal = modalStore.modalsState.get(type)!;
 
     if (!isResized) {
-        izibaiz.fromTo(modal, selectedModal.boundingRect, {
+        const updatedBoundingRect: ModalBoundingRect = {
             width: window.innerWidth,
             height: window.innerHeight - 50,
             top: 0,
             left: 0,
+        };
 
+        izibaiz.fromTo(modal, selectedModal.boundingRect, {
+            ...updatedBoundingRect,
             duration: 0.5,
             ease: R.Ease4([0.6, 0, 0.1, 1]),
-            onComplete: () =>
-                (selectedModal.isFullscreen = !selectedModal.isFullscreen),
+            onComplete: () => {
+                selectedModal.isFullscreen = !selectedModal.isFullscreen;
+                // save lastBoundingRect for maximizing after minimizing back to previous position
+                selectedModal.lastBoundingRect = selectedModal.boundingRect;
+
+                // update boundingRect with maximized position
+                selectedModal.boundingRect = updatedBoundingRect;
+            },
         });
     } else {
-        izibaiz.fromTo(
-            modal,
-            {
-                width: window.innerWidth,
-                height: window.innerHeight - 50,
-                top: 0,
-                left: 0,
+        const updatedBoundingRect: ModalBoundingRect =
+            selectedModal.lastBoundingRect ?? selectedModal.boundingRect!;
+
+        izibaiz.fromTo(modal, selectedModal.boundingRect, {
+            ...updatedBoundingRect,
+            duration: 0.5,
+            ease: R.Ease4([0.6, 0, 0.1, 1]),
+            onComplete: () => {
+                selectedModal.isFullscreen = !selectedModal.isFullscreen;
+
+                if (selectedModal.lastBoundingRect) {
+                    selectedModal.boundingRect = selectedModal.lastBoundingRect;
+                }
+
+                // reset lastBoundingRect
+                selectedModal.lastBoundingRect = undefined;
             },
-            {
-                ...selectedModal.boundingRect,
-                duration: 0.5,
-                ease: R.Ease4([0.6, 0, 0.1, 1]),
-                onComplete: () =>
-                    (selectedModal.isFullscreen = !selectedModal.isFullscreen),
-            }
-        );
+        });
     }
 };
