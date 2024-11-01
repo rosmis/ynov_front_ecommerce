@@ -76,7 +76,7 @@ export const useTerminalStore = defineStore("terminal", () => {
         const { ImageAddon } = await import("@xterm/addon-image");
 
         const imageAddon = new ImageAddon({
-            enableSizeReports: true,
+            enableSizeReports: false,
             pixelLimit: 16777216,
             sixelSupport: true,
             sixelScrolling: true,
