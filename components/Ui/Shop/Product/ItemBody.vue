@@ -14,7 +14,7 @@ const selectedVariantId = ref<number | undefined>(
     props.modalMeta.productVariantId
 );
 const selectedQuantity = ref<number | undefined>(
-    props.modalMeta.selectedQuantity
+    props.modalMeta.selectedQuantity ?? 1
 );
 
 const setProductItem = (variantId: number, quantity: number) => {
