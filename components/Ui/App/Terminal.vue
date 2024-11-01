@@ -15,6 +15,10 @@ onMounted(async () => {
     const term = new Terminal({
         cols: 96,
         rows: 27,
+        allowTransparency: true,
+        theme: {
+            background: "#00000000",
+        },
     });
 
     await terminalStore.init(term, terminalRef.value);

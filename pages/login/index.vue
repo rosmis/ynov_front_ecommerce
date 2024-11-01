@@ -3,9 +3,6 @@
         <div class="background-img">
             <img src="/img/wallpaper-login.jpg" alt="" />
         </div>
-        <pre v-if="user">
-            {{ user }}
-        </pre>
         <form class="form">
             <UiFormsInput
                 v-model="credentials.email"
@@ -50,7 +47,6 @@ import { useModalStore } from "~/store/modalStore";
 import { DeskType } from "~/types/deskTypes";
 
 const { login, logout } = useSanctumAuth();
-const user = useSanctumUser();
 
 const credentials = ref({
     email: "",
