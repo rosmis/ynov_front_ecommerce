@@ -49,7 +49,6 @@ export const useTerminalStore = defineStore("terminal", () => {
             terminalInstance.value?.clear();
             setInitialTerminalGreetings();
             readLine();
-            
         },
         [TerminalCommands.help]: (_input: string) => help(),
     };
@@ -76,7 +75,18 @@ export const useTerminalStore = defineStore("terminal", () => {
     const init = async (terminal: Terminal, terminalRef: HTMLDivElement) => {
         const { ImageAddon } = await import("@xterm/addon-image");
 
-        const imageAddon = new ImageAddon({ pixelLimit: 16777216 });
+        const imageAddon = new ImageAddon({
+            enableSizeReports: true,
+            pixelLimit: 16777216,
+            sixelSupport: true,
+            sixelScrolling: true,
+            sixelPaletteLimit: 256,
+            sixelSizeLimit: 25000000,
+            storageLimit: 128,
+            showPlaceholder: true,
+            iipSupport: true,
+            iipSizeLimit: 20000000,
+        });
 
         // Set up addons
         terminal.loadAddon(localEcho);
@@ -103,15 +113,15 @@ export const useTerminalStore = defineStore("terminal", () => {
         const cols = terminalInstance.value.cols;
 
         // Calculate horizontal padding
-        // const horizontalPadding = Math.max(
-        //     0,
-        //     Math.floor((cols - imageWidth) / 2)
-        // );
+        const horizontalPadding = Math.max(
+            0,
+            Math.floor((cols - imageWidth) / 2)
+        );
 
         // Add horizontal padding
-        // const paddedImage = " ".repeat(horizontalPadding) + spkAsciiSixel;
+        const paddedImage = " ".repeat(horizontalPadding) + spkAsciiSixel;
 
-        terminalInstance.value.writeln(spkAsciiSixel);
+        terminalInstance.value.writeln(paddedImage);
     };
 
     const displayGreetHeader = (): void => {
