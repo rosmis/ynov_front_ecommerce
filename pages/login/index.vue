@@ -35,7 +35,7 @@
                 :modelValue="activeModal"
                 :key="`modal-${index}`"
             >
-                <UiAppTerminal :modalType="DeskType.Terminal" />
+                <UiAppTerminal />
             </UiOsModal>
         </TransitionGroup>
     </div>

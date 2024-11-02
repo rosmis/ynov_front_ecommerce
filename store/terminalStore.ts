@@ -2,7 +2,7 @@ import type { Terminal } from "@xterm/xterm";
 import LocalEchoController from "local-echo";
 import { api } from "~/services/api";
 import type { User } from "~/types/deskTypes";
-import spkAsciiSixel from "~/public/img/spk.sixel?raw";
+import spkAsciiBase64 from "~/public/img/spk_ascii_base_64.txt?raw";
 import terminalHeaderGreet from "~/public/utils/terminalHeaderGreet.txt?raw";
 import terminalFooterGreet from "~/public/utils/terminalFooterGreet.txt?raw";
 import {
@@ -76,7 +76,11 @@ export const useTerminalStore = defineStore("terminal", () => {
         const { ImageAddon } = await import("@xterm/addon-image");
 
         const imageAddon = new ImageAddon({
-            sixelSupport: true,
+            enableSizeReports: false,
+            sixelSupport: false,
+            iipSupport: true,
+            storageLimit: 128,
+            iipSizeLimit: 20000000,
         });
 
         // Set up addons
@@ -100,46 +104,15 @@ export const useTerminalStore = defineStore("terminal", () => {
     const displaySpkAscii = () => {
         if (!terminalInstance.value) return;
 
-        const imageWidth = 45;
-        const cols = terminalInstance.value.cols;
+        const padding = " ".repeat(24);
 
-        // Calculate horizontal padding
-        const horizontalPadding = Math.max(
-            0,
-            Math.floor((cols - imageWidth) / 2)
+        // Display Base 64 SPK ASCII art using IIP protocol
+        terminalInstance.value.writeln(
+            `${padding}\u001b]1337;File=size=${
+                atob(spkAsciiBase64).length
+            };inline=1:${spkAsciiBase64}\u0007\n`
         );
-
-        // Add horizontal padding
-        const paddedImage = " ".repeat(horizontalPadding) + spkAsciiSixel;
-
-        terminalInstance.value.writeln(paddedImage);
     };
-
-    // async function displayImage() {
-    //     // Fetch the image and convert to base64
-    //     const response = await fetch("/img/spk_ascii.png");
-    //     const blob = await response.blob();
-    //     const base64Image = await convertBlobToBase64(blob);
-
-    //     // Use IIP to display the image in the terminal
-    //     // const imageSequence = `\x1b]1337;File=name=spk_ascii.png;size=42000;width=456px;height=301px;inline=1:${base64Image}\x07`;
-    //     const imageSequence =
-    //         "\u001b]1337;File=;inline=1:iVBORw0KGgoAAAANSUhEUgAAABAAAAAPBAMAAAAfXVIcAAAAD1BMVEV63/39//w5TVIZFhXDjXbHNiz1AAAARUlEQVR4nJTJUQ3AIAwG4aMzsBYD9FdQEfjXtJBiYPf0JYeHJKUTC8CShYNjaMwas4xoJNHrgKdo7H0x3ovTP3wBAAD//9u1Bcrd6KY0AAAAAElFTkSuQmCC\u0007\n"
-
-    //     console.log(imageSequence);
-    //     terminalInstance.value?.write(imageSequence);
-    // }
-
-    // // Helper function to convert blob to base64
-    // function convertBlobToBase64(blob: Blob): Promise<string> {
-    //     return new Promise((resolve, reject) => {
-    //         const reader = new FileReader();
-    //         reader.onloadend = () =>
-    //             resolve((reader.result as string).split(",")[1]);
-    //         reader.onerror = reject;
-    //         reader.readAsDataURL(blob);
-    //     });
-    // }
 
     const displayGreetHeader = (): void => {
         if (!terminalInstance.value) return;
@@ -163,7 +136,6 @@ export const useTerminalStore = defineStore("terminal", () => {
     const setInitialTerminalGreetings = () => {
         displayGreetHeader();
         displaySpkAscii();
-        // await displayImage();
         displayGreetFooter();
     };
 
