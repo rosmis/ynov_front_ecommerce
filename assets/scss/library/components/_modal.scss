@@ -102,6 +102,15 @@
         width: 75rem;
         height: 75vh;
     }
+    &.player {
+        width: 145rem;
+        height: 90rem;
+    }
+    &.irko, &.amne,&.femtogo,&.snorunt {
+        .w{
+            overflow-y: hidden;
+        }
+    }
 
     &.terminal {
         // had to hardcode px instead of rem because of the xterm.js library initialization
