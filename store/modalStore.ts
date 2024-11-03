@@ -28,6 +28,7 @@ const setInitialModalBoundingRect = (
     const newWidth = modalRef.offsetWidth;
     const newHeight = modalRef.offsetHeight;
     const bottomBarHeight = 50;
+    const opacity = 1;
 
     // Generate random top and left values within the viewport boundaries
     const top = Math.random() * (viewportHeight - newHeight - bottomBarHeight);
@@ -38,6 +39,7 @@ const setInitialModalBoundingRect = (
         left,
         width: newWidth,
         height: newHeight,
+        opacity,
     };
 };
 
