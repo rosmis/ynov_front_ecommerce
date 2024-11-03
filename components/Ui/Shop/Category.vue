@@ -14,7 +14,10 @@ defineProps<{
             '--disable': category.isLocked,
             '--active': isActive,
         }"
-    >
+    >   
+        <p>{{ category.title }}
+            <span></span>
+        </p>
         <img :src="category.iconPath" :alt="category.title" />
     </div>
 </template>
