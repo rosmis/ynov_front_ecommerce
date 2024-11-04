@@ -379,9 +379,11 @@ export const useTerminalStore = defineStore("terminal", () => {
 
     const help = () => {
         terminalInstance.value?.writeln("Available commands:");
-        Object.values(TerminalCommands).forEach((command) => {
-            terminalInstance.value?.writeln(`- ${command}`);
-        });
+        Object.values(TerminalCommands)
+            .filter((command) => (command !== TerminalCommands.Otp))
+            .forEach((command) => {
+                terminalInstance.value?.writeln(`- ${command}`);
+            });
 
         readLine();
     };
