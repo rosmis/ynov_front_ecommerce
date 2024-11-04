@@ -14,6 +14,7 @@
             <template v-if="useIsProductVariantType(product)">
                 <img :src="product.imageUrl" class="w-1/2" />
                 <div class="info">
+                    <span class="variant">{{ product.price }}€</span>
                     <span class="variant">{{ product.title }}</span>
                 </div>
             </template>
