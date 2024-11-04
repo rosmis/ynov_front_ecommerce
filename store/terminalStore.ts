@@ -10,6 +10,7 @@ import {
     TerminalCommands,
     TerminalPromptKeys,
     terminalPromptsDict,
+    UserLoginState,
     UserRegisterState,
     type UserRegisterCredentials,
 } from "~/types/terminalTypes";
@@ -47,6 +48,7 @@ export const useTerminalStore = defineStore("terminal", () => {
     });
     const selectedCommand = ref<TerminalCommands>();
     const registerUserState = ref<UserRegisterState>();
+    const userLoginState = ref<UserLoginState>();
 
     const userPromptPrefix = computed<string>(() => {
         if (!user.value) return "[spk_console]: ";
@@ -146,23 +148,45 @@ export const useTerminalStore = defineStore("terminal", () => {
             return readLine();
         }
 
-        if (!!userLoginCredentials.value.email) {
-            return signUser();
+        switch (userLoginState.value) {
+            case UserLoginState.Email:
+                if (!validateEmail(input)) {
+                    localEcho.println("Invalid email format");
+                    return readLine(
+                        terminalPromptsDict[TerminalPromptKeys.Email]
+                    );
+                }
+
+                terminalInstance.value?.writeln(
+                    terminalPromptsDict[TerminalPromptKeys.Password]
+                );
+
+                userLoginCredentials.value.email = input;
+                userLoginState.value = UserLoginState.Password;
+
+                await silentReadLine();
+
+                return loginCommand(userLoginCredentials.value.password);
+
+            case UserLoginState.Password:
+                userLoginState.value = UserLoginState.OtpConfirmation;
+
+                return signUser();
+            case UserLoginState.OtpConfirmation:
+                // check that provided input can be converted to a number
+                if (!Number.isFinite(Number(input))) {
+                    return readLine(
+                        terminalPromptsDict[TerminalPromptKeys.OtpBadFormat]
+                    );
+                }
+
+                return checkOtpValidity(+input);
+
+            default:
+                selectedCommand.value = TerminalCommands.Login;
+                userLoginState.value = UserLoginState.Email;
+                return readLine(terminalPromptsDict[TerminalPromptKeys.Email]);
         }
-
-        if (selectedCommand.value === TerminalCommands.Login) {
-            userLoginCredentials.value.email = input;
-
-            terminalInstance.value?.writeln(
-                terminalPromptsDict[TerminalPromptKeys.Password]
-            );
-            await silentReadLine();
-
-            return loginCommand(userLoginCredentials.value.password);
-        }
-
-        selectedCommand.value = TerminalCommands.Login;
-        readLine(terminalPromptsDict[TerminalPromptKeys.Email]);
     };
 
     /**
@@ -259,22 +283,15 @@ export const useTerminalStore = defineStore("terminal", () => {
     };
 
     const signUser = async () => {
-        const reset = () => {
-            selectedCommand.value = undefined;
-            userLoginCredentials.value = { email: "", password: "" };
-            readLine();
-        };
-
         try {
             await login(userLoginCredentials.value);
             localEcho.println("User signed in successfully");
+
+            resetLogin();
         } catch (error: any) {
-            localEcho.println(
-                errorMessagesDict[error.response.status] ?? "An error occurred"
-            );
-            console.error(error.response);
-        } finally {
-            reset();
+            localEcho.println(error.response.message ?? "An error occurred");
+            console.log(error.response);
+            resetLogin();
         }
     };
 
@@ -349,7 +366,7 @@ export const useTerminalStore = defineStore("terminal", () => {
         const enterKeyPressed = new Promise<void>((resolve) => {
             const passwordListener = terminalInstance.value?.onData((data) => {
                 if (!state) {
-                    userLoginCredentials.value.password += data;
+                    return (userLoginCredentials.value.password += data);
                 }
 
                 if (state === UserRegisterState.Password) {
@@ -399,6 +416,15 @@ export const useTerminalStore = defineStore("terminal", () => {
             password: "",
             passwordConfirmation: "",
             username: "",
+        };
+    };
+
+    const resetLogin = () => {
+        userLoginState.value = undefined;
+        selectedCommand.value = undefined;
+        userLoginCredentials.value = {
+            email: "",
+            password: "",
         };
     };
 

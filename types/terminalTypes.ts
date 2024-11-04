@@ -26,6 +26,13 @@ export enum UserRegisterState {
     Registering = "registering",
 }
 
+export enum UserLoginState {
+    Email = "email",
+    Password = "password",
+    OtpConfirmation = "otpConfirmation",
+    LoggingIn = "loggingIn",
+}
+
 export interface UserRegisterCredentials {
     email: string;
     password: string;
