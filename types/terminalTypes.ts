@@ -4,6 +4,7 @@ export enum TerminalCommands {
     Register = "register",
     Clear = "clear",
     help = "help",
+    Otp = "otp",
 }
 
 export enum TerminalPromptKeys {
@@ -39,6 +40,18 @@ export interface UserRegisterCredentials {
     passwordConfirmation: string;
     username: string;
 }
+
+export enum UserLoginErrors {
+    OtpExpiredException = "otpExpiredException",
+    EmailNotVerifiedException = "emailNotVerifiedException",
+}
+
+export const userLoginOtpErrorsDict = {
+    [UserLoginErrors.OtpExpiredException]:
+        "OTP has expired. Please enter the new OTP sent to your email: ",
+    [UserLoginErrors.EmailNotVerifiedException]:
+        "Email is not verified. Please enter the OTP sent to your email: ",
+};
 
 export const terminalPromptsDict = {
     [TerminalPromptKeys.Email]: "Your email: ",

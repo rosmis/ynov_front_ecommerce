@@ -10,6 +10,7 @@ import {
     TerminalCommands,
     TerminalPromptKeys,
     terminalPromptsDict,
+    userLoginOtpErrorsDict,
     UserLoginState,
     UserRegisterState,
     type UserRegisterCredentials,
@@ -34,6 +35,7 @@ export const useTerminalStore = defineStore("terminal", () => {
             readLine();
         },
         [TerminalCommands.help]: (_input: string) => help(),
+        [TerminalCommands.Otp]: (input: string) => checkOtpOnLogin(input),
     };
 
     const userLoginCredentials = ref<{ email: string; password: string }>({
@@ -180,11 +182,15 @@ export const useTerminalStore = defineStore("terminal", () => {
                     );
                 }
 
-                return checkOtpValidity(+input);
+                return checkOtpValidity(
+                    +input,
+                    userLoginCredentials.value.email
+                );
 
             default:
                 selectedCommand.value = TerminalCommands.Login;
                 userLoginState.value = UserLoginState.Email;
+
                 return readLine(terminalPromptsDict[TerminalPromptKeys.Email]);
         }
     };
@@ -261,7 +267,10 @@ export const useTerminalStore = defineStore("terminal", () => {
                     );
                 }
 
-                return checkOtpValidity(+input);
+                return checkOtpValidity(
+                    +input,
+                    userRegisterCredentials.value.email
+                );
 
             default:
                 selectedCommand.value = TerminalCommands.Register;
@@ -282,16 +291,28 @@ export const useTerminalStore = defineStore("terminal", () => {
         terminalInstance.value?.writeln("User logged out successfully");
     };
 
-    const signUser = async () => {
+    const signUser = async (): Promise<void> => {
         try {
             await login(userLoginCredentials.value);
             localEcho.println("User signed in successfully");
 
             resetLogin();
+            return readLine();
         } catch (error: any) {
-            localEcho.println(error.response.message ?? "An error occurred");
-            console.log(error.response);
+            if (
+                Object.values(userLoginOtpErrorsDict).includes(
+                    error.response._data.message
+                )
+            ) {
+                selectedCommand.value = TerminalCommands.Otp;
+                return readLine(error.response._data.message);
+            }
+
+            localEcho.println(
+                error.response?._data?.message ?? "An error occurred, try again"
+            );
             resetLogin();
+            return readLine();
         }
     };
 
@@ -322,22 +343,32 @@ export const useTerminalStore = defineStore("terminal", () => {
         return isRegisterSuccess;
     };
 
-    const checkOtpValidity = async (otp: number) => {
+    const checkOtpOnLogin = async (otp: string): Promise<void> => {
+        // check that provided input can be converted to a number
+        if (!Number.isFinite(Number(otp))) {
+            return readLine(
+                terminalPromptsDict[TerminalPromptKeys.OtpBadFormat]
+            );
+        }
+
+        await checkOtpValidity(+otp, userLoginCredentials.value.email);
+    };
+
+    const checkOtpValidity = async (otp: number, email: string) => {
         try {
             await api.post("api/otp/verify", {
                 otp,
-                email: userRegisterCredentials.value.email,
+                email,
             });
 
             localEcho.println("OTP confirmed successfully, please login");
 
-            resetRegister();
+            resetAll();
             readLine();
         } catch (error: any) {
-            console.log(error.response);
             if (!error.response.data.message) {
                 localEcho.println("An error occurred, try again");
-                resetRegister();
+                resetAll();
 
                 return readLine();
             }
@@ -426,6 +457,11 @@ export const useTerminalStore = defineStore("terminal", () => {
             email: "",
             password: "",
         };
+    };
+
+    const resetAll = () => {
+        resetRegister();
+        resetLogin();
     };
 
     return {
