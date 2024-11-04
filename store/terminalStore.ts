@@ -299,6 +299,7 @@ export const useTerminalStore = defineStore("terminal", () => {
             resetLogin();
             return readLine();
         } catch (error: any) {
+            console.log(error.response)
             if (
                 Object.values(userLoginOtpErrorsDict).includes(
                     error.response._data.message
