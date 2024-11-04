@@ -6,32 +6,13 @@ import spkAsciiBase64 from "~/public/img/spk_ascii_base_64.txt?raw";
 import terminalHeaderGreet from "~/public/utils/terminalHeaderGreet.txt?raw";
 import terminalFooterGreet from "~/public/utils/terminalFooterGreet.txt?raw";
 import {
+    errorMessagesDict,
     TerminalCommands,
     TerminalPromptKeys,
+    terminalPromptsDict,
     UserRegisterState,
+    type UserRegisterCredentials,
 } from "~/types/terminalTypes";
-
-interface UserRegisterCredentials {
-    email: string;
-    password: string;
-    passwordConfirmation: string;
-    username: string;
-}
-
-const terminalPromptsDict = {
-    [TerminalPromptKeys.Email]: "Your email: ",
-    [TerminalPromptKeys.Password]: "Your password: ",
-    [TerminalPromptKeys.ConfirmPassword]: "Confirm your password: ",
-    [TerminalPromptKeys.OtpConfirmation]: "User registered successfully, please nter the OTP sent to your email: ",
-    [TerminalPromptKeys.BadPassword]: "Passwords do not match",
-    [TerminalPromptKeys.Default]: "~$ ",
-    [TerminalPromptKeys.Username]: "Your username: ",
-};
-
-const errorMessagesDict: Record<number, string> = {
-    401: "Invalid credentials",
-    422: "Invalid input format",
-};
 
 export const useTerminalStore = defineStore("terminal", () => {
     const { login, logout } = useSanctumAuth();
@@ -239,12 +220,24 @@ export const useTerminalStore = defineStore("terminal", () => {
                     );
                 }
 
+                const isRegisterSuccess = await registerUser();
+
+                if (!isRegisterSuccess) return;
+
                 registerUserState.value = UserRegisterState.OtpConfirmation;
-                return await registerUser();
-            case UserRegisterState.OtpConfirmation:
-                terminalInstance.value?.writeln(
+
+                return readLine(
                     terminalPromptsDict[TerminalPromptKeys.OtpConfirmation]
                 );
+            case UserRegisterState.OtpConfirmation:
+                // check that provided input can be converted to a number
+                if (!Number.isFinite(Number(input))) {
+                    return readLine(
+                        terminalPromptsDict[TerminalPromptKeys.OtpBadFormat]
+                    );
+                }
+
+                return checkOtpValidity(+input);
 
             default:
                 selectedCommand.value = TerminalCommands.Register;
@@ -285,17 +278,9 @@ export const useTerminalStore = defineStore("terminal", () => {
         }
     };
 
-    const registerUser = async () => {
-        const reset = () => {
-            userRegisterCredentials.value = {
-                email: "",
-                password: "",
-                passwordConfirmation: "",
-                username: "",
-            };
-        };
-
+    const registerUser = async (): Promise<boolean> => {
         localEcho.println("Creating user...");
+        let isRegisterSuccess = false;
 
         try {
             await api.get("sanctum/csrf-cookie");
@@ -306,15 +291,41 @@ export const useTerminalStore = defineStore("terminal", () => {
                 name: userRegisterCredentials.value.username,
             });
 
-            reset();
+            isRegisterSuccess = true;
         } catch (error: any) {
+            resetRegister();
             localEcho.println(
-                errorMessagesDict[error.response.status] ??
-                    "An error occurred, try again"
+                error.response.data.message ?? "An error occurred, try again"
             );
-            console.error(error.response);
+            readLine();
 
-            reset();
+            isRegisterSuccess = false;
+        }
+
+        return isRegisterSuccess;
+    };
+
+    const checkOtpValidity = async (otp: number) => {
+        try {
+            await api.post("api/otp/verify", {
+                otp,
+                email: userRegisterCredentials.value.email,
+            });
+
+            localEcho.println("OTP confirmed successfully, please login");
+
+            resetRegister();
+            readLine();
+        } catch (error: any) {
+            console.log(error.response);
+            if (!error.response.data.message) {
+                localEcho.println("An error occurred, try again");
+                resetRegister();
+
+                return readLine();
+            }
+
+            readLine(error.response.data.message);
         }
     };
 
@@ -380,9 +391,24 @@ export const useTerminalStore = defineStore("terminal", () => {
         return true;
     };
 
+    const resetRegister = () => {
+        registerUserState.value = undefined;
+        selectedCommand.value = undefined;
+        userRegisterCredentials.value = {
+            email: "",
+            password: "",
+            passwordConfirmation: "",
+            username: "",
+        };
+    };
+
     return {
         localEcho,
         terminalInstance,
+        // DEBUG BELOW
+        userRegisterCredentials,
+        registerUserState,
+        selectedCommand,
         init,
         readLine,
     };

@@ -13,6 +13,7 @@ export enum TerminalPromptKeys {
     ConfirmPassword = "confirmPassword",
     BadPassword = "badPassword",
     OtpConfirmation = "otpConfirmation",
+    OtpBadFormat = "otpBadFormat",
     Username = "username",
 }
 
@@ -24,3 +25,27 @@ export enum UserRegisterState {
     OtpConfirmation = "otpConfirmation",
     Registering = "registering",
 }
+
+export interface UserRegisterCredentials {
+    email: string;
+    password: string;
+    passwordConfirmation: string;
+    username: string;
+}
+
+export const terminalPromptsDict = {
+    [TerminalPromptKeys.Email]: "Your email: ",
+    [TerminalPromptKeys.Password]: "Your password: ",
+    [TerminalPromptKeys.ConfirmPassword]: "Confirm your password: ",
+    [TerminalPromptKeys.OtpConfirmation]:
+        "User registered successfully, please enter the OTP sent to your email: ",
+    [TerminalPromptKeys.OtpBadFormat]: "Invalid OTP format, please try again",
+    [TerminalPromptKeys.BadPassword]: "Passwords do not match",
+    [TerminalPromptKeys.Default]: "~$ ",
+    [TerminalPromptKeys.Username]: "Your username: ",
+};
+
+export const errorMessagesDict: Record<number, string> = {
+    401: "Invalid credentials",
+    422: "Invalid input format",
+};

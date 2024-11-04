@@ -38,15 +38,23 @@
                 <UiAppTerminal />
             </UiOsModal>
         </TransitionGroup>
+
+        <pre class="absolute top-0 right-0 text-white">
+            {{ terminalStore.registerUserState }}
+            {{ terminalStore.userRegisterCredentials }}
+            {{ terminalStore.selectedCommand }}
+        </pre>
     </div>
 </template>
 
 <script lang="ts" setup>
 import { useDeskStore } from "~/store/deskStore";
 import { useModalStore } from "~/store/modalStore";
+import { useTerminalStore } from "~/store/terminalStore";
 import { DeskType } from "~/types/deskTypes";
 
 const { login, logout } = useSanctumAuth();
+const terminalStore = useTerminalStore();
 
 const credentials = ref({
     email: "",
