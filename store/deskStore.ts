@@ -1,7 +1,9 @@
 import { DeskType, deskIcons, type DeskIcon } from "~/types/deskTypes";
 
 export const useDeskStore = defineStore("desk", () => {
-    const reactiveDeskIcons = ref<DeskIcon[]>(deskIcons);
+    const reactiveDeskIcons = ref<DeskIcon[]>(
+        deskIcons.filter((icon) => icon.isShortcut)
+    );
 
     const toggleIconFocus = (id: DeskType): void => {
         reactiveDeskIcons.value = reactiveDeskIcons.value.map((icon) => {
