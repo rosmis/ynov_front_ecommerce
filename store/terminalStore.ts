@@ -467,10 +467,6 @@ export const useTerminalStore = defineStore("terminal", () => {
     return {
         localEcho,
         terminalInstance,
-        // DEBUG BELOW
-        userRegisterCredentials,
-        registerUserState,
-        selectedCommand,
         init,
         readLine,
     };
