@@ -1,5 +1,5 @@
 <template>
-    <div class="artist-item" @click="modalStore.toggleModal(artist.name)">
+    <div class="artist-item" @click.stop="modalStore.toggleModal(artist.name)">
         <div>
             <p>{{ artist.name }}</p>
         </div>
@@ -10,12 +10,12 @@
 </template>
 
 <script lang="ts" setup>
-import { useModalStore } from '~/store/modalStore';
-import type { DeskType } from '~/types/deskTypes';
+import { useModalStore } from "~/store/modalStore";
+import type { DeskType } from "~/types/deskTypes";
 
-const modalStore = useModalStore()
+const modalStore = useModalStore();
 
-interface Artist {
+export interface Artist {
     name: DeskType;
     avatar: string;
     altText: string;
