@@ -62,7 +62,7 @@
                     @mouseleave="isProgramsTabHovered = false"
                 >
                     <template
-                        v-for="(icon, index) in deskStore.reactiveDeskIcons"
+                        v-for="(icon, index) in deskIcons"
                         :key="`icon-${index}`"
                     >
                         <UiOsIconTab :icon="icon" />
@@ -82,6 +82,7 @@
 
 <script lang="ts" setup>
 import { useDeskStore } from "~/store/deskStore";
+import { deskIcons } from "~/types/deskTypes";
 const user = useSanctumUser();
 const { logout } = useSanctumAuth();
 const deskStore = useDeskStore();

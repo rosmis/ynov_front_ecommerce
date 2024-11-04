@@ -7,6 +7,7 @@
     width: max-content;
     height: fit-content;
     overflow: hidden;
+    opacity: 1;
     .tab-bar{
         position: absolute;
         user-select: none;
@@ -100,6 +101,15 @@
     &.credits {
         width: 75rem;
         height: 75vh;
+    }
+    &.player {
+        width: 145rem;
+        height: 90rem;
+    }
+    &.irko, &.amne,&.femtogo,&.snorunt {
+        .w{
+            overflow-y: hidden;
+        }
     }
 
     &.terminal {

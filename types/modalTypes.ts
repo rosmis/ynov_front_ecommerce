@@ -12,6 +12,7 @@ export interface ModalBoundingRect {
     left: number;
     width: number;
     height: number;
+    opacity: number;
 }
 
 export interface ModalState {
