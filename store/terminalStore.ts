@@ -22,6 +22,7 @@ const terminalPromptsDict = {
     [TerminalPromptKeys.Email]: "Your email: ",
     [TerminalPromptKeys.Password]: "Your password: ",
     [TerminalPromptKeys.ConfirmPassword]: "Confirm your password: ",
+    [TerminalPromptKeys.OtpConfirmation]: "User registered successfully, please nter the OTP sent to your email: ",
     [TerminalPromptKeys.BadPassword]: "Passwords do not match",
     [TerminalPromptKeys.Default]: "~$ ",
     [TerminalPromptKeys.Username]: "Your username: ",
@@ -238,8 +239,12 @@ export const useTerminalStore = defineStore("terminal", () => {
                     );
                 }
 
-                registerUserState.value = UserRegisterState.Registering;
-                return registerUser();
+                registerUserState.value = UserRegisterState.OtpConfirmation;
+                return await registerUser();
+            case UserRegisterState.OtpConfirmation:
+                terminalInstance.value?.writeln(
+                    terminalPromptsDict[TerminalPromptKeys.OtpConfirmation]
+                );
 
             default:
                 selectedCommand.value = TerminalCommands.Register;
@@ -282,14 +287,12 @@ export const useTerminalStore = defineStore("terminal", () => {
 
     const registerUser = async () => {
         const reset = () => {
-            selectedCommand.value = undefined;
             userRegisterCredentials.value = {
                 email: "",
                 password: "",
                 passwordConfirmation: "",
                 username: "",
             };
-            readLine();
         };
 
         localEcho.println("Creating user...");
@@ -302,8 +305,6 @@ export const useTerminalStore = defineStore("terminal", () => {
                 password: userRegisterCredentials.value.password,
                 name: userRegisterCredentials.value.username,
             });
-
-            localEcho.println("User registered successfully, please sign in");
 
             reset();
         } catch (error: any) {
