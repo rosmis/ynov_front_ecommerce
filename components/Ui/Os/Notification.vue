@@ -8,11 +8,10 @@
             <picture>
                 <img
                     :src="`/img/modal-icon-${store.selectedNotification.type}.png`"
-                    :alt="store.selectedNotification.title"
+                    :alt="`modal-icon-${store.selectedNotification.type}`"
                 />
             </picture>
             <div class="info">
-                <p class="title">{{ store.selectedNotification.title }}</p>
                 <p class="msg">{{ store.selectedNotification.message }}</p>
             </div>
         </div>

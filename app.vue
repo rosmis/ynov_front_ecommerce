@@ -2,6 +2,8 @@
     <div>
         <NuxtLayout>
             <NuxtPage />
+
+            <UiOsNotificationWrapper />
         </NuxtLayout>
     </div>
 </template>

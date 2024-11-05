@@ -45,7 +45,16 @@
                             </picture>
                         </figure>
                     </button>
-                    <button class="button-secondary" @click="logout">
+                    <button
+                        class="button-secondary"
+                        @click="
+                            logout();
+                            useNotification(
+                                'User successfully logged out',
+                                NotificationType.Success
+                            );
+                        "
+                    >
                         <figure>
                             <picture>
                                 <img src="/img/icon-shutdown.svg" />
@@ -81,8 +90,10 @@
 </template>
 
 <script lang="ts" setup>
+import { useNotification } from "~/composables/utils/useNotification";
 import { useDeskStore } from "~/store/deskStore";
 import { deskIcons } from "~/types/deskTypes";
+import { NotificationType } from "~/types/notificationType";
 const user = useSanctumUser();
 const { logout } = useSanctumAuth();
 const deskStore = useDeskStore();
