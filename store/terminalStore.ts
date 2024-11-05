@@ -59,6 +59,7 @@ export const useTerminalStore = defineStore("terminal", () => {
         otp: undefined,
     });
     const selectedCommand = ref<TerminalCommands>();
+
     const registerUserState = ref<UserRegisterState>();
     const userLoginState = ref<UserLoginState>();
     const userResetPasswordState = ref<UserResetPasswordState>();
@@ -698,5 +699,6 @@ export const useTerminalStore = defineStore("terminal", () => {
         terminalInstance,
         init,
         readLine,
+        resetAll,
     };
 });

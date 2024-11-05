@@ -33,4 +33,6 @@ onMounted(async () => {
 
     terminalStore.readLine();
 });
+
+onUnmounted(terminalStore.resetAll);
 </script>
