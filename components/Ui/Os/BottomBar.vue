@@ -6,6 +6,9 @@
             </div>
             <p>Start</p>
         </div>
+        <div class="name">
+            <p v-if="user">{{ user.name.length > 15 ? user.name.substring(0, 12) + '.' : user.name }}</p>
+        </div>
 
         <UiOsStartMenu ref="startMenu" />
 
@@ -31,6 +34,7 @@ import { ref, onMounted, onUnmounted } from "vue";
 import { IziBaiz, R } from "izibaiz";
 import UiOsStartMenu from "./StartMenu.vue";
 import { useModalStore } from "~/store/modalStore";
+const user = useSanctumUser();
 
 const modalStore = useModalStore();
 const start = ref<HTMLDivElement | null>(null);
