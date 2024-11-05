@@ -6,6 +6,7 @@ import Iframe from "~/components/Ui/App/Iframe.vue";
 import Shop from "~/components/Ui/App/Shop.vue";
 import ProductItem from "~/components/Ui/App/ProductItem.vue";
 import Credits from "~/components/Ui/App/Credits.vue";
+import Player from "~/components/Ui/App/Player.vue";
 
 export const useResolveComponent = (componentType: DeskTypeType): Component => {
     switch (componentType) {
@@ -17,6 +18,8 @@ export const useResolveComponent = (componentType: DeskTypeType): Component => {
             return ProductItem;
         case DeskType.Credits:
             return Credits;
+        case DeskType.Player:
+            return Player;
         default:
             return Iframe;
     }

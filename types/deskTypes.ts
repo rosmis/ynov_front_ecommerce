@@ -5,6 +5,7 @@ export interface DeskIcon {
     src: string;
     alt: string;
     isFocused: boolean;
+    isShortcut: boolean;
 }
 
 export interface AppModal {
@@ -35,6 +36,10 @@ export enum DeskType {
     Shop = "shop",
     ProductItem = "product-item",
     Credits = "credits",
+    Irko = "irko",
+    Amne = "amne",
+    Femtogo = "femtogo",
+    Snorunt = "snorunt",
 }
 
 export const appModalMapTypes = new Map<DeskType, AppModal>([
@@ -86,6 +91,38 @@ export const appModalMapTypes = new Map<DeskType, AppModal>([
             icon: "/img/credits-img.png",
         },
     ],
+    [
+        DeskType.Irko,
+        {
+            type: DeskType.Irko,
+            label: "Irko",
+            icon: "/img/utility_pp_irko.png",
+        },
+    ],
+    [
+        DeskType.Amne,
+        {
+            type: DeskType.Amne,
+            label: "Amne",
+            icon: "/img/utility_pp_amne.png",
+        },
+    ],
+    [
+        DeskType.Femtogo,
+        {
+            type: DeskType.Femtogo,
+            label: "Femtogo",
+            icon: "/img/utility_pp_femtogo.png",
+        },
+    ],
+    [
+        DeskType.Snorunt,
+        {
+            type: DeskType.Snorunt,
+            label: "Snorunt",
+            icon: "/img/utility_pp_snorunt.png",
+        },
+    ],
 ]);
 
 export const deskIcons: DeskIcon[] = [
@@ -95,6 +132,7 @@ export const deskIcons: DeskIcon[] = [
         src: "/img/terminal-img.png",
         alt: "Terminal Icon",
         isFocused: false,
+        isShortcut: true,
     },
     {
         id: DeskType.Player,
@@ -102,6 +140,7 @@ export const deskIcons: DeskIcon[] = [
         src: "/img/player-img.png",
         alt: "Player Icon",
         isFocused: false,
+        isShortcut: true,
     },
     {
         id: DeskType.SpkBrowser,
@@ -109,6 +148,7 @@ export const deskIcons: DeskIcon[] = [
         src: "/img/browser-img.png",
         alt: "browser Icon",
         isFocused: false,
+        isShortcut: true,
     },
     {
         id: DeskType.Shop,
@@ -116,6 +156,7 @@ export const deskIcons: DeskIcon[] = [
         src: "/img/shop-img.png",
         alt: "browser Icon",
         isFocused: false,
+        isShortcut: true,
     },
     {
         id: DeskType.Credits,
@@ -123,5 +164,38 @@ export const deskIcons: DeskIcon[] = [
         src: "/img/credits-img.png",
         alt: "credits Icon",
         isFocused: false,
+        isShortcut: false,
+    },
+    {
+        id: DeskType.Irko,
+        label: "Irko",
+        src: "/img/utility_pp_irko.png",
+        alt: "Irko Icon",
+        isFocused: false,
+        isShortcut: false,
+    },
+    {
+        id: DeskType.Amne,
+        label: "Amne",
+        src: "/img/utility_pp_amne.png",
+        alt: "Amne Icon",
+        isFocused: false,
+        isShortcut: false,
+    },
+    {
+        id: DeskType.Femtogo,
+        label: "Femtogo",
+        src: "/img/utility_pp_femtogo.png",
+        alt: "Femtogo Icon",
+        isFocused: false,
+        isShortcut: false,
+    },
+    {
+        id: DeskType.Snorunt,
+        label: "Snorunt",
+        src: "/img/utility_pp_snorunt.png",
+        alt: "Snorunt Icon",
+        isFocused: false,
+        isShortcut: false,
     },
 ];

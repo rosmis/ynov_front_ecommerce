@@ -12,11 +12,13 @@ export interface ModalBoundingRect {
     left: number;
     width: number;
     height: number;
+    opacity: number;
 }
 
 export interface ModalState {
     position: ModalPosition;
     boundingRect?: ModalBoundingRect;
+    lastBoundingRect?: ModalBoundingRect; // used for maximizing after minimizing back to previous position
     isMinimized: boolean;
     isFullscreen: boolean;
     zIndex: number;
