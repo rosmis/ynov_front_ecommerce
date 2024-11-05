@@ -19,9 +19,9 @@
         <div class="info">
             <div class="location">
                 <img src="public/img/icon-language.svg" />
-                <span>Europe/Paris (GMT)</span>
+                <span>{{ timezone }} (GMT{{ gmtOffset }})</span>
             </div>
-            <UiOsClock />
+            <UiOsClock :timezone="timezone" />
         </div>
     </div>
 </template>
@@ -36,6 +36,23 @@ const modalStore = useModalStore();
 const start = ref<HTMLDivElement | null>(null);
 const startMenu = ref<InstanceType<typeof UiOsStartMenu> | null>(null);
 let startMenuIsActive = ref(false);
+
+
+const timezone = ref<string>("Europe/Paris");
+const gmtOffset = ref<string>("+1");
+
+async function fetchLocationData() {
+    try {
+        const response = await fetch(
+            "https://www.iplocate.io/api/lookup/?apikey=5f05e938ec808cefb7eb1978bb4fd2ab"
+        );
+        const data = await response.json();
+        timezone.value = data.time_zone || "Europe/Paris";
+        gmtOffset.value = data.timezone_offset >= 0 ? `+${data.timezone_offset}` : data.timezone_offset;
+    } catch (error) {
+        console.error("Erreur lors de la récupération des données de localisation :", error);
+    }
+}
 
 function toggleStart() {
     if (startMenuIsActive.value) {
