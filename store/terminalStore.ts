@@ -13,7 +13,9 @@ import {
     userLoginOtpErrorsDict,
     UserLoginState,
     UserRegisterState,
+    UserResetPasswordState,
     type UserRegisterCredentials,
+    type UserResetPasswordCredentials,
 } from "~/types/terminalTypes";
 
 export const useTerminalStore = defineStore("terminal", () => {
@@ -36,6 +38,8 @@ export const useTerminalStore = defineStore("terminal", () => {
         },
         [TerminalCommands.help]: (_input: string) => help(),
         [TerminalCommands.Otp]: (input: string) => checkOtpOnLogin(input),
+        [TerminalCommands.ResetPassword]: (input: string) =>
+            resetPassword(input),
     };
 
     const userLoginCredentials = ref<{ email: string; password: string }>({
@@ -48,9 +52,16 @@ export const useTerminalStore = defineStore("terminal", () => {
         passwordConfirmation: "",
         username: "",
     });
+    const userResetPasswordCredentials = ref<UserResetPasswordCredentials>({
+        email: "",
+        password: "",
+        passwordConfirmation: "",
+        otp: undefined,
+    });
     const selectedCommand = ref<TerminalCommands>();
     const registerUserState = ref<UserRegisterState>();
     const userLoginState = ref<UserLoginState>();
+    const userResetPasswordState = ref<UserResetPasswordState>();
 
     const userPromptPrefix = computed<string>(() => {
         if (!user.value) return "[spk_console]: ";
@@ -242,7 +253,9 @@ export const useTerminalStore = defineStore("terminal", () => {
 
                 await silentReadLine(registerUserState.value);
 
-                const isPasswordValid = await checkPasswordValidity();
+                const isPasswordValid = await checkPasswordValidity(
+                    TerminalCommands.Register
+                );
 
                 if (!isPasswordValid) {
                     return await register(
@@ -281,6 +294,154 @@ export const useTerminalStore = defineStore("terminal", () => {
         }
     };
 
+    const resetPassword = async (input: string) => {
+        if (user.value) {
+            terminalInstance.value?.writeln("User is already logged in");
+            return readLine();
+        }
+
+        switch (userResetPasswordState.value) {
+            case UserResetPasswordState.Email:
+                if (!validateEmail(input)) {
+                    localEcho.println("Invalid email format");
+                    return readLine(
+                        terminalPromptsDict[TerminalPromptKeys.Email]
+                    );
+                }
+
+                userResetPasswordState.value =
+                    UserResetPasswordState.OtpConfirmation;
+                userResetPasswordCredentials.value.email = input;
+
+                const isPasswordOtpSent = await sendResetPasswordEmail(input);
+
+                if (!isPasswordOtpSent) {
+                    resetAll();
+
+                    return readLine();
+                }
+
+                return readLine(
+                    terminalPromptsDict[TerminalPromptKeys.OtpResetPassword]
+                );
+
+            case UserResetPasswordState.OtpConfirmation:
+                // check that provided input can be converted to a number
+                if (!Number.isFinite(Number(input))) {
+                    return readLine(
+                        terminalPromptsDict[TerminalPromptKeys.OtpBadFormat]
+                    );
+                }
+
+                const isOtpValid = await checkOtpResetPassword(
+                    +input,
+                    userResetPasswordCredentials.value.email
+                );
+
+                if (!isOtpValid) {
+                    return;
+                }
+
+                userResetPasswordState.value = UserResetPasswordState.Password;
+                userResetPasswordCredentials.value.otp = +input;
+
+                return resetPassword(
+                    terminalPromptsDict[TerminalPromptKeys.Password]
+                );
+
+            case UserResetPasswordState.Password:
+                terminalInstance.value?.writeln(
+                    terminalPromptsDict[TerminalPromptKeys.Password]
+                );
+
+                await silentReadLine();
+
+                userResetPasswordState.value =
+                    UserResetPasswordState.ConfirmPassword;
+
+                return resetPassword(
+                    terminalPromptsDict[TerminalPromptKeys.ConfirmPassword]
+                );
+
+            case UserResetPasswordState.ConfirmPassword:
+                terminalInstance.value?.writeln(
+                    terminalPromptsDict[TerminalPromptKeys.ConfirmPassword]
+                );
+
+                await silentReadLine();
+
+                const isPasswordValid = await checkPasswordValidity(
+                    TerminalCommands.ResetPassword
+                );
+
+                if (!isPasswordValid) {
+                    return await resetPassword(
+                        userRegisterCredentials.value.password
+                    );
+                }
+
+                const isPassworkOtpSentawait = await resetPasswordQuery();
+
+                if (!isPassworkOtpSentawait) return;
+
+                terminalInstance.value?.writeln(
+                    terminalPromptsDict[TerminalPromptKeys.PasswordResetSuccess]
+                );
+                resetAll();
+
+                return readLine();
+
+            default:
+                selectedCommand.value = TerminalCommands.ResetPassword;
+                userResetPasswordState.value = UserResetPasswordState.Email;
+
+                return readLine(terminalPromptsDict[TerminalPromptKeys.Email]);
+        }
+    };
+
+    const resetPasswordQuery = async (): Promise<boolean> => {
+        let isPassworkOtpSent = false;
+
+        try {
+            await api.post("otp/reset-password", {
+                email: userResetPasswordCredentials.value.email,
+                password: userResetPasswordCredentials.value.password,
+                otp: userResetPasswordCredentials.value.otp,
+            });
+
+            isPassworkOtpSent = true;
+        } catch (error: any) {
+            localEcho.println(
+                error.response.data.message ?? "An error occurred, try again"
+            );
+
+            isPassworkOtpSent = false;
+            resetAll();
+        }
+
+        return isPassworkOtpSent;
+    };
+
+    const sendResetPasswordEmail = async (email: string): Promise<boolean> => {
+        let isPassworkOtpSent = false;
+
+        try {
+            await api.post("otp/forget-password", {
+                email,
+            });
+
+            isPassworkOtpSent = true;
+        } catch (error: any) {
+            localEcho.println(
+                error.response.data.message ?? "An error occurred, try again"
+            );
+
+            isPassworkOtpSent = false;
+        }
+
+        return isPassworkOtpSent;
+    };
+
     const logoutCommand = (): void => {
         if (!user.value) {
             terminalInstance.value?.writeln("User is not logged in");
@@ -299,7 +460,6 @@ export const useTerminalStore = defineStore("terminal", () => {
             resetLogin();
             return readLine();
         } catch (error: any) {
-            console.log(error.response)
             if (
                 Object.values(userLoginOtpErrorsDict).includes(
                     error.response._data.message
@@ -357,7 +517,7 @@ export const useTerminalStore = defineStore("terminal", () => {
 
     const checkOtpValidity = async (otp: number, email: string) => {
         try {
-            await api.post("api/otp/verify", {
+            await api.post("otp/verify", {
                 otp,
                 email,
             });
@@ -378,10 +538,40 @@ export const useTerminalStore = defineStore("terminal", () => {
         }
     };
 
+    const checkOtpResetPassword = async (
+        otp: number,
+        email: string
+    ): Promise<boolean> => {
+        let isOtpValid = false;
+
+        try {
+            await api.post("otp/password-code", {
+                otp,
+                email,
+            });
+
+            isOtpValid = true;
+        } catch (error: any) {
+            isOtpValid = false;
+
+            if (!error.response.data.message) {
+                localEcho.println("An error occurred, try again");
+                resetAll();
+                readLine();
+
+                return isOtpValid;
+            }
+
+            readLine(error.response.data.message);
+        }
+
+        return isOtpValid;
+    };
+
     const help = () => {
         terminalInstance.value?.writeln("Available commands:");
         Object.values(TerminalCommands)
-            .filter((command) => (command !== TerminalCommands.Otp))
+            .filter((command) => command !== TerminalCommands.Otp)
             .forEach((command) => {
                 terminalInstance.value?.writeln(`- ${command}`);
             });
@@ -399,6 +589,20 @@ export const useTerminalStore = defineStore("terminal", () => {
         // Create a promise that resolves when the Enter key is pressed
         const enterKeyPressed = new Promise<void>((resolve) => {
             const passwordListener = terminalInstance.value?.onData((data) => {
+                if (
+                    userResetPasswordState.value ===
+                    UserResetPasswordState.Password
+                ) {
+                    return (userResetPasswordCredentials.value.password +=
+                        data);
+                } else if (
+                    userResetPasswordState.value ===
+                    UserResetPasswordState.ConfirmPassword
+                ) {
+                    return (userResetPasswordCredentials.value.passwordConfirmation +=
+                        data);
+                }
+
                 if (!state) {
                     return (userLoginCredentials.value.password += data);
                 }
@@ -422,15 +626,25 @@ export const useTerminalStore = defineStore("terminal", () => {
         await enterKeyPressed; // Wait here until the promise resolves
     };
 
-    const checkPasswordValidity = async (): Promise<boolean> => {
-        const { password, passwordConfirmation } =
-            userRegisterCredentials.value;
+    const checkPasswordValidity = async (
+        selectedCommand: TerminalCommands
+    ): Promise<boolean> => {
+        const isRegisterCommand = selectedCommand === TerminalCommands.Register;
+        const credentials = isRegisterCommand
+            ? userRegisterCredentials.value
+            : userResetPasswordCredentials.value;
+        const state = isRegisterCommand
+            ? registerUserState
+            : userResetPasswordState;
+        const stateEnum = isRegisterCommand
+            ? UserRegisterState.Password
+            : UserResetPasswordState.Password;
 
-        if (password !== passwordConfirmation) {
-            userRegisterCredentials.value.password = "";
-            userRegisterCredentials.value.passwordConfirmation = "";
+        if (credentials.password !== credentials.passwordConfirmation) {
+            credentials.password = "";
+            credentials.passwordConfirmation = "";
 
-            registerUserState.value = UserRegisterState.Password;
+            state.value = stateEnum;
 
             terminalInstance.value?.writeln(
                 terminalPromptsDict[TerminalPromptKeys.BadPassword]
@@ -462,9 +676,21 @@ export const useTerminalStore = defineStore("terminal", () => {
         };
     };
 
+    const resetPasswordFields = () => {
+        userResetPasswordState.value = undefined;
+        selectedCommand.value = undefined;
+        userResetPasswordCredentials.value = {
+            email: "",
+            password: "",
+            passwordConfirmation: "",
+            otp: undefined,
+        };
+    };
+
     const resetAll = () => {
         resetRegister();
         resetLogin();
+        resetPasswordFields();
     };
 
     return {
