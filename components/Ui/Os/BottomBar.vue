@@ -23,6 +23,7 @@
             </div>
             <UiOsClock />
         </div>
+        <div class="background"></div>
     </div>
 </template>
 
