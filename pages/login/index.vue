@@ -9,8 +9,7 @@
                 label="email"
                 placeholder="login"
                 type="email"
-                @keydown.enter="login(credentials)"
-                @keydown.esc="logout"
+                @keydown.enter="signUser"
             />
 
             <UiFormsInput
@@ -18,8 +17,7 @@
                 label="password"
                 placeholder="password"
                 type="password"
-                @keydown.enter="login(credentials)"
-                @keydown.esc="logout"
+                @keydown.enter="signUser"
             />
         </form>
 
@@ -44,17 +42,48 @@
 <script lang="ts" setup>
 import { useDeskStore } from "~/store/deskStore";
 import { useModalStore } from "~/store/modalStore";
+import { useTerminalStore } from "~/store/terminalStore";
 import { DeskType } from "~/types/deskTypes";
+import {
+    TerminalCommands,
+    userLoginOtpErrorsDict,
+    UserLoginState,
+} from "~/types/terminalTypes";
 
-const { login, logout } = useSanctumAuth();
+const { login } = useSanctumAuth();
+const terminalStore = useTerminalStore();
+const deskStore = useDeskStore();
+const modalStore = useModalStore();
 
 const credentials = ref({
     email: "",
     password: "",
 });
 
-const deskStore = useDeskStore();
-const modalStore = useModalStore();
+const signUser = async (): Promise<void> => {
+    try {
+        await login(credentials.value);
+    } catch (error: any) {
+        if (
+            Object.values(userLoginOtpErrorsDict).includes(
+                error.response._data.message
+            )
+        ) {
+            modalStore.toggleModal(DeskType.Terminal);
+
+            setTimeout(() => {
+                terminalStore.selectedCommand = TerminalCommands.Login;
+                terminalStore.userLoginState = UserLoginState.OtpConfirmation;
+                terminalStore.userLoginCredentials.email =
+                    credentials.value.email;
+
+                terminalStore.readLine(error.response._data.message);
+            }, 300);
+        }
+
+        // TODO notify user with future notification component once implemented
+    }
+};
 </script>
 
 <style scoped>
