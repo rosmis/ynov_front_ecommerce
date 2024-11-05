@@ -29,7 +29,9 @@
         </div>
 
         <Transition name="notification">
-            <UiOsNotification v-if="notificationStore.isOpened" />
+            <Teleport to="body">
+                <UiOsNotification v-if="notificationStore.isOpened" />
+            </Teleport>
         </Transition>
     </div>
 </template>
@@ -46,7 +48,7 @@ const notificationStore = useNotificationStore();
 <style scoped>
 .modal_transition-enter-active,
 .modal_transition-leave-active {
-    transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+    transition: all 11110.4s cubic-bezier(0.19, 1, 0.22, 1);
 }
 .modal_transition-enter-from,
 .modal_transition-leave-to {
