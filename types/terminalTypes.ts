@@ -5,6 +5,7 @@ export enum TerminalCommands {
     Clear = "clear",
     help = "help",
     Otp = "otp",
+    ResetPassword = "reset-password",
 }
 
 export enum TerminalPromptKeys {
@@ -16,6 +17,9 @@ export enum TerminalPromptKeys {
     OtpConfirmation = "otpConfirmation",
     OtpBadFormat = "otpBadFormat",
     Username = "username",
+    OtpResetPassword = "otpResetPassword",
+    OtpCorrectResetPassword = "otpCorrectResetPassword",
+    PasswordResetSuccess = "passwordResetSuccess",
 }
 
 export enum UserRegisterState {
@@ -27,6 +31,13 @@ export enum UserRegisterState {
     Registering = "registering",
 }
 
+export enum UserResetPasswordState {
+    Email = "email",
+    OtpConfirmation = "otpConfirmation",
+    Password = "password",
+    ConfirmPassword = "confirmPassword",
+}
+
 export enum UserLoginState {
     Email = "email",
     Password = "password",
@@ -34,11 +45,18 @@ export enum UserLoginState {
     LoggingIn = "loggingIn",
 }
 
-export interface UserRegisterCredentials {
+export interface UserResetPasswordCredentials {
     email: string;
     password: string;
     passwordConfirmation: string;
+    otp?: number;
+}
+
+export interface UserRegisterCredentials {
     username: string;
+    email: string;
+    password: string;
+    passwordConfirmation: string;
 }
 
 export enum UserLoginErrors {
@@ -63,6 +81,11 @@ export const terminalPromptsDict = {
     [TerminalPromptKeys.BadPassword]: "Passwords do not match",
     [TerminalPromptKeys.Default]: "~$ ",
     [TerminalPromptKeys.Username]: "Your username: ",
+    [TerminalPromptKeys.OtpResetPassword]:
+        "Please enter the OTP sent to your email: ",
+    [TerminalPromptKeys.OtpCorrectResetPassword]:
+        "OTP is correct, please enter your new password: ",
+    [TerminalPromptKeys.PasswordResetSuccess]: "Password reset successfully, please login",
 };
 
 export const errorMessagesDict: Record<number, string> = {
