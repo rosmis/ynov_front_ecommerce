@@ -7,7 +7,10 @@
         <div>
             <picture>
                 <img
-                    :src="`/img/modal-icon-${store.selectedNotification.type}.png`"
+                    :src="
+                        store.selectedNotification.image ??
+                        `/img/modal-icon-${store.selectedNotification.type}.png`
+                    "
                     :alt="`modal-icon-${store.selectedNotification.type}`"
                 />
             </picture>

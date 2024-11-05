@@ -17,6 +17,8 @@ import {
     type UserRegisterCredentials,
     type UserResetPasswordCredentials,
 } from "~/types/terminalTypes";
+import { useNotification } from "~/composables/utils/useNotification";
+import { NotificationType } from "~/types/notificationType";
 
 export const useTerminalStore = defineStore("terminal", () => {
     const { login, logout } = useSanctumAuth();
@@ -451,6 +453,11 @@ export const useTerminalStore = defineStore("terminal", () => {
 
         logout();
         terminalInstance.value?.writeln("User logged out successfully");
+
+        useNotification({
+            message: 'User successfully logged out',
+            type: NotificationType.Success,
+        });
     };
 
     const signUser = async (): Promise<void> => {

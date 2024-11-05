@@ -12,4 +12,5 @@ export enum NotificationType {
 export interface Notification {
     type: NotificationType;
     message: string;
+    image?: string;
 }

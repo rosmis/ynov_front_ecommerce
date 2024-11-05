@@ -49,10 +49,10 @@
                         class="button-secondary"
                         @click="
                             logout();
-                            useNotification(
-                                'User successfully logged out',
-                                NotificationType.Success
-                            );
+                            useNotification({
+                                message: 'User successfully logged out',
+                                type: NotificationType.Success,
+                            });
                         "
                     >
                         <figure>

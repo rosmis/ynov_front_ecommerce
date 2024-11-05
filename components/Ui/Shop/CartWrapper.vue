@@ -31,6 +31,7 @@
 <script setup lang="ts">
 import draggable from "vuedraggable";
 import { useIsProductVariantType } from "~/composables/utils/useIsProductVariantType";
+import { useNotification } from "~/composables/utils/useNotification";
 import { useCartStore } from "~/store/cartStore";
 import { useModalStore } from "~/store/modalStore";
 import {
@@ -40,6 +41,7 @@ import {
     type ProductVariantWithImage,
 } from "~/types/cartTypes";
 import { appModalMapTypes, DeskType } from "~/types/deskTypes";
+import { NotificationType } from "~/types/notificationType";
 
 const cartStore = useCartStore();
 const modalStore = useModalStore();
@@ -70,10 +72,15 @@ const setCart = async (event: DragEvent) => {
             break;
         case DragState.Removed:
             if (!event[DragState.Removed]) return;
+            const cartItem = event[DragState.Removed].element as CartItem;
 
-            await cartStore.removeItemFromCart(
-                event[DragState.Removed].element as CartItem
-            );
+            await cartStore.removeItemFromCart(cartItem);
+
+            useNotification({
+                message: "Variant removed from cart",
+                type: NotificationType.Success,
+                image: cartItem.imageUrl,
+            });
             break;
     }
 };

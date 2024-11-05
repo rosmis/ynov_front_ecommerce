@@ -1,16 +1,10 @@
 import { useNotificationStore } from "~/store/notification";
-import type { NotificationType } from "~/types/notificationType";
+import { type Notification } from "~/types/notificationType";
 
-export const useNotification = (
-    message: string,
-    type: NotificationType
-): void => {
+export const useNotification = (notification: Notification): void => {
     const notificationStore = useNotificationStore();
 
-    notificationStore.selectedNotification = {
-        type,
-        message,
-    };
+    notificationStore.selectedNotification = notification;
 
     notificationStore.toggleNotification();
 };

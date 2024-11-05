@@ -67,10 +67,10 @@ const signUser = async (): Promise<void> => {
     try {
         await login(credentials.value);
 
-        useNotification(
-            `Welcome back ${user.value?.name}`,
-            NotificationType.Success
-        );
+        useNotification({
+            message: `Welcome back ${user.value?.name}`,
+            type: NotificationType.Success,
+        });
     } catch (error: any) {
         if (
             Object.values(userLoginOtpErrorsDict).includes(
@@ -80,7 +80,10 @@ const signUser = async (): Promise<void> => {
             toggleTerminalModal(error.response._data.message);
         }
 
-        useNotification(error.response._data.message, NotificationType.Error);
+        useNotification({
+            message: error.response._data.message,
+            type: NotificationType.Error,
+        });
     }
 };
 
