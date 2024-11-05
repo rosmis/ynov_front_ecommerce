@@ -62,7 +62,7 @@
                     @mouseleave="isProgramsTabHovered = false"
                 >
                     <template
-                        v-for="(icon, index) in deskIcons"
+                        v-for="(icon, index) in deskIcons.filter(icon => icon.isComputer === false)"
                         :key="`icon-${index}`"
                     >
                         <UiOsIconTab :icon="icon" />

@@ -6,6 +6,7 @@ export interface DeskIcon {
     alt: string;
     isFocused: boolean;
     isShortcut: boolean;
+    isComputer: boolean;
 }
 
 export interface AppModal {
@@ -133,6 +134,7 @@ export const deskIcons: DeskIcon[] = [
         alt: "Terminal Icon",
         isFocused: false,
         isShortcut: true,
+        isComputer: false,
     },
     {
         id: DeskType.Player,
@@ -141,6 +143,7 @@ export const deskIcons: DeskIcon[] = [
         alt: "Player Icon",
         isFocused: false,
         isShortcut: true,
+        isComputer: false,
     },
     {
         id: DeskType.SpkBrowser,
@@ -149,6 +152,7 @@ export const deskIcons: DeskIcon[] = [
         alt: "browser Icon",
         isFocused: false,
         isShortcut: true,
+        isComputer: false,
     },
     {
         id: DeskType.Shop,
@@ -157,6 +161,7 @@ export const deskIcons: DeskIcon[] = [
         alt: "browser Icon",
         isFocused: false,
         isShortcut: true,
+        isComputer: false,
     },
     {
         id: DeskType.Credits,
@@ -165,6 +170,7 @@ export const deskIcons: DeskIcon[] = [
         alt: "credits Icon",
         isFocused: false,
         isShortcut: false,
+        isComputer: false,
     },
     {
         id: DeskType.Irko,
@@ -173,6 +179,7 @@ export const deskIcons: DeskIcon[] = [
         alt: "Irko Icon",
         isFocused: false,
         isShortcut: false,
+        isComputer: true,
     },
     {
         id: DeskType.Amne,
@@ -181,6 +188,7 @@ export const deskIcons: DeskIcon[] = [
         alt: "Amne Icon",
         isFocused: false,
         isShortcut: false,
+        isComputer: true,
     },
     {
         id: DeskType.Femtogo,
@@ -189,6 +197,7 @@ export const deskIcons: DeskIcon[] = [
         alt: "Femtogo Icon",
         isFocused: false,
         isShortcut: false,
+        isComputer: true,
     },
     {
         id: DeskType.Snorunt,
@@ -197,5 +206,6 @@ export const deskIcons: DeskIcon[] = [
         alt: "Snorunt Icon",
         isFocused: false,
         isShortcut: false,
+        isComputer: true,
     },
 ];
