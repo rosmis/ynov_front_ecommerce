@@ -21,7 +21,7 @@
 
         <div class="info">
             <div class="location">
-                <img src="public/img/icon-language.svg" />
+                <img src="/img/icon-language.svg" />
                 <span>{{ timezone }} (GMT{{ gmtOffset }})</span>
             </div>
             <UiOsClock :timezone="timezone" />
@@ -31,35 +31,29 @@
 </template>
 
 <script lang="ts" setup>
-import { ref, onMounted, onUnmounted } from "vue";
 import { IziBaiz, R } from "izibaiz";
 import UiOsStartMenu from "./StartMenu.vue";
 import { useModalStore } from "~/store/modalStore";
 import type { User } from "~/types/deskTypes";
+import { useUserLocation } from "~/composables/utils/useUserLocation";
 
 const modalStore = useModalStore();
 const user = useSanctumUser<User>();
+
+onMounted(async () => {
+    if (start.value) {
+        start.value.addEventListener("click", toggleStart);
+    }
+    document.addEventListener("click", handleDocumentClick);
+
+    await useUserLocation();
+});
 
 const start = ref<HTMLDivElement | null>(null);
 const startMenu = ref<InstanceType<typeof UiOsStartMenu> | null>(null);
 let startMenuIsActive = ref(false);
 
-
-const timezone = ref<string>("Europe/Paris");
-const gmtOffset = ref<string>("+1");
-
-async function fetchLocationData() {
-    try {
-        const response = await fetch(
-            "https://www.iplocate.io/api/lookup/?apikey=5f05e938ec808cefb7eb1978bb4fd2ab"
-        );
-        const data = await response.json();
-        timezone.value = data.time_zone || "Europe/Paris";
-        gmtOffset.value = data.timezone_offset >= 0 ? `+${data.timezone_offset}` : data.timezone_offset;
-    } catch (error) {
-        console.error("Erreur lors de la récupération des données de localisation :", error);
-    }
-}
+const { timezone, gmtOffset } = await useUserLocation();
 
 function toggleStart() {
     if (startMenuIsActive.value) {
@@ -112,13 +106,6 @@ function handleDocumentClick(event: MouseEvent) {
         }
     }
 }
-
-onMounted(() => {
-    if (start.value) {
-        start.value.addEventListener("click", toggleStart);
-    }
-    document.addEventListener("click", handleDocumentClick);
-});
 
 onUnmounted(() => {
     document.removeEventListener("click", handleDocumentClick);

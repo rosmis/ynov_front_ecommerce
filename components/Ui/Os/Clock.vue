@@ -6,15 +6,17 @@
 </template>
 
 <script lang="ts" setup>
-import { ref, onMounted, onUnmounted, watch } from "vue";
-import { defineProps } from "vue";
-
 const props = defineProps<{
     timezone: string;
 }>();
 
+onMounted(() => {
+    clockInterval.value = setInterval(updateTimeValues, 1000);
+});
+
 const clockValue = ref<string>("");
 const dateValue = ref<string>("");
+const clockInterval = ref();
 
 const formatTime = (date: Date, timezone: string) => {
     return new Intl.DateTimeFormat("en-US", {
@@ -42,13 +44,5 @@ const updateTimeValues = () => {
     clockValue.value = formatTime(now, timezone);
 };
 
-onMounted(() => {
-    updateTimeValues();
-
-    const clockInterval = setInterval(updateTimeValues, 1000);
-
-    onUnmounted(() => clearInterval(clockInterval));
-});
-
-watch(() => props.timezone, updateTimeValues);
+onUnmounted(() => clearInterval(clockInterval.value));
 </script>
