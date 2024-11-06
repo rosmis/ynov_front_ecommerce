@@ -21,7 +21,7 @@
 
         <div class="info">
             <div class="location">
-                <img src="/img/icon-language.svg" />
+                <img src="public/img/icon-language.svg" />
                 <span>{{ timezone }} (GMT{{ gmtOffset }})</span>
             </div>
             <UiOsClock :timezone="timezone" />

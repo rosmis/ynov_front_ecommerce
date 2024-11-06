@@ -1,18 +1,25 @@
 <template>
-    <li :class="formatLabel(icon.label)">
+    <li
+        :style="{
+            transform: `translate(${model.position.x}px, ${model.position.y}px)`,
+        }"
+        @mousedown.stop="onMouseDown($event)"
+        @mousemove.stop="onMouseMove($event)"
+        @mouseup="isDragging = false"
+    >
         <button
             ref="icon"
             class="os-icon"
-            :class="{ focused: icon.isFocused }"
-            @click.stop="toggleIconFocus(icon.id)"
-            @dblclick="modalStore.toggleModal(icon.id)"
+            :class="{ focused: model.isFocused }"
+            @click.stop="toggleIconFocus(model.id)"
+            @dblclick="modalStore.toggleModal(model.id)"
         >
             <figure>
                 <picture>
-                    <img :src="icon.src" :alt="icon.alt" />
-                    <img src="/img/shortcut-icon.svg" alt="">
+                    <img :src="model.src" :alt="model.alt" />
+                    <img src="/img/shortcut-icon.svg" alt="" />
                 </picture>
-                <figcaption>{{ icon.label }}</figcaption>
+                <figcaption>{{ model.label }}</figcaption>
             </figure>
         </button>
     </li>
@@ -21,19 +28,33 @@
 <script lang="ts" setup>
 import { useDeskStore } from "~/store/deskStore";
 import { useModalStore } from "~/store/modalStore";
-import type { DeskIcon } from "~/types/deskTypes";
+import type { DeskIcon, Position } from "~/types/deskTypes";
 
-const props = defineProps<{
-    icon: DeskIcon;
-}>();
-
-const formatLabel = (label: string) => {
-    return label
-        .toLowerCase()                      // Tout en minuscule
-        .replace(/\s+/g, '-')               // Remplace les espaces par des tirets
-        .replace(/[^a-z0-9-]/g, '');        // Supprime les caractères non alphanumériques
-};
+const model = defineModel<DeskIcon>({
+    required: true,
+});
 
 const { toggleIconFocus } = useDeskStore();
 const modalStore = useModalStore();
+
+const offset = ref<Position>({
+    x: 0,
+    y: 0,
+});
+
+const isDragging = ref<boolean>(false);
+
+const onMouseDown = (event: MouseEvent): void => {
+    isDragging.value = true;
+
+    offset.value.x = event.clientX - model.value.position.x;
+    offset.value.y = event.clientY - model.value.position.y;
+};
+
+const onMouseMove = (event: MouseEvent) => {
+    if (!isDragging.value) return;
+
+    model.value.position.x = event.clientX - offset.value.x;
+    model.value.position.y = event.clientY - offset.value.y;
+};
 </script>
