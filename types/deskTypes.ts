@@ -4,6 +4,7 @@ export interface DeskIcon {
     label: string;
     src: string;
     alt: string;
+    position: Position;
     isFocused: boolean;
     isShortcut: boolean;
 }
@@ -12,6 +13,11 @@ export interface AppModal {
     type: DeskType;
     label: string;
     icon: string;
+}
+
+export interface Position {
+    x: number;
+    y: number;
 }
 
 export interface AppModalMeta extends AppModal {
@@ -125,6 +131,11 @@ export const appModalMapTypes = new Map<DeskType, AppModal>([
     ],
 ]);
 
+const setIconInitialPosition = (): Position => ({
+    x: 0,
+    y: 0,
+});
+
 export const deskIcons: DeskIcon[] = [
     {
         id: DeskType.Terminal,
@@ -133,6 +144,7 @@ export const deskIcons: DeskIcon[] = [
         alt: "Terminal Icon",
         isFocused: false,
         isShortcut: true,
+        position: setIconInitialPosition(),
     },
     {
         id: DeskType.Player,
@@ -141,6 +153,7 @@ export const deskIcons: DeskIcon[] = [
         alt: "Player Icon",
         isFocused: false,
         isShortcut: true,
+        position: setIconInitialPosition(),
     },
     {
         id: DeskType.SpkBrowser,
@@ -149,6 +162,7 @@ export const deskIcons: DeskIcon[] = [
         alt: "browser Icon",
         isFocused: false,
         isShortcut: true,
+        position: setIconInitialPosition(),
     },
     {
         id: DeskType.Shop,
@@ -157,6 +171,7 @@ export const deskIcons: DeskIcon[] = [
         alt: "browser Icon",
         isFocused: false,
         isShortcut: true,
+        position: setIconInitialPosition(),
     },
     {
         id: DeskType.Credits,
@@ -165,37 +180,6 @@ export const deskIcons: DeskIcon[] = [
         alt: "credits Icon",
         isFocused: false,
         isShortcut: false,
-    },
-    {
-        id: DeskType.Irko,
-        label: "Irko",
-        src: "/img/utility_pp_irko.png",
-        alt: "Irko Icon",
-        isFocused: false,
-        isShortcut: false,
-    },
-    {
-        id: DeskType.Amne,
-        label: "Amne",
-        src: "/img/utility_pp_amne.png",
-        alt: "Amne Icon",
-        isFocused: false,
-        isShortcut: false,
-    },
-    {
-        id: DeskType.Femtogo,
-        label: "Femtogo",
-        src: "/img/utility_pp_femtogo.png",
-        alt: "Femtogo Icon",
-        isFocused: false,
-        isShortcut: false,
-    },
-    {
-        id: DeskType.Snorunt,
-        label: "Snorunt",
-        src: "/img/utility_pp_snorunt.png",
-        alt: "Snorunt Icon",
-        isFocused: false,
-        isShortcut: false,
+        position: setIconInitialPosition(),
     },
 ];

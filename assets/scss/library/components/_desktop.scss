@@ -14,4 +14,12 @@
     .redits{
         grid-area: 1 / 2 / 2 / 2; 
     }
+
+    .selection-box {
+        position: absolute;
+        border: 1px solid #d6f5f0;
+        background-color: #d6f5f062;
+        pointer-events: none;
+        z-index: 5;
+    }
 }

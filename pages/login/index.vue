@@ -21,11 +21,7 @@
             />
         </form>
 
-        <UiOsIcon
-            :icon="
-                deskStore.reactiveDeskIcons.find((icon) => icon.id === DeskType.Terminal)!
-            "
-        />
+        <UiOsIcon v-model="terminalIcon" />
 
         <TransitionGroup name="modal_transition">
             <UiOsModal
@@ -44,7 +40,7 @@ import { useNotification } from "~/composables/utils/useNotification";
 import { useDeskStore } from "~/store/deskStore";
 import { useModalStore } from "~/store/modalStore";
 import { useTerminalStore } from "~/store/terminalStore";
-import { DeskType, type User } from "~/types/deskTypes";
+import { DeskType, type DeskIcon, type User } from "~/types/deskTypes";
 import { NotificationType } from "~/types/notificationType";
 import {
     TerminalCommands,
@@ -62,6 +58,10 @@ const credentials = ref({
     email: "",
     password: "",
 });
+
+const terminalIcon: DeskIcon = deskStore.reactiveDeskIcons.find(
+    (icon) => icon.id === DeskType.Terminal
+)!;
 
 const signUser = async (): Promise<void> => {
     try {

@@ -6,6 +6,9 @@
             </div>
             <p>Start</p>
         </div>
+        <p v-if="user" class="name">
+            {{ user.name }}
+        </p>
 
         <UiOsStartMenu ref="startMenu" />
 
@@ -19,23 +22,37 @@
         <div class="info">
             <div class="location">
                 <img src="public/img/icon-language.svg" />
-                <span>Europe/Paris (GMT)</span>
+                <span>{{ timezone }} (GMT{{ gmtOffset }})</span>
             </div>
-            <UiOsClock />
+            <UiOsClock :timezone="timezone" />
         </div>
+        <div class="background"></div>
     </div>
 </template>
 
 <script lang="ts" setup>
-import { ref, onMounted, onUnmounted } from "vue";
 import { IziBaiz, R } from "izibaiz";
 import UiOsStartMenu from "./StartMenu.vue";
 import { useModalStore } from "~/store/modalStore";
+import type { User } from "~/types/deskTypes";
+import { useUserLocation } from "~/composables/utils/useUserLocation";
 
 const modalStore = useModalStore();
+const user = useSanctumUser<User>();
+
+onMounted(async () => {
+    if (start.value) {
+        start.value.addEventListener("click", toggleStart);
+    }
+
+    document.addEventListener("click", handleDocumentClick);
+});
+
 const start = ref<HTMLDivElement | null>(null);
 const startMenu = ref<InstanceType<typeof UiOsStartMenu> | null>(null);
 let startMenuIsActive = ref(false);
+
+const { timezone, gmtOffset } = await useUserLocation();
 
 function toggleStart() {
     if (startMenuIsActive.value) {
@@ -88,13 +105,6 @@ function handleDocumentClick(event: MouseEvent) {
         }
     }
 }
-
-onMounted(() => {
-    if (start.value) {
-        start.value.addEventListener("click", toggleStart);
-    }
-    document.addEventListener("click", handleDocumentClick);
-});
 
 onUnmounted(() => {
     document.removeEventListener("click", handleDocumentClick);

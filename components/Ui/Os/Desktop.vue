@@ -1,15 +1,15 @@
 <template>
-    <div class="desk" @click="deskStore.toggleUnfocus">
-        <template
-            v-for="(icon, index) in deskStore.reactiveDeskIcons"
-            :key="`icon-${index}`"
-        >
-            <UiOsIcon :icon="icon" />
-        </template>
+    <UiOsSelectionBox>
+        <UiOsIcon
+            v-for="(_icon, index) in deskStore.reactiveDeskIcons"
+            :key="index"
+            v-model="deskStore.reactiveDeskIcons[index]"
+        />
+
         <pre class="absolute top-0 right-0 text-white">
-            {{ modalStore.modalsState }}
+                {{ modalStore.modalsState }}
         </pre>
-    </div>
+    </UiOsSelectionBox>
 </template>
 
 <script lang="ts" setup>
