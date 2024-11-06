@@ -44,9 +44,8 @@ onMounted(async () => {
     if (start.value) {
         start.value.addEventListener("click", toggleStart);
     }
-    document.addEventListener("click", handleDocumentClick);
 
-    await useUserLocation();
+    document.addEventListener("click", handleDocumentClick);
 });
 
 const start = ref<HTMLDivElement | null>(null);
