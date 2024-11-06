@@ -6,7 +6,6 @@ export interface DeskIcon {
     alt: string;
     isFocused: boolean;
     isShortcut: boolean;
-    isComputer: boolean;
 }
 
 export interface AppModal {
@@ -134,7 +133,6 @@ export const deskIcons: DeskIcon[] = [
         alt: "Terminal Icon",
         isFocused: false,
         isShortcut: true,
-        isComputer: false,
     },
     {
         id: DeskType.Player,
@@ -143,7 +141,6 @@ export const deskIcons: DeskIcon[] = [
         alt: "Player Icon",
         isFocused: false,
         isShortcut: true,
-        isComputer: false,
     },
     {
         id: DeskType.SpkBrowser,
@@ -152,7 +149,6 @@ export const deskIcons: DeskIcon[] = [
         alt: "browser Icon",
         isFocused: false,
         isShortcut: true,
-        isComputer: false,
     },
     {
         id: DeskType.Shop,
@@ -161,7 +157,6 @@ export const deskIcons: DeskIcon[] = [
         alt: "browser Icon",
         isFocused: false,
         isShortcut: true,
-        isComputer: false,
     },
     {
         id: DeskType.Credits,
@@ -170,42 +165,5 @@ export const deskIcons: DeskIcon[] = [
         alt: "credits Icon",
         isFocused: false,
         isShortcut: false,
-        isComputer: false,
-    },
-    {
-        id: DeskType.Irko,
-        label: "Irko",
-        src: "/img/utility_pp_irko.png",
-        alt: "Irko Icon",
-        isFocused: false,
-        isShortcut: false,
-        isComputer: true,
-    },
-    {
-        id: DeskType.Amne,
-        label: "Amne",
-        src: "/img/utility_pp_amne.png",
-        alt: "Amne Icon",
-        isFocused: false,
-        isShortcut: false,
-        isComputer: true,
-    },
-    {
-        id: DeskType.Femtogo,
-        label: "Femtogo",
-        src: "/img/utility_pp_femtogo.png",
-        alt: "Femtogo Icon",
-        isFocused: false,
-        isShortcut: false,
-        isComputer: true,
-    },
-    {
-        id: DeskType.Snorunt,
-        label: "Snorunt",
-        src: "/img/utility_pp_snorunt.png",
-        alt: "Snorunt Icon",
-        isFocused: false,
-        isShortcut: false,
-        isComputer: true,
     },
 ];
