@@ -1,12 +1,13 @@
 <template>
     <div class="desk" @click="deskStore.toggleUnfocus">
-        <UiOsSelectionBox/>
+        <UiOsSelectionBox />
+
         <template
             v-for="(icon, index) in deskStore.reactiveDeskIcons"
             :key="`icon-${index}`"
         >
-            <UiOsIcon 
-                :icon="icon" 
+            <UiOsIcon
+                :icon="icon"
                 :style="{ transform: `translate(${icon.x}px, ${icon.y}px)` }"
                 @mousedown="onMouseDown($event, index)"
             />
@@ -48,7 +49,11 @@ function onMouseMove(event: MouseEvent) {
 
     const newX = event.clientX - offsetX;
     const newY = event.clientY - offsetY;
-    deskStore.updateIconPosition(deskStore.reactiveDeskIcons[currentIndex].id, newX, newY);
+    deskStore.updateIconPosition(
+        deskStore.reactiveDeskIcons[currentIndex].id,
+        newX,
+        newY
+    );
 }
 
 // Termine le glissement

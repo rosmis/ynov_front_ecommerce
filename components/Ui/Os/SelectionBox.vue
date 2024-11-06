@@ -1,86 +1,78 @@
 <template>
     <div
-      class="selection-container"
-      @mousedown="startSelection"
-      @mousemove="onMouseMove"
-      @mouseup="endSelection"
+        class="selection-container"
+        @mousedown="startSelection"
+        @mousemove="onMouseMove"
+        @mouseup="isSelecting = false"
     >
-      <!-- Zone de sélection visible seulement si on est en train de sélectionner -->
-      <div
-        v-if="isSelecting"
-        class="selection-box"
-        :style="selectionBoxStyle"
-      ></div>
-      
-      <!-- Contenu ou éléments à l'intérieur du conteneur de sélection -->
-      <slot />
+        <div
+            v-if="isSelecting"
+            class="selection-box"
+            :style="selectionBoxStyle"
+        ></div>
+
+        <slot />
     </div>
-  </template>
-  
-  <script lang="ts" setup>
-  import { ref, computed, onUnmounted } from "vue";
-  
-  // Variables pour stocker la position de départ et la taille de la sélection
-  const startX = ref(0);
-  const startY = ref(0);
-  const currentX = ref(0);
-  const currentY = ref(0);
-  const isSelecting = ref(false);
-  
-  const startSelection = (event: MouseEvent) => {
+</template>
+
+<script lang="ts">
+interface Position {
+    x: number;
+    y: number;
+}
+</script>
+
+<script lang="ts" setup>
+const initialCursorPosition = ref<Position>({ x: 0, y: 0 });
+const currentCursorPosition = ref<Position>({ x: 0, y: 0 });
+const isSelecting = ref<boolean>(false);
+
+const startSelection = (event: MouseEvent): void => {
     isSelecting.value = true;
-    startX.value = event.clientX;
-    startY.value = event.clientY;
-    currentX.value = startX.value;
-    currentY.value = startY.value;
-  
-    // Ajouter des écouteurs pour terminer la sélection en dehors du conteneur
-    document.addEventListener("mouseup", endSelection);
-  };
-  
-  const onMouseMove = (event: MouseEvent) => {
+
+    initialCursorPosition.value.x = event.clientX;
+    initialCursorPosition.value.y = event.clientY;
+
+    currentCursorPosition.value = { ...initialCursorPosition.value };
+};
+
+const onMouseMove = (event: MouseEvent): void => {
     if (!isSelecting.value) return;
-    currentX.value = event.clientX;
-    currentY.value = event.clientY;
-  };
-  
-  const endSelection = () => {
-    isSelecting.value = false;
-    document.removeEventListener("mouseup", endSelection);
-  };
-  
-  // Calculer la position et la taille du carré de sélection
-  const selectionBoxStyle = computed(() => {
-    const width = Math.abs(currentX.value - startX.value);
-    const height = Math.abs(currentY.value - startY.value);
-    const left = Math.min(currentX.value, startX.value);
-    const top = Math.min(currentY.value, startY.value);
-  
+
+    currentCursorPosition.value.x = event.clientX;
+    currentCursorPosition.value.y = event.clientY;
+};
+
+const selectionBoxStyle = computed(() => {
+    const { x: startX, y: startY } = initialCursorPosition.value;
+    const { x: currentX, y: currentY } = currentCursorPosition.value;
+
+    const width = Math.abs(currentX - startX);
+    const height = Math.abs(currentY - startY);
+    const left = Math.min(currentX, startX);
+    const top = Math.min(currentY, startY);
+
     return {
-      width: `${width}px`,
-      height: `${height}px`,
-      left: `${left}px`,
-      top: `${top}px`,
+        width: `${width}px`,
+        height: `${height}px`,
+        left: `${left}px`,
+        top: `${top}px`,
     };
-  });
-  
-  onUnmounted(() => {
-    document.removeEventListener("mouseup", endSelection);
-  });
-  </script>
-  
-  <style scoped>
-  .selection-container {
+});
+</script>
+
+<style scoped>
+.selection-container {
     position: absolute;
     width: 100vw;
     height: 100vh;
-  }
-  
-  .selection-box {
+}
+
+.selection-box {
     position: absolute;
     border: 1px solid #d6f5f0;
     background-color: #d6f5f062;
     pointer-events: none;
     z-index: 5;
-  }
-  </style>
+}
+</style>
