@@ -6,6 +6,9 @@
             </div>
             <p>Start</p>
         </div>
+        <p v-if="user" class="name">
+            {{ user.name }}
+        </p>
 
         <UiOsStartMenu ref="startMenu" />
 
@@ -23,6 +26,7 @@
             </div>
             <UiOsClock :timezone="timezone" />
         </div>
+        <div class="background"></div>
     </div>
 </template>
 
@@ -31,8 +35,11 @@ import { ref, onMounted, onUnmounted } from "vue";
 import { IziBaiz, R } from "izibaiz";
 import UiOsStartMenu from "./StartMenu.vue";
 import { useModalStore } from "~/store/modalStore";
+import type { User } from "~/types/deskTypes";
 
 const modalStore = useModalStore();
+const user = useSanctumUser<User>();
+
 const start = ref<HTMLDivElement | null>(null);
 const startMenu = ref<InstanceType<typeof UiOsStartMenu> | null>(null);
 let startMenuIsActive = ref(false);
