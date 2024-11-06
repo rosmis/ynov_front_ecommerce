@@ -59,6 +59,13 @@
             
         }
     }
+    .name{
+        margin: 0 1rem;
+        width: 15rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
     .info{
         display: flex;
         align-items: center;
