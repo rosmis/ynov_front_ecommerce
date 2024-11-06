@@ -22,7 +22,7 @@
     opacity: 0;
     transform: translateY(50%);
     pointer-events: none;
-    z-index: 98;
+    z-index: 20;
     &:before {
         content: "";
         display: block;
