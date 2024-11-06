@@ -157,7 +157,7 @@ export const deskIcons: DeskIcon[] = [
     },
     {
         id: DeskType.SpkBrowser,
-        label: "SPK Browser",
+        label: "spk_browser",
         src: "/img/browser-img.png",
         alt: "browser Icon",
         isFocused: false,
@@ -166,7 +166,7 @@ export const deskIcons: DeskIcon[] = [
     },
     {
         id: DeskType.Shop,
-        label: "SPK Shop",
+        label: "spk_supply",
         src: "/img/shop-img.png",
         alt: "browser Icon",
         isFocused: false,
