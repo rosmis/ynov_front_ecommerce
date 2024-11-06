@@ -1,28 +1,27 @@
 <template>
     <div
-        class="selection-container"
+        class="desk"
         @mousedown="startSelection"
         @mousemove="onMouseMove"
         @mouseup="isSelecting = false"
+        @click="deskStore.toggleUnfocus"
     >
         <div
             v-if="isSelecting"
             class="selection-box"
             :style="selectionBoxStyle"
-        ></div>
+        />
 
         <slot />
     </div>
 </template>
 
-<script lang="ts">
-interface Position {
-    x: number;
-    y: number;
-}
-</script>
-
 <script lang="ts" setup>
+import { useDeskStore } from "~/store/deskStore";
+import type { Position } from "~/types/deskTypes";
+
+const deskStore = useDeskStore();
+
 const initialCursorPosition = ref<Position>({ x: 0, y: 0 });
 const currentCursorPosition = ref<Position>({ x: 0, y: 0 });
 const isSelecting = ref<boolean>(false);
@@ -60,19 +59,3 @@ const selectionBoxStyle = computed(() => {
     };
 });
 </script>
-
-<style scoped>
-.selection-container {
-    position: absolute;
-    width: 100vw;
-    height: 100vh;
-}
-
-.selection-box {
-    position: absolute;
-    border: 1px solid #d6f5f0;
-    background-color: #d6f5f062;
-    pointer-events: none;
-    z-index: 5;
-}
-</style>

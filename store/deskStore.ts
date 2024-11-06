@@ -2,11 +2,7 @@ import { DeskType, deskIcons, type DeskIcon } from "~/types/deskTypes";
 
 export const useDeskStore = defineStore("desk", () => {
     const reactiveDeskIcons = ref<DeskIcon[]>(
-        deskIcons.filter((icon) => icon.isShortcut).map((icon) => ({
-            ...icon,
-            x: icon.x ?? 0,
-            y: icon.y ?? 0,
-        }))
+        deskIcons.filter((icon) => icon.isShortcut)
     );
 
     const toggleIconFocus = (id: DeskType): void => {
@@ -26,19 +22,9 @@ export const useDeskStore = defineStore("desk", () => {
         });
     };
 
-    const updateIconPosition = (id: DeskType, x: number, y: number): void => {
-        reactiveDeskIcons.value = reactiveDeskIcons.value.map((icon) => {
-            if (icon.id === id) {
-                return { ...icon, x, y };
-            }
-            return icon;
-        });
-    };
-
     return {
         reactiveDeskIcons,
         toggleIconFocus,
         toggleUnfocus,
-        updateIconPosition,
     };
 });
