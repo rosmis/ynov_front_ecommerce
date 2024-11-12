@@ -70,10 +70,9 @@ const setCart = async (event: DragEvent) => {
             break;
         case DragState.Removed:
             if (!event[DragState.Removed]) return;
+            const cartItem = event[DragState.Removed].element as CartItem;
 
-            await cartStore.removeItemFromCart(
-                event[DragState.Removed].element as CartItem
-            );
+            await cartStore.removeItemFromCart(cartItem);
             break;
     }
 };

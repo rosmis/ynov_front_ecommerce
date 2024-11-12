@@ -36,10 +36,12 @@
 </template>
 
 <script lang="ts" setup>
+import { useNotification } from "~/composables/utils/useNotification";
 import { useDeskStore } from "~/store/deskStore";
 import { useModalStore } from "~/store/modalStore";
 import { useTerminalStore } from "~/store/terminalStore";
-import { DeskType, type DeskIcon } from "~/types/deskTypes";
+import { DeskType, type DeskIcon, type User } from "~/types/deskTypes";
+import { NotificationType } from "~/types/notificationType";
 import {
     TerminalCommands,
     userLoginOtpErrorsDict,
@@ -47,6 +49,7 @@ import {
 } from "~/types/terminalTypes";
 
 const { login } = useSanctumAuth();
+const user = useSanctumUser<User>();
 const terminalStore = useTerminalStore();
 const deskStore = useDeskStore();
 const modalStore = useModalStore();
@@ -63,26 +66,37 @@ const terminalIcon: DeskIcon = deskStore.reactiveDeskIcons.find(
 const signUser = async (): Promise<void> => {
     try {
         await login(credentials.value);
+
+        useNotification({
+            message: `Welcome back ${user.value?.name}`,
+            type: NotificationType.Success,
+        });
     } catch (error: any) {
         if (
             Object.values(userLoginOtpErrorsDict).includes(
                 error.response._data.message
             )
         ) {
-            modalStore.toggleModal(DeskType.Terminal);
-
-            setTimeout(() => {
-                terminalStore.selectedCommand = TerminalCommands.Login;
-                terminalStore.userLoginState = UserLoginState.OtpConfirmation;
-                terminalStore.userLoginCredentials.email =
-                    credentials.value.email;
-
-                terminalStore.readLine(error.response._data.message);
-            }, 300);
+            toggleTerminalModal(error.response._data.message);
         }
 
-        // TODO notify user with future notification component once implemented
+        useNotification({
+            message: error.response._data.message,
+            type: NotificationType.Error,
+        });
     }
+};
+
+const toggleTerminalModal = (error: string) => {
+    modalStore.toggleModal(DeskType.Terminal);
+
+    setTimeout(() => {
+        terminalStore.selectedCommand = TerminalCommands.Login;
+        terminalStore.userLoginState = UserLoginState.OtpConfirmation;
+        terminalStore.userLoginCredentials.email = credentials.value.email;
+
+        terminalStore.readLine(error);
+    }, 300);
 };
 </script>
 
@@ -95,18 +109,5 @@ const signUser = async (): Promise<void> => {
 .modal_transition-leave-to {
     opacity: 0;
     transform: scale(0.3);
-}
-
-.notification-enter-active,
-.notification-leave-active {
-    transition: all 0.3s;
-}
-.notification-enter-from,
-.notification-leave-to {
-    transform: translateX(100%);
-}
-.notification-enter-to,
-.notification-leave-from {
-    transform: translateX(0);
 }
 </style>

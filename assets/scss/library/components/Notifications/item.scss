@@ -1,0 +1,64 @@
+.notifications{
+    background: $GRADIENT_RED_3;
+    width: 35rem;
+    height: fit-content;
+    position: absolute;
+    bottom: 5rem;
+    right: 0;
+    padding: 0.8rem;
+    display: flex;
+    flex-direction: column;
+    border: 0.1rem black solid;
+    z-index: 50;
+    &:before{
+        position: absolute;
+        top: 0;
+        left: 0;
+        content: '';
+        width: 100%;
+        height: 0.5rem;
+        background: linear-gradient(180deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.2) 20%, rgba(255,255,255,0) 100%);
+    }
+    &:after{
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        content: '';
+        width: 100%;
+        height: 0.25rem;
+        background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.2) 80%);
+    }
+    div:first-child{
+        display: flex;
+        justify-content: flex-end;
+        img{
+            width: 1rem;
+            height: 1rem;
+            margin-bottom: 0.4rem;
+        }
+    }
+    div:last-child{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        picture{
+            width: 7.2rem;
+            height: 7.2rem;
+            @extend %center;
+            img{
+                width: 5rem;
+                height: 5rem;
+            }
+        }
+        
+        .info{
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            width: 24rem;
+            .msg{
+                @extend %DESC-16;
+            }
+        }
+    }
+}

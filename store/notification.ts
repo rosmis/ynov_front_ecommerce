@@ -1,7 +1,8 @@
-import type { NotificationType } from "~/types/notificationType";
+import { type Notification } from "~/types/notificationType";
 
 export const useNotificationStore = defineStore("notification", () => {
     const isOpened = ref<boolean>(false);
+    const selectedNotification = ref<Notification>();
 
     const toggleNotification = () => {
         isOpened.value = !isOpened.value;
@@ -9,14 +10,11 @@ export const useNotificationStore = defineStore("notification", () => {
         setTimeout(() => {
             isOpened.value = !isOpened.value;
         }, 5000);
-    }
-
-    const setNotification = (item: NotificationType) => {
-
-    }
+    };
 
     return {
         isOpened,
+        selectedNotification,
         toggleNotification,
     };
 });

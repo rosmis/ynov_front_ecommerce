@@ -1,3 +1,4 @@
+import { useNotification } from "~/composables/utils/useNotification";
 import { useApi } from "~/services/useApiFetch";
 import type {
     Cart,
@@ -6,6 +7,7 @@ import type {
     ProductImage,
     ProductVariantWithImage,
 } from "~/types/cartTypes";
+import { NotificationType } from "~/types/notificationType";
 
 export const useCartStore = defineStore("cart", () => {
     const products = ref<Product[]>([]);
@@ -84,6 +86,12 @@ export const useCartStore = defineStore("cart", () => {
         activeCart.value.items = activeCart.value.items.filter(
             (item) => item.id !== cartItem.id
         );
+
+        useNotification({
+            message: "Variant removed from cart",
+            type: NotificationType.Success,
+            image: cartItem.imageUrl,
+        });
     };
 
     const getCheckoutUrl = async (): Promise<void> => {

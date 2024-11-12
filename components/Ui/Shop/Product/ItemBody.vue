@@ -1,7 +1,9 @@
 <script lang="ts" setup>
+import { useNotification } from "~/composables/utils/useNotification";
 import { useCartStore } from "~/store/cartStore";
 import { useModalStore } from "~/store/modalStore";
 import { DeskType, type AppModalMeta } from "~/types/deskTypes";
+import { NotificationType } from "~/types/notificationType";
 
 const props = defineProps<{
     modalMeta: AppModalMeta;
@@ -26,6 +28,12 @@ const setProductItem = (variantId: number, quantity: number) => {
         store.selectedProduct.images[0]
     );
     modalStore.toggleModal(DeskType.ProductItem);
+
+    useNotification({
+        message: `${store.selectedProduct.title} added to cart`,
+        type: NotificationType.Success,
+        image: store.selectedProduct.images[0].url,
+    });
 };
 </script>
 
@@ -33,7 +41,9 @@ const setProductItem = (variantId: number, quantity: number) => {
     <div v-if="store.selectedProduct" class="desc_product_wrapper">
         <div class="info">
             <div>
-                <span class="price">{{ store.selectedProduct.variants[0].price }}EUR</span>
+                <span class="price"
+                    >{{ store.selectedProduct.variants[0].price }}EUR</span
+                >
             </div>
             <div>
                 <span>{{ store.selectedProduct.title }}</span>
@@ -71,11 +81,7 @@ const setProductItem = (variantId: number, quantity: number) => {
                 :disabled="!selectedVariantId && !selectedQuantity"
                 @click="setProductItem(selectedVariantId!, selectedQuantity!)"
             >
-                {{
-                    modalMeta.selectedQuantity
-                        ? "Update"
-                        : "Add to cart"
-                }}
+                {{ modalMeta.selectedQuantity ? "Update" : "Add to cart" }}
             </button>
         </div>
     </div>
