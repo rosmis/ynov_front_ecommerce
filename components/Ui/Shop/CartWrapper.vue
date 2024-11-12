@@ -75,12 +75,6 @@ const setCart = async (event: DragEvent) => {
             const cartItem = event[DragState.Removed].element as CartItem;
 
             await cartStore.removeItemFromCart(cartItem);
-
-            useNotification({
-                message: "Variant removed from cart",
-                type: NotificationType.Success,
-                image: cartItem.imageUrl,
-            });
             break;
     }
 };
