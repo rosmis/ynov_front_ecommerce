@@ -31,7 +31,6 @@
 <script setup lang="ts">
 import draggable from "vuedraggable";
 import { useIsProductVariantType } from "~/composables/utils/useIsProductVariantType";
-import { useNotification } from "~/composables/utils/useNotification";
 import { useCartStore } from "~/store/cartStore";
 import { useModalStore } from "~/store/modalStore";
 import {
@@ -41,7 +40,6 @@ import {
     type ProductVariantWithImage,
 } from "~/types/cartTypes";
 import { appModalMapTypes, DeskType } from "~/types/deskTypes";
-import { NotificationType } from "~/types/notificationType";
 
 const cartStore = useCartStore();
 const modalStore = useModalStore();
