@@ -4,8 +4,6 @@
             transform: `translate(${model.position.x}px, ${model.position.y}px)`,
         }"
         @mousedown.stop="onMouseDown($event)"
-        @mousemove.stop="onMouseMove($event)"
-        @mouseup="isDragging = false"
     >
         <button
             ref="icon"
@@ -42,19 +40,21 @@ const offset = ref<Position>({
     y: 0,
 });
 
-const isDragging = ref<boolean>(false);
-
 const onMouseDown = (event: MouseEvent): void => {
-    isDragging.value = true;
-
     offset.value.x = event.clientX - model.value.position.x;
     offset.value.y = event.clientY - model.value.position.y;
+
+    document.onmouseup = resetMouseEvents;
+    document.onmousemove = onMouseMove;
 };
 
 const onMouseMove = (event: MouseEvent) => {
-    if (!isDragging.value) return;
-
     model.value.position.x = event.clientX - offset.value.x;
     model.value.position.y = event.clientY - offset.value.y;
+};
+
+const resetMouseEvents = () => {
+    document.onmouseup = null;
+    document.onmousemove = null;
 };
 </script>
