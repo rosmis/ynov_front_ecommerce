@@ -5,6 +5,7 @@ import type {
     CartItem,
     Product,
     ProductImage,
+    ProductType,
     ProductVariantWithImage,
 } from "~/types/cartTypes";
 import { NotificationType } from "~/types/notificationType";
@@ -14,6 +15,8 @@ export const useCartStore = defineStore("cart", () => {
     const activeCart = ref<Cart>();
     const selectedProductId = ref<number>();
     const isCartUrlFetching = ref<boolean>(false);
+    const selectedCategory = ref<ProductType>();
+
     const selectedProduct = computed<Product | undefined>(() =>
         products.value.find((product) => product.id === selectedProductId.value)
     );
@@ -120,6 +123,7 @@ export const useCartStore = defineStore("cart", () => {
         selectedProductId,
         isCartUrlFetching,
         temporaryCartItems,
+        selectedCategory,
         fetchProducts,
         fetchCart,
         createCart,

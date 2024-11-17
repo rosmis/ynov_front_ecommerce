@@ -1,6 +1,7 @@
 export interface Product {
     id: number;
     title: string;
+    type: ProductType;
     description: string;
     variants: ProductVariant[];
     images: ProductImage[];
@@ -11,6 +12,17 @@ export interface ProductVariant {
     title: string;
     price: number;
     quantityAvailable: number;
+}
+
+export enum ProductType {
+    TShirt = "tshirts",
+    Sweatshirt = "sweatshirts",
+    Jacket = "jackets",
+    Pants = "pants",
+    Gloves = "gloves",
+    Headwear = "headwear",
+    Shoes = "shoes",
+    Accessories = "accessories",
 }
 
 export interface ProductVariantWithImage extends ProductVariant {
@@ -59,55 +71,45 @@ export interface CartItem {
 }
 
 export interface ProductCategory {
-    title: string;
+    title: ProductType | "all";
     iconPath: string;
-    isLocked: boolean;
 }
 
 export const productCategories: ProductCategory[] = [
     {
         title: "all",
         iconPath: "img/categories/all.png",
-        isLocked: false,
     },
     {
-        title: "tshirts",
+        title: ProductType.TShirt,
         iconPath: "img/categories/tshirts.png",
-        isLocked: true,
     },
     {
-        title: "sweatshirts",
+        title: ProductType.Sweatshirt,
         iconPath: "img/categories/sweatshirts.png",
-        isLocked: true,
     },
     {
-        title: "jackets",
+        title: ProductType.Jacket,
         iconPath: "img/categories/jackets.png",
-        isLocked: true,
     },
     {
-        title: "pants",
+        title: ProductType.Pants,
         iconPath: "img/categories/pants.png",
-        isLocked: true,
     },
     {
-        title: "gloves",
+        title: ProductType.Gloves,
         iconPath: "img/categories/gloves.png",
-        isLocked: true,
     },
     {
-        title: "headwear",
+        title: ProductType.Headwear,
         iconPath: "img/categories/headwear.png",
-        isLocked: true,
     },
     {
-        title: "shoes",
+        title: ProductType.Shoes,
         iconPath: "img/categories/footwear.png",
-        isLocked: true,
     },
     {
-        title: "accessories",
+        title: ProductType.Accessories,
         iconPath: "img/categories/accessories.png",
-        isLocked: true,
     },
 ];

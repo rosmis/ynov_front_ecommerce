@@ -79,7 +79,7 @@ const setProductItem = (variantId: number, quantity: number) => {
                     '--disable': !selectedVariantId || !selectedQuantity,
                 }"
                 :disabled="!selectedVariantId && !selectedQuantity"
-                @click="setProductItem(selectedVariantId!, selectedQuantity!)"
+                @click.stop="setProductItem(selectedVariantId!, selectedQuantity!)"
             >
                 {{ modalMeta.selectedQuantity ? "Update" : "Add to cart" }}
             </button>
