@@ -2,6 +2,7 @@
 import { useNotification } from "~/composables/utils/useNotification";
 import { useCartStore } from "~/store/cartStore";
 import { useModalStore } from "~/store/modalStore";
+import type { ProductVariant } from "~/types/cartTypes";
 import { DeskType, type AppModalMeta } from "~/types/deskTypes";
 import { NotificationType } from "~/types/notificationType";
 
@@ -15,6 +16,13 @@ const modalStore = useModalStore();
 const selectedVariantId = ref<number | undefined>(
     props.modalMeta.productVariantId
 );
+const selectedProductVariant = computed<ProductVariant | undefined>(() => {
+    if (!store.selectedProduct) return;
+
+    return store.selectedProduct.variants.find(
+        (variant) => variant.id === selectedVariantId.value
+    );
+});
 const selectedQuantity = ref<number | undefined>(
     props.modalMeta.selectedQuantity ?? 1
 );
@@ -42,7 +50,7 @@ const setProductItem = (variantId: number, quantity: number) => {
         <div class="info">
             <div>
                 <span class="price"
-                    >{{ store.selectedProduct.variants[0].price }}EUR</span
+                    >{{ selectedProductVariant?.price }}EUR</span
                 >
             </div>
             <div>
@@ -79,7 +87,9 @@ const setProductItem = (variantId: number, quantity: number) => {
                     '--disable': !selectedVariantId || !selectedQuantity,
                 }"
                 :disabled="!selectedVariantId && !selectedQuantity"
-                @click.stop="setProductItem(selectedVariantId!, selectedQuantity!)"
+                @click.stop="
+                    setProductItem(selectedVariantId!, selectedQuantity!)
+                "
             >
                 {{ modalMeta.selectedQuantity ? "Update" : "Add to cart" }}
             </button>
