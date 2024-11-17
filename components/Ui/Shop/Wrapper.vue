@@ -46,7 +46,7 @@ const isCheckoutCtaDisabled = computed<boolean>(() => {
                     <img src="/img/shopping-cart-icon.svg" alt="" />
                     <p>BUY NOW</p>
                 </div>
-                <p class="price">{{ totalItemsPrice ?? "0.00" }} EUR</p>
+                <p class="price">{{ (totalItemsPrice ?? 0).toFixed(2) }} EUR</p>
             </div>
         </div>
     </div>

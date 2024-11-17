@@ -1,7 +1,7 @@
 <template>
     <div class="w-grid-product">
         <div class="label">
-            <p>shop - tshirts</p>
+            <p>shop - {{ cartStore.selectedCategory ?? 'all' }}</p>
         </div>
         <div class="grid">
             <div class="products">
@@ -41,6 +41,11 @@ const productVariantItems = computed<ProductVariantWithImage[]>(() => {
 
     // bad DB architecture, should have had images linked to variant instead of product
     const mappedProductVariants = cartStore.products
+        .filter((product) => {
+            if (!cartStore.selectedCategory) return true;
+
+            return product.type === cartStore.selectedCategory;
+        })
         .map((product) =>
             product.variants.map(
                 (variant): ProductVariantWithImage => ({
