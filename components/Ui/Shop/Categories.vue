@@ -1,13 +1,13 @@
 <script lang="ts" setup>
-import { productCategories } from "~/types/cartTypes";
+import { productCategories } from '~/types/cartTypes';
 </script>
 
 <template>
     <div class="catW">
         <UiShopCategory
-            v-for="(category, index) in productCategories"
+            v-for="category in productCategories"
+            :key="category.title"
             :category="category"
-            :isActive="index === 0"
         />
     </div>
 </template>
