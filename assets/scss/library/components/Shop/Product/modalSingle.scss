@@ -21,10 +21,18 @@
         .navigation{
             display: flex;
             align-items: center;
+            img{
+                cursor: pointer;
+
+                &.--disable{
+                    cursor: default;
+                    opacity: 0.5;
+                }
+            }
+
             img:nth-child(1){
                 transform: rotate(-180deg);
                 margin-right: 10rem;
-
             }
         }
     }
