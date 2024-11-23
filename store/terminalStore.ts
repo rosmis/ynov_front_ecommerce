@@ -220,6 +220,12 @@ export const useTerminalStore = defineStore("terminal", () => {
 
         switch (registerUserState.value) {
             case UserRegisterState.Username:
+                if (!input) {
+                    return readLine(
+                        terminalPromptsDict[TerminalPromptKeys.EmptyUsername]
+                    );
+                }
+
                 userRegisterCredentials.value.username = input;
                 registerUserState.value = UserRegisterState.Email;
 
@@ -455,7 +461,7 @@ export const useTerminalStore = defineStore("terminal", () => {
         terminalInstance.value?.writeln("User logged out successfully");
 
         useNotification({
-            message: 'User successfully logged out',
+            message: "User successfully logged out",
             type: NotificationType.Success,
         });
     };

@@ -13,6 +13,7 @@ export enum TerminalPromptKeys {
     Password = "password",
     Default = "default",
     ConfirmPassword = "confirmPassword",
+    EmptyUsername = "invalidUsername",
     BadPassword = "badPassword",
     OtpConfirmation = "otpConfirmation",
     OtpBadFormat = "otpBadFormat",
@@ -86,6 +87,7 @@ export const terminalPromptsDict = {
     [TerminalPromptKeys.OtpCorrectResetPassword]:
         "OTP is correct, please enter your new password: ",
     [TerminalPromptKeys.PasswordResetSuccess]: "Password reset successfully, please login",
+    [TerminalPromptKeys.EmptyUsername]: "Empty username, please try again: ",
 };
 
 export const errorMessagesDict: Record<number, string> = {
