@@ -30,7 +30,7 @@ export const useCartStore = defineStore("cart", () => {
             data: Product[];
         }>("/api/products");
 
-        products.value = dataProducts.value?.data as Product[];
+        products.value = dataProducts;
     };
 
     const fetchCart = async () => {
@@ -40,7 +40,7 @@ export const useCartStore = defineStore("cart", () => {
             data: Cart;
         }>("/api/cart");
 
-        activeCart.value = dataCart.value?.data;
+        activeCart.value = dataCart;
     };
 
     const createCart = async () => {
@@ -51,7 +51,7 @@ export const useCartStore = defineStore("cart", () => {
         });
 
         temporaryCartItems.value = [];
-        activeCart.value = dataCart.value?.data;
+        activeCart.value = dataCart;
     };
 
     const addProductToCart = async (
@@ -74,7 +74,7 @@ export const useCartStore = defineStore("cart", () => {
             },
         });
 
-        activeCart.value = dataCart.value?.data;
+        activeCart.value = dataCart;
     };
 
     const removeItemFromCart = async (cartItem: CartItem) => {
@@ -111,8 +111,8 @@ export const useCartStore = defineStore("cart", () => {
 
         isCartUrlFetching.value = false;
 
-        if (response.data.value?.checkout_url) {
-            window.location.href = response.data.value.checkout_url;
+        if (response.checkout_url) {
+            window.location.href = response.checkout_url;
         }
     };
 
