@@ -32,7 +32,13 @@
             align-items: center;
             justify-content: flex-start;
             padding: 1rem;
-            cursor: text
+            cursor: text;
+            input{
+                width: 100%;
+                &:focus-visible{
+                    outline: none;
+                }
+            }
         }
     }
     .b{

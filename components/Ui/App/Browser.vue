@@ -14,6 +14,7 @@
                         type="text"
                         placeholder="Search"
                         name="Search"
+                        @keyup.enter="handleEnterKeyEnter"
                     />
                 </div>
             </div>
@@ -23,8 +24,16 @@
 
 <script lang="ts" setup>
 import { DeskType, type AppModalMeta } from "~/types/deskTypes";
-
+import { useModalStore } from "~/store/modalStore";
+const modalStore = useModalStore();
 defineProps<{
     modal: AppModalMeta;
 }>();
+const inputValue = ref("");
+const handleEnterKeyEnter = (): void => {
+    if (inputValue.value === "spk_supply") {
+        modalStore.toggleModal(DeskType.Shop);
+        setTimeout(() => modalStore.toggleModal(DeskType.SpkBrowser), 100);
+    }
+};
 </script>
