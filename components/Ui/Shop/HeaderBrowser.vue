@@ -42,6 +42,10 @@
 import { useModalStore } from "~/store/modalStore";
 import { DeskType } from "~/types/deskTypes";
 
+defineProps<{
+    modalParent: DeskType;
+}>();
+
 const modalStore = useModalStore();
 
 const isShopModalOpened = computed<boolean>(() =>

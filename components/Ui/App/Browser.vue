@@ -1,5 +1,5 @@
 <template>
-    <UiShopHeaderBrowser />
+    <UiShopHeaderBrowser :modalParent="DeskType.SpkBrowser" />
     <div class="browser-w">
         <div class="logo">
             <img src="/img/browser-img.png" alt="browser Logo" />
@@ -22,7 +22,7 @@
 </template>
 
 <script lang="ts" setup>
-import type { AppModalMeta } from "~/types/deskTypes";
+import { DeskType, type AppModalMeta } from "~/types/deskTypes";
 
 defineProps<{
     modal: AppModalMeta;

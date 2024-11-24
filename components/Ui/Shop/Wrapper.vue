@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { useIsProductVariantType } from "~/composables/utils/useIsProductVariantType";
 import { useCartStore } from "~/store/cartStore";
+import { DeskType } from "~/types/deskTypes";
 
 const store = useCartStore();
 
@@ -26,7 +27,7 @@ const isCheckoutCtaDisabled = computed<boolean>(() => {
 
 <template>
     <div class="shop-w">
-        <UiShopHeaderBrowser />
+        <UiShopHeaderBrowser :modalParent="DeskType.Shop" />
         <p>SPK SUPPLY</p>
         <div class="s-w">
             <UiShopProductsWrapper />
