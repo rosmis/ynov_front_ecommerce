@@ -37,7 +37,6 @@ const credits = [
     {
         name: "n҉҉ö́c̈́l̈́uuuë́҉̈́",
         role: "concepteur - UX/UI designer",
-        avatar: "/img/noclue-avatar.jpg",
         altText: "n҉҉ö́c̈́l̈́u̶̶̶̶̶̶ë́҉̈́'s avatar",
         instagramUrl: "https://www.instagram.com/nocluuue/",
         instagramHandle: "nocluue",
@@ -47,7 +46,6 @@ const credits = [
     {
         name: "Simulacres",
         role: "Front end développeur",
-        avatar: "/img/simulacres-avatar.jpg",
         altText: "simulacres avatar",
         instagramUrl: "https://www.instagram.com/remi.clauss/",
         instagramHandle: "remi.clauss",
@@ -57,7 +55,6 @@ const credits = [
     {
         name: "Rosmis",
         role: "Full stack développeur",
-        avatar: "/img/rosmis_avatar.png",
         altText: "rosmis avatar",
         instagramUrl: "https://www.instagram.com/rosmis/",
         instagramHandle: "rosmis",
@@ -67,7 +64,6 @@ const credits = [
     {
         name: "okdeadend",
         role: "graphic designer",
-        avatar: "/img/okdeadend-avatar.jpg",
         altText: "okdeadend avatar",
         instagramUrl: "https://www.instagram.com/okdeadend/",
         instagramHandle: "okdeadend",
@@ -77,7 +73,6 @@ const credits = [
     {
         name: "nomorecihan",
         role: "motion designer - 3D artist",
-        avatar: "/img/nomorecihan-avatar.jpg",
         altText: "nomorecihan avatar",
         instagramUrl: "https://www.instagram.com/nomorecihan/",
         instagramHandle: "nomorecihan",

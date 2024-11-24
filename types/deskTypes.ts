@@ -45,7 +45,7 @@ export enum DeskType {
     Irko = "irko",
     Amne = "amne",
     Femtogo = "femtogo",
-    Snorunt = "snorunt",
+    Stalgamin = "stalgamin",
 }
 
 export const appModalMapTypes = new Map<DeskType, AppModal>([
@@ -102,7 +102,7 @@ export const appModalMapTypes = new Map<DeskType, AppModal>([
         {
             type: DeskType.Irko,
             label: "Irko",
-            icon: "/img/utility_pp_irko.png",
+            icon: "/img/player-img.png",
         },
     ],
     [
@@ -110,7 +110,7 @@ export const appModalMapTypes = new Map<DeskType, AppModal>([
         {
             type: DeskType.Amne,
             label: "Amne",
-            icon: "/img/utility_pp_amne.png",
+            icon: "/img/player-img.png",
         },
     ],
     [
@@ -118,15 +118,15 @@ export const appModalMapTypes = new Map<DeskType, AppModal>([
         {
             type: DeskType.Femtogo,
             label: "Femtogo",
-            icon: "/img/utility_pp_femtogo.png",
+            icon: "/img/player-img.png",
         },
     ],
     [
-        DeskType.Snorunt,
+        DeskType.Stalgamin,
         {
-            type: DeskType.Snorunt,
-            label: "Snorunt",
-            icon: "/img/utility_pp_snorunt.png",
+            type: DeskType.Stalgamin,
+            label: "stalgamin",
+            icon: "/img/player-img.png",
         },
     ],
 ]);
