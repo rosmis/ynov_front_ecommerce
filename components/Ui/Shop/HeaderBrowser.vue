@@ -2,8 +2,8 @@
     <div class="header-browser">
         <div class="t">
             <div class="action">
-                <img src="/img/arrow-left-line.svg" alt="">
-                <img src="/img/arrow-right-line.svg" alt="">
+                <img src="/img/arrow-left-line.svg">
+                <img src="/img/arrow-right-line.svg">
                 <img src="/img/replay.svg" alt="">
             </div>
             <div class="searchBar">
@@ -26,4 +26,8 @@
         </div>
     </div>
 </template>
-<script lang="ts" setup></script>
+<script lang="ts" setup>
+// import { useModalStore } from "~/store/modalStore";
+// import { DeskType } from "~/types/deskTypes";
+// const modalStore = useModalStore();
+</script>
