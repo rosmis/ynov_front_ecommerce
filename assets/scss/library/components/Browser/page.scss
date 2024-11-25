@@ -1,0 +1,45 @@
+.spk-browser{
+    .browser-w{
+        @extend %center;
+        flex-direction: column;
+        .logo{
+            @extend %center;
+            flex-direction: column;
+            img:first-child{
+                width: 10rem;
+                height: 10rem;
+                margin-bottom: 1rem;
+            }
+            img:last-child{
+                width: 16.5rem;
+            }
+            margin-bottom: 2.5rem;
+        }
+        .input-search{
+            position: relative;
+            height: 3rem;
+            width: 32rem;
+            #input-w{
+                display: flex;
+                height: 100%; 
+                border: 0.2rem solid $red-spk-500;
+                img{
+                    padding: 0.4rem 1rem;
+                }
+                input{
+                    color: $black;
+                    font-size: 1.6rem;
+                    height: 100%;
+                    width: 100%;
+                    padding: .9rem .4rem;
+                    background-color: $black;
+                    color: $white;
+                    &:focus-visible{
+                        outline: none;
+                    }
+                }
+            }
+        }
+        
+    }
+}

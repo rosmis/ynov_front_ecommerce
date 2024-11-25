@@ -76,7 +76,7 @@
         border: 0.1rem solid $red-spk-700;
         width: calc(100% - 1rem);
         height: calc(100% - 3.3rem);
-        overflow: scroll;
+        overflow: auto;
         background-color: $black;
         min-width: 40rem;
         .iframe{
@@ -92,7 +92,7 @@
             }
         }
     }
-    
+
     &.product-item {
         height: 75vh;
         width: 65rem;
@@ -103,12 +103,17 @@
         height: 75vh;
     }
     &.player {
-        width: 145rem;
-        height: 90rem;
+        width: 100rem;
+        height: 70rem;
     }
-    &.irko, &.amne,&.femtogo,&.snorunt {
+    &.spk-browser {
+        width: 97rem;
+        height: 63rem;
+    }
+    &.irko, &.amne,&.femtogo,&.stalgamin {
         .w{
             overflow-y: hidden;
+            background-color: $red-spk-800;
         }
     }
 

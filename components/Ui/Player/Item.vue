@@ -3,9 +3,6 @@
         <div>
             <p>{{ artist.name }}</p>
         </div>
-        <picture>
-            <img :src="artist.avatar" :alt="artist.altText" />
-        </picture>
     </div>
 </template>
 
@@ -17,8 +14,6 @@ const modalStore = useModalStore();
 
 export interface Artist {
     name: DeskType;
-    avatar: string;
-    altText: string;
 }
 
 defineProps<{

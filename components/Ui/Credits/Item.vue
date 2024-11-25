@@ -1,8 +1,5 @@
 <template>
     <li>
-        <picture>
-            <img :src="credit.avatar" :alt="credit.altText" />
-        </picture>
         <div>
             <p>{{ credit.name }}</p>
             <p>{{ credit.role }}</p>
@@ -40,7 +37,6 @@
 interface Credit {
     name: string;
     role: string;
-    avatar: string;
     altText: string;
     instagramUrl: string;
     instagramHandle: string;
