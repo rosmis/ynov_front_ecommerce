@@ -91,6 +91,10 @@ export const useModalStore = defineStore("modal", () => {
         selectedModal.zIndex = modalsState.value.size * 10;
     };
 
+    const isModalOpened = (type: DeskType): boolean => {
+        return modalsState.value.has(type);
+    };
+
     /**
      * Handle closing modal
      * NB: small edge case when product item modal opens once, an item is added to cart,
@@ -127,5 +131,6 @@ export const useModalStore = defineStore("modal", () => {
         setModalZIndex,
         handleCloseModal,
         setInitialModalBoundingRect,
+        isModalOpened,
     };
 });
