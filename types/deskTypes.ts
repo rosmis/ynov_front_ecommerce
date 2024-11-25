@@ -136,10 +136,18 @@ const setIconInitialPosition = (): Position => ({
     y: 0,
 });
 
+export enum DeskIconLabel {
+    SpkConsole = "spk_console",
+    SpkPlayer = "spk_player",
+    SpkBrowser = "spk_browser",
+    SpkSupply = "spk_supply",
+    Credits = "©redits",
+}
+
 export const deskIcons: DeskIcon[] = [
     {
         id: DeskType.Terminal,
-        label: "spk_console",
+        label: DeskIconLabel.SpkConsole,
         src: "/img/terminal-img.png",
         alt: "Terminal Icon",
         isFocused: false,
@@ -148,7 +156,7 @@ export const deskIcons: DeskIcon[] = [
     },
     {
         id: DeskType.Player,
-        label: "spk_player",
+        label: DeskIconLabel.SpkPlayer,
         src: "/img/player-img.png",
         alt: "Player Icon",
         isFocused: false,
@@ -157,7 +165,7 @@ export const deskIcons: DeskIcon[] = [
     },
     {
         id: DeskType.SpkBrowser,
-        label: "spk_browser",
+        label: DeskIconLabel.SpkBrowser,
         src: "/img/browser-img.png",
         alt: "browser Icon",
         isFocused: false,
@@ -166,7 +174,7 @@ export const deskIcons: DeskIcon[] = [
     },
     {
         id: DeskType.Shop,
-        label: "spk_supply",
+        label: DeskIconLabel.SpkSupply,
         src: "/img/shop-img.png",
         alt: "browser Icon",
         isFocused: false,
@@ -175,7 +183,7 @@ export const deskIcons: DeskIcon[] = [
     },
     {
         id: DeskType.Credits,
-        label: "©redits",
+        label: DeskIconLabel.Credits,
         src: "/img/credits-img.png",
         alt: "credits Icon",
         isFocused: false,

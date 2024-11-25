@@ -1,17 +1,14 @@
 <script lang="ts" setup>
-import { useNotification } from "~/composables/utils/useNotification";
 import { useCartStore } from "~/store/cartStore";
 import { useModalStore } from "~/store/modalStore";
 import type { ProductVariant } from "~/types/cartTypes";
-import { DeskType, type AppModalMeta } from "~/types/deskTypes";
-import { NotificationType } from "~/types/notificationType";
+import { type AppModalMeta } from "~/types/deskTypes";
 
 const props = defineProps<{
     modalMeta: AppModalMeta;
 }>();
 
 const store = useCartStore();
-const modalStore = useModalStore();
 
 const selectedVariantId = ref<number | undefined>(
     props.modalMeta.productVariantId
@@ -35,13 +32,6 @@ const setProductItem = (variantId: number, quantity: number) => {
         variantId,
         store.selectedProduct.images[0]
     );
-    modalStore.toggleModal(DeskType.ProductItem);
-
-    useNotification({
-        message: `${store.selectedProduct.title} added to cart`,
-        type: NotificationType.Success,
-        image: store.selectedProduct.images[0].url,
-    });
 };
 </script>
 

@@ -5,7 +5,7 @@ export function useApi<T>(
     const config = useRuntimeConfig();
     const xsrfToken = useCookie("XSRF-TOKEN");
 
-    return useFetch<T>(url, {
+    return $fetch<T>(url, {
         baseURL: config.public.apiBase,
         credentials: "include",
         headers: {
