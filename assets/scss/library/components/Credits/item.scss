@@ -15,7 +15,7 @@
             text-align: center;
             p:nth-child(1){
                 @extend %DESC-26;
-                margin: 0.2rem 0rem;
+                margin: 3.2rem 0rem;
             }
             p:nth-child(2){
                 @extend %DESC-16;
@@ -23,9 +23,14 @@
         }
         ul{
             li{
-                margin: 1.5rem 0;
+                // margin: 1.5rem 0;
                 display: flex;
                 align-items: center;
+                padding: 2.4rem 0;
+                border-bottom: 0.1rem solid $white;
+                &:last-child{
+                    border-bottom: none;
+                }
                 &>div{
                     margin-left: 3rem;
                     &>p:nth-child(1){
