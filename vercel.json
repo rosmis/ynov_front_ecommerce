@@ -1,8 +1,0 @@
-{
-    "github": {
-        "enabled": true,
-        "autoJobCancelation": true,
-        "silent": false,
-        "productionBranch": "main"
-    }
-}
