@@ -14,3 +14,12 @@ export interface Notification {
     message: string;
     image?: string;
 }
+
+export interface ApiError {
+    _data: {
+        message: string;
+        errors: {
+            [key: string]: string[];
+        };
+    };
+}
