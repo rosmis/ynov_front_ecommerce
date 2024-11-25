@@ -26,8 +26,9 @@ const isCheckoutCtaDisabled = computed<boolean>(() => {
 </script>
 
 <template>
+    <UiShopHeaderBrowser :modalParent="DeskType.Shop" />
+
     <div class="shop-w">
-        <UiShopHeaderBrowser :modalParent="DeskType.Shop" />
         <p>SPK SUPPLY</p>
         <div class="s-w">
             <UiShopProductsWrapper />
