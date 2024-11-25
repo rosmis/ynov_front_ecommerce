@@ -3,7 +3,7 @@ name: Deploy to Cloudflare Pages
 on:
   push:
     branches:
-      - feature/cloudflare-pages  # Adjust this to match your primary branch
+      - feature/cloudflare-pages
 
 jobs:
   deploy:
@@ -17,7 +17,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v3
         with:
-          node-version: 20
+          node-version: 28
 
       - name: Install Dependencies
         run: npm install
@@ -28,10 +28,8 @@ jobs:
       - name: Upload to Cloudflare Pages
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_PROJECT_NAME: ${{ secrets.CLOUDFLARE_PROJECT_NAME }}
         run: |
           npx wrangler pages publish .output/public \
             --project-name $CLOUDFLARE_PROJECT_NAME \
-            --branch feature/cloudflare-pages \
-            --account-id $CLOUDFLARE_ACCOUNT_ID
+            --branch feature/cloudflare-pages
