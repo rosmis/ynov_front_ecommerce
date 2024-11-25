@@ -25,8 +25,9 @@ const isCheckoutCtaDisabled = computed<boolean>(() => {
 </script>
 
 <template>
+    <UiShopHeaderBrowser />
     <div class="shop-w">
-        <UiShopHeaderBrowser />
+       
         <p>SPK SUPPLY</p>
         <div class="s-w">
             <UiShopProductsWrapper />
