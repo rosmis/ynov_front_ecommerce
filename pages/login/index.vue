@@ -1,7 +1,8 @@
 <template>
     <div class="login__page">
         <div class="background-img">
-            <img src="/img/wallpaper-login.jpg" alt="" />
+            <!-- <img src="/img/wallpaper-login.jpg" alt="" /> -->
+             <p>Test Cloudflare pages</p>
         </div>
         <form class="form">
             <UiFormsInput
