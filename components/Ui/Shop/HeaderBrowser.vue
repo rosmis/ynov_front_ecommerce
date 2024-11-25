@@ -75,24 +75,25 @@ const userInput = ref<string>(
 );
 
 const handleEnterKey = (): void => {
-    if (userInput.value === BrowserUrl.Shop) {
-        if (isShopModalOpened.value) {
-            return refresh();
-        }
+    switch (userInput.value) {
+        case BrowserUrl.Shop:
+            if (isShopModalOpened.value) {
+                return refresh();
+            }
 
-        return toggleBrowserShopModal();
-    } else if (userInput.value === BrowserUrl.Browser) {
-        if (isBrowserModalOpened.value) {
-            return refresh();
-        }
+            return toggleBrowserShopModal();
+        case BrowserUrl.Browser:
+            if (isBrowserModalOpened.value) {
+                return refresh();
+            }
 
-        return toggleBrowserShopModal();
+            return toggleBrowserShopModal();
+        default:
+            useNotification({
+                type: NotificationType.Error,
+                message: "Input value does not match the target URL",
+            });
     }
-
-    useNotification({
-        type: NotificationType.Error,
-        message: "Input value does not match the target URL",
-    });
 };
 
 const refresh = (): void => {
