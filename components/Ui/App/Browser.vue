@@ -24,20 +24,42 @@
 </template>
 
 <script lang="ts" setup>
-import { DeskType, type AppModalMeta } from "~/types/deskTypes";
+import { DeskIconLabel, DeskType, type AppModalMeta } from "~/types/deskTypes";
 import { useModalStore } from "~/store/modalStore";
+import { useDeskStore } from "~/store/deskStore";
+import { useNotification } from "~/composables/utils/useNotification";
+import { NotificationType } from "~/types/notificationType";
 
 defineProps<{
     modal: AppModalMeta;
 }>();
 
 const modalStore = useModalStore();
+const deskStore = useDeskStore();
 const inputValue = ref<string>("");
 
 const handleEnterKeyEnter = (): void => {
-    if (inputValue.value !== "spk_supply") return;
+    const toggleSelectedModal = (modal: DeskType): void => {
+        modalStore.toggleModal(modal);
+        setTimeout(() => modalStore.toggleModal(DeskType.SpkBrowser), 150);
+    };
 
-    modalStore.toggleModal(DeskType.Shop);
-    setTimeout(() => modalStore.toggleModal(DeskType.SpkBrowser), 100);
+    switch (inputValue.value) {
+        case DeskIconLabel.SpkSupply:
+            toggleSelectedModal(DeskType.Shop);
+            break;
+        case DeskIconLabel.SpkConsole:
+            toggleSelectedModal(DeskType.Terminal);
+            break;
+        case DeskIconLabel.SpkPlayer:
+            toggleSelectedModal(DeskType.Player);
+            break;
+        default:
+            useNotification({
+                type: NotificationType.Error,
+                message: "Invalid command",
+            });
+            break;
+    }
 };
 </script>
