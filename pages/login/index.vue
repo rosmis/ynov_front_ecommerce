@@ -2,7 +2,7 @@
     <div class="login__page">
         <div class="background-img">
             <!-- <img src="/img/wallpaper-login.jpg" alt="" /> -->
-             <p>Test Cloudflare pages</p>
+             <p>Test Cloudflare pages 3</p>
         </div>
         <form class="form">
             <UiFormsInput
