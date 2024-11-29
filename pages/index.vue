@@ -8,10 +8,10 @@
 
         <TransitionGroup name="modal_transition">
             <UiOsModal
-                v-for="activeModal in modalStore.modalsState.entries()"
+                v-for="(activeModal, index) in modalStore.modalsState.entries()"
                 :modelValue="activeModal[1]"
                 :type="activeModal[0]"
-                :key="`modal-${activeModal[1].meta.type}`"
+                :key="`modal-${index}`"
             >
                 <component
                     :is="useResolveComponent(activeModal[0])"

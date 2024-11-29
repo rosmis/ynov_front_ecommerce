@@ -23,7 +23,7 @@
                 </div>
                 <div
                     class="mini-icon"
-                    @click.stop="modalStore.handleCloseModal(modal.meta.type)"
+                    @click.stop="modalStore.handleCloseModal(type)"
                 >
                     <img src="/img/caption-close.svg" alt="" />
                 </div>
@@ -62,8 +62,6 @@ const initialModalBoundingRect = ref<ModalBoundingRect>();
 onMounted(() => {
     if (!modalRef.value) return;
 
-    console.log("mounted modal");
-
     // set modal bounding rect
     modal.value.boundingRect = modalStore.setInitialModalBoundingRect(
         modalRef.value
@@ -77,11 +75,13 @@ watch(
     () => {
         if (!modalRef.value || !initialModalBoundingRect.value) return;
 
-        // TODO fix this shit
+        const newBoundingRect = modalStore.setInitialModalBoundingRect(
+            modalRef.value
+        );
 
         modal.value.boundingRect = {
-            height: 500,
-            width: 500,
+            height: newBoundingRect.height,
+            width: newBoundingRect.width,
             top: initialModalBoundingRect.value.top,
             left: initialModalBoundingRect.value.left,
             opacity: 1,
