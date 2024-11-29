@@ -39,13 +39,20 @@ export enum DeskType {
     Terminal = "terminal",
     Player = "player",
     SpkBrowser = "spk-browser",
-    Shop = "shop",
     ProductItem = "product-item",
     Credits = "credits",
     Irko = "irko",
     Amne = "amne",
     Femtogo = "femtogo",
     Stalgamin = "stalgamin",
+
+    // Readonly purposes to dissociate browser content type
+    Shop = "shop",
+}
+
+export enum BrowserContentType {
+    SpkBrowser = DeskType.SpkBrowser,
+    Shop = DeskType.Shop,
 }
 
 export const appModalMapTypes = new Map<DeskType, AppModal>([

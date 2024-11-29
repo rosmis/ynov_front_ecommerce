@@ -56,11 +56,30 @@ const modalRef = useTemplateRef<HTMLDivElement | null>("modalRef");
 onMounted(() => {
     if (!modalRef.value) return;
 
+    console.log("modalRefMounted", modalRef.value);
+
     // set modal bounding rect
     modal.value.boundingRect = modalStore.setInitialModalBoundingRect(
         modalRef.value
     );
 });
+
+watch(
+    () => modal.value.meta.type,
+    () => {
+        if (!modalRef.value) return;
+
+        // TODO fix this shit
+
+        modal.value.boundingRect = {
+            height: 500,
+            width: 500,
+            top: 100,
+            left: 100,
+            opacity: 1,
+        };
+    }
+);
 
 watch(
     () => modal.value.isMinimized,

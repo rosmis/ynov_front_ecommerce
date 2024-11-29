@@ -103,6 +103,6 @@ const refresh = (): void => {
 
 const toggleBrowserShopModal = (): void => {
     modalStore.toggleModal(DeskType.Shop);
-    setTimeout(() => modalStore.toggleModal(DeskType.SpkBrowser), 150);
+    // setTimeout(() => modalStore.toggleModal(DeskType.SpkBrowser), 150);
 };
 </script>

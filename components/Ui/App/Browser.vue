@@ -1,13 +1,25 @@
 <template>
     <UiShopHeaderBrowser :modalParent="DeskType.SpkBrowser" />
 
-    <UiBrowserWrapper />
+    <Component :is="componentIs" />
 </template>
 
 <script lang="ts" setup>
 import { DeskType, type AppModalMeta } from "~/types/deskTypes";
 
-defineProps<{
+const props = defineProps<{
     modal: AppModalMeta;
 }>();
+
+const resolveAsyncComponent = (type: DeskType) =>
+    defineAsyncComponent(() => import(`@/components/Ui/${type}/Wrapper.vue`));
+
+const componentIs = shallowRef(resolveAsyncComponent(props.modal.type));
+
+watch(
+    () => props.modal.type,
+    () => {
+        componentIs.value = resolveAsyncComponent(props.modal.type);
+    }
+);
 </script>
