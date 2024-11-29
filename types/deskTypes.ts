@@ -84,7 +84,7 @@ export const appModalMapTypes = new Map<DeskType, AppModal>([
         DeskType.Shop,
         {
             type: DeskType.Shop,
-            label: "SPK Shop",
+            label: "SPK Supply",
             icon: "/img/shop-img.png",
         },
     ],
