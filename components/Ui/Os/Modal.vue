@@ -56,8 +56,6 @@ const modalRef = useTemplateRef<HTMLDivElement | null>("modalRef");
 onMounted(() => {
     if (!modalRef.value) return;
 
-    console.log("modalRefMounted", modalRef.value);
-
     // set modal bounding rect
     modal.value.boundingRect = modalStore.setInitialModalBoundingRect(
         modalRef.value
