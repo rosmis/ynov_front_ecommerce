@@ -182,6 +182,8 @@ const updateModalPosition = (e: MouseEvent) => {
 };
 
 const resetMouseEvents = () => {
+    initialModalBoundingRect.value = modal.value.boundingRect;
+
     document.onmouseup = null;
     document.onmousemove = null;
 };
