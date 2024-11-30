@@ -7,7 +7,7 @@
             <UiFormsInput
                 v-model="credentials.email"
                 label="email"
-                placeholder="login"
+                placeholder="email"
                 type="email"
                 @keydown.enter="signUser"
             />
