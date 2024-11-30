@@ -1,6 +1,6 @@
 import {
     appModalMapTypes,
-    BrowserContentType,
+    BrowserContentTypes,
     DeskType,
     type AppModalMeta,
 } from "~/types/deskTypes";
@@ -57,7 +57,7 @@ export const useModalStore = defineStore("modal", () => {
     const toggleModal = (type: DeskType, modalMeta?: AppModalMeta): void => {
         const selectedModalState = modalsState.value.get(type);
 
-        if (selectedModalState) {
+        if (selectedModalState && !modalMeta?.stayInBrowserContext) {
             modalsState.value.delete(type);
             return;
         }
@@ -75,7 +75,7 @@ export const useModalStore = defineStore("modal", () => {
         modalMeta?: AppModalMeta
     ): void => {
         const computedType = (): DeskType => {
-            if (Object.values(BrowserContentType).includes(type as any)) {
+            if (Object.values(BrowserContentTypes).includes(type)) {
                 return DeskType.SpkBrowser;
             }
 

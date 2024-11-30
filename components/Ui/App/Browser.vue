@@ -1,5 +1,5 @@
 <template>
-    <UiShopHeaderBrowser :modalParent="DeskType.SpkBrowser" />
+    <UiShopHeaderBrowser />
 
     <Component :is="componentIs" />
 </template>
@@ -18,8 +18,6 @@ const componentIs = shallowRef(resolveAsyncComponent(props.modal.type));
 
 watch(
     () => props.modal.type,
-    () => {
-        componentIs.value = resolveAsyncComponent(props.modal.type);
-    }
+    () => (componentIs.value = resolveAsyncComponent(props.modal.type))
 );
 </script>
