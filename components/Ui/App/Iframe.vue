@@ -20,7 +20,6 @@ const iframeUrlsDict: Partial<Record<DeskTypeType, string>> = {
         "https://open.spotify.com/embed/artist/0YsYu70SjjExKUAsMZ9yAO?utm_source=generator",
     [DeskType.Femtogo]:
         "https://open.spotify.com/embed/artist/0VphuTgDCzWuJ9Cs3kkqVL?utm_source=generator",
-    [DeskType.Giacoshi]:
-        "",
+    [DeskType.Giacoshi]: "",
 };
 </script>

@@ -45,7 +45,7 @@ export enum DeskType {
     Irko = "irko",
     Amne = "amne",
     Femtogo = "femtogo",
-    Giacoshi = "Giacoshi",
+    Giacoshi = "giacoshi",
 }
 
 export const appModalMapTypes = new Map<DeskType, AppModal>([
@@ -125,7 +125,7 @@ export const appModalMapTypes = new Map<DeskType, AppModal>([
         DeskType.Giacoshi,
         {
             type: DeskType.Giacoshi,
-            label: "Giacoshi",
+            label: "giacoshi",
             icon: "/img/player-img.png",
         },
     ],
