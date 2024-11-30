@@ -10,6 +10,10 @@
                 @extend %HEAD-34;
                 margin: 0 2rem;
             }
+            img{
+                width: 5rem;
+                height: 5rem;
+            }
         }
         &>div>div.d{
             text-align: center;

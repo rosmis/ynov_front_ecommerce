@@ -8,7 +8,7 @@
             />
         </ul>
 
-        <img src="/img/spk_logo.svg" alt="spk Logo" />
+        <img src="/img/spk_logo.png" alt="spk Logo" />
     </div>
 </template>
 
@@ -27,7 +27,7 @@ const artists: Artist[] = [
         name: DeskType.Amne,
     },
     {
-        name: DeskType.Stalgamin,
+        name: DeskType.Giacoshi,
     },
 ];
 </script>

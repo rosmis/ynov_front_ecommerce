@@ -2,7 +2,7 @@
     <div class="os-bottom">
         <div class="menu" ref="start" :class="{ focused: startMenuIsActive }">
             <div class="icon">
-                <img src="/img/spk_logo.svg" alt="" />
+                <img src="/img/spk_logo.png" alt="" />
             </div>
             <p>Start</p>
         </div>

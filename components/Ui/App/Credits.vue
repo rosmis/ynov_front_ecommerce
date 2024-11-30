@@ -1,9 +1,7 @@
 <template>
     <div>
         <div>
-            <img src="/img/spk_logo.svg" alt="spk Logo" />
             <p>CREDITS</p>
-            <img src="/img/spk_logo.svg" alt="spk Logo" />
         </div>
         <ul>
             <CreditItem
@@ -18,10 +16,6 @@
                 2024 original Scarpackage concept. This website is 100%
                 handcrafted and belongs to all Scarpackage’s conception team. No
                 CMS were harmed during the building process.<br /><br />
-                Any copy of this concept, reproduction or attempt to steal our
-                flow will be singled out and mocked on social networks
-                shamelessly. Find your own path, creativity and your own
-                inspirations.<br /><br />
                 If you to want your unique website project, our DM are still
                 open. <br /><br />
                 n҉҉ö́c̈́l̈́u̶̶̶̶̶̶ë́҉̈́
@@ -78,6 +72,15 @@ const credits = [
         instagramHandle: "nomorecihan",
         twitterUrl: "https://x.com/nomorecihan",
         twitterHandle: "nomorecihan",
+    },
+    {
+        name: "charles bedel",
+        role: "graphic designer",
+        altText: "nomorecihan avatar",
+        instagramUrl: "https://www.instagram.com/charles.bedel/",
+        instagramHandle: "charles.bedel",
+        twitterUrl: "",
+        twitterHandle: "",
     },
 ];
 </script>

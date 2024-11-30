@@ -45,7 +45,7 @@ export enum DeskType {
     Irko = "irko",
     Amne = "amne",
     Femtogo = "femtogo",
-    Stalgamin = "stalgamin",
+    Giacoshi = "giacoshi",
 }
 
 export const appModalMapTypes = new Map<DeskType, AppModal>([
@@ -69,7 +69,7 @@ export const appModalMapTypes = new Map<DeskType, AppModal>([
         DeskType.SpkBrowser,
         {
             type: DeskType.SpkBrowser,
-            label: "SPK Browser",
+            label: "SPK Network",
             icon: "/img/browser-img.png",
         },
     ],
@@ -122,10 +122,10 @@ export const appModalMapTypes = new Map<DeskType, AppModal>([
         },
     ],
     [
-        DeskType.Stalgamin,
+        DeskType.Giacoshi,
         {
-            type: DeskType.Stalgamin,
-            label: "stalgamin",
+            type: DeskType.Giacoshi,
+            label: "giacoshi",
             icon: "/img/player-img.png",
         },
     ],
@@ -139,7 +139,7 @@ const setIconInitialPosition = (): Position => ({
 export enum DeskIconLabel {
     SpkConsole = "spk_console",
     SpkPlayer = "spk_player",
-    SpkBrowser = "spk_browser",
+    SpkBrowser = "spk_network",
     SpkSupply = "spk_supply",
     Credits = "©redits",
 }

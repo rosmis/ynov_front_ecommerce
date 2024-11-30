@@ -4,7 +4,7 @@
     <div class="browser-w">
         <div class="logo">
             <img src="/img/browser-img.png" alt="browser Logo" />
-            <img src="/img/SearchPK.svg" alt="Search Logo" />
+            <img src="/img/ScarpackageNetworkLogo.png" alt="Search Logo" />
         </div>
 
         <div class="input-search">
