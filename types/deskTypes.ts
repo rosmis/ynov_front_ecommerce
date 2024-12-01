@@ -48,7 +48,7 @@ export enum DeskType {
     Giacoshi = "giacoshi",
 
     // Readonly purposes to dissociate browser content type
-    Shop = "shop",
+    Shop = "Shop",
 }
 
 type BrowserContentTypeKeys = "SpkBrowser" | "Shop";
