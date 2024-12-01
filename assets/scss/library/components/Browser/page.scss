@@ -2,6 +2,7 @@
     .browser-w{
         @extend %center;
         flex-direction: column;
+        height: calc(100% - 35rem);
         .logo{
             @extend %center;
             flex-direction: column;
