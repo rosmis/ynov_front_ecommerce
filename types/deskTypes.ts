@@ -24,6 +24,7 @@ export interface AppModalMeta extends AppModal {
     productVariantId?: number;
     selectedQuantity?: number;
     minimizeLeftPosition?: number;
+    stayInBrowserContext?: boolean;
 }
 
 export interface User {
@@ -39,14 +40,36 @@ export enum DeskType {
     Terminal = "terminal",
     Player = "player",
     SpkBrowser = "spk-browser",
-    Shop = "shop",
     ProductItem = "product-item",
     Credits = "credits",
     Irko = "irko",
     Amne = "amne",
     Femtogo = "femtogo",
     Giacoshi = "giacoshi",
+
+    // Readonly purposes to dissociate browser content type
+    Shop = "shop",
 }
+
+type BrowserContentTypeKeys = "SpkBrowser" | "Shop";
+
+type BrowserContentType = {
+    [K in BrowserContentTypeKeys]: DeskType;
+};
+
+type BrowserUrlType = {
+    [K in DeskType]: string;
+};
+
+export const BrowserContentTypes = {
+    SpkBrowser: DeskType.SpkBrowser,
+    Shop: DeskType.Shop,
+} as BrowserContentType;
+
+export const BrowserUrls = {
+    [DeskType.Shop]: "www.searchpk.com/spk_supply",
+    [DeskType.SpkBrowser]: "www.searchpk.com",
+} as BrowserUrlType;
 
 export const appModalMapTypes = new Map<DeskType, AppModal>([
     [
@@ -77,7 +100,7 @@ export const appModalMapTypes = new Map<DeskType, AppModal>([
         DeskType.Shop,
         {
             type: DeskType.Shop,
-            label: "SPK Shop",
+            label: "SPK Supply",
             icon: "/img/shop-img.png",
         },
     ],

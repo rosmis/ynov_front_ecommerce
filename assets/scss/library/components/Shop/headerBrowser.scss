@@ -18,6 +18,19 @@
                     cursor: not-allowed;
                 }
             }
+
+            @keyframes rotate {
+                from {
+                  transform: rotate(0deg);
+                }
+                to {
+                  transform: rotate(-360deg);
+                }
+              }
+              
+            .rotate {
+                animation: rotate 0.75s ease-in-out;
+            }
         }
         .searchBar{
             @extend %DESC-12;

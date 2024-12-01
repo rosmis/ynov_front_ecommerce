@@ -7,7 +7,7 @@
             zIndex: modal.zIndex,
             ...dynamicBoundingRectModalSize,
         }"
-        @click.stop="modalStore.setModalZIndex(modal.meta.type)"
+        @click.stop="modalStore.setModalZIndex(type)"
     >
         <div class="tab-bar" @mousedown="onMouseDown" @dblclick.stop="resize">
             <div class="icon">
@@ -23,7 +23,7 @@
                 </div>
                 <div
                     class="mini-icon"
-                    @click.stop="modalStore.handleCloseModal(modal.meta.type)"
+                    @click.stop="modalStore.handleCloseModal(type)"
                 >
                     <img src="/img/caption-close.svg" alt="" />
                 </div>
@@ -42,8 +42,13 @@ import { useMinimizeModal } from "~/composables/modal/useMinimizeModal";
 import { useFullScreenModal } from "~/composables/modal/useFullscreenModal";
 import { useOpenModal } from "~/composables/modal/useOpenModal";
 import { useModalStore } from "~/store/modalStore";
-import type { ModalState } from "~/types/modalTypes";
+import type { ModalBoundingRect, ModalState } from "~/types/modalTypes";
 import { useCalculateNewModalPosition } from "~/composables/modal/useCalculateNewModalPosition";
+import type { DeskType } from "~/types/deskTypes";
+
+const props = defineProps<{
+    type: DeskType;
+}>();
 
 const modal = defineModel<ModalState>({
     default: undefined,
@@ -52,6 +57,7 @@ const modal = defineModel<ModalState>({
 const modalStore = useModalStore();
 
 const modalRef = useTemplateRef<HTMLDivElement | null>("modalRef");
+const initialModalBoundingRect = ref<ModalBoundingRect>();
 
 onMounted(() => {
     if (!modalRef.value) return;
@@ -60,7 +66,28 @@ onMounted(() => {
     modal.value.boundingRect = modalStore.setInitialModalBoundingRect(
         modalRef.value
     );
+    initialModalBoundingRect.value = modal.value.boundingRect;
 });
+
+// usecase for browser content shift
+watch(
+    () => modal.value.meta.type,
+    () => {
+        if (!modalRef.value || !initialModalBoundingRect.value) return;
+
+        const newBoundingRect = modalStore.setInitialModalBoundingRect(
+            modalRef.value
+        );
+
+        modal.value.boundingRect = {
+            height: newBoundingRect.height,
+            width: newBoundingRect.width,
+            top: initialModalBoundingRect.value.top,
+            left: initialModalBoundingRect.value.left,
+            opacity: 1,
+        };
+    }
+);
 
 watch(
     () => modal.value.isMinimized,
@@ -68,9 +95,9 @@ watch(
         if (!modalRef.value || modal.value.isMinimized) return;
 
         // trigger z-index update before open modal
-        modalStore.setModalZIndex(modal.value.meta.type);
+        modalStore.setModalZIndex(props.type);
 
-        useOpenModal(modalRef.value, modal.value.meta.type);
+        useOpenModal(modalRef.value, props.type);
     }
 );
 
@@ -90,17 +117,13 @@ const dynamicBoundingRectModalSize = computed(() => {
 const minimize = async () => {
     if (modal.value.isMinimized || !modalRef.value) return;
 
-    useMinimizeModal(modalRef.value, modal.value.meta.type);
+    useMinimizeModal(modalRef.value, props.type);
 };
 
 const resize = async () => {
     if (!modalRef.value) return;
 
-    useFullScreenModal(
-        modalRef.value,
-        modal.value.isFullscreen,
-        modal.value.meta.type
-    );
+    useFullScreenModal(modalRef.value, modal.value.isFullscreen, props.type);
 };
 
 const handleResize = () => {
@@ -126,7 +149,7 @@ const resizeModal = (e: MouseEvent) => {
 const onMouseDown = (e: MouseEvent) => {
     if (!modalRef.value) return;
 
-    modalStore.setModalZIndex(modal.value.meta.type);
+    modalStore.setModalZIndex(props.type);
 
     modal.value.position.pos3 = e.clientX;
     modal.value.position.pos4 = e.clientY;
@@ -159,6 +182,8 @@ const updateModalPosition = (e: MouseEvent) => {
 };
 
 const resetMouseEvents = () => {
+    initialModalBoundingRect.value = modal.value.boundingRect;
+
     document.onmouseup = null;
     document.onmousemove = null;
 };
