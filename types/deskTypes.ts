@@ -1,6 +1,5 @@
 export interface DeskIcon {
     id: DeskType;
-    // id: keyof DeskType;
     label: string;
     src: string;
     alt: string;
@@ -37,8 +36,8 @@ export interface User {
 }
 
 export enum DeskType {
-    Terminal = "terminal",
-    Player = "player",
+    Terminal = "spk_console",
+    Player = "spk_player",
     SpkBrowser = "spk-browser",
     ProductItem = "product-item",
     Credits = "credits",

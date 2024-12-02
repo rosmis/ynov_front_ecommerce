@@ -1,35 +1,31 @@
 <script lang="ts" setup>
 import { useNotification } from "~/composables/utils/useNotification";
+import { useDeskStore } from "~/store/deskStore";
 import { useModalStore } from "~/store/modalStore";
 import { DeskIconLabel, DeskType } from "~/types/deskTypes";
 import { NotificationType } from "~/types/notificationType";
 
 const modalStore = useModalStore();
+const deskStore = useDeskStore();
 const inputValue = ref<string>("");
 
-const handleEnterKeyEnter = (): void => {
-    const toggleSelectedModal = (modal: DeskType): void => {
-        modalStore.toggleModal(modal);
-        setTimeout(() => modalStore.toggleModal(DeskType.SpkBrowser), 150);
-    };
+const browserSearchValuesDict = computed(() => {
+    return deskStore.reactiveDeskIcons.reduce((acc, icon) => {
+        acc[icon.id] = () => modalStore.toggleModal(icon.id);
+        return acc;
+    }, {} as Record<DeskType, () => void>);
+});
 
-    switch (inputValue.value) {
-        case DeskIconLabel.SpkSupply:
-            toggleSelectedModal(DeskType.Shop);
-            break;
-        case DeskIconLabel.SpkConsole:
-            toggleSelectedModal(DeskType.Terminal);
-            break;
-        case DeskIconLabel.SpkPlayer:
-            toggleSelectedModal(DeskType.Player);
-            break;
-        default:
-            useNotification({
-                type: NotificationType.Error,
-                message: "Invalid command",
-            });
-            break;
+const handleSearchKeyEnter = (): void => {
+    const action = browserSearchValuesDict.value[inputValue.value as DeskType];
+    if (action) {
+        return action();
     }
+
+    useNotification({
+        type: NotificationType.Error,
+        message: "Invalid search value",
+    });
 };
 </script>
 
@@ -49,7 +45,7 @@ const handleEnterKeyEnter = (): void => {
                     type="text"
                     placeholder="Search"
                     name="Search"
-                    @keyup.enter="handleEnterKeyEnter"
+                    @keyup.enter="handleSearchKeyEnter"
                 />
             </div>
         </div>

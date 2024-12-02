@@ -102,7 +102,7 @@
         width: 75rem;
         height: 75vh;
     }
-    &.player {
+    &.spk_player {
         width: 100rem;
         height: 70rem;
     }
@@ -121,7 +121,7 @@
         }
     }
 
-    &.terminal {
+    &.spk_console {
         // had to hardcode px instead of rem because of the xterm.js library initialization
         width: 900px;
         height: 565px;
