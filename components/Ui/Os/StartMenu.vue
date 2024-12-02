@@ -45,16 +45,7 @@
                             </picture>
                         </figure>
                     </button>
-                    <button
-                        class="button-secondary"
-                        @click="
-                            logout();
-                            useNotification({
-                                message: 'User successfully logged out',
-                                type: NotificationType.Success,
-                            });
-                        "
-                    >
+                    <button class="button-secondary" @click="logoutUser">
                         <figure>
                             <picture>
                                 <img src="/img/icon-shutdown.svg" />
@@ -91,13 +82,30 @@
 
 <script lang="ts" setup>
 import { useNotification } from "~/composables/utils/useNotification";
-import { useDeskStore } from "~/store/deskStore";
-import { deskIcons } from "~/types/deskTypes";
+import { useModalStore } from "~/store/modalStore";
+import { deskIcons, type User } from "~/types/deskTypes";
 import { NotificationType } from "~/types/notificationType";
-const user = useSanctumUser();
-const { logout } = useSanctumAuth();
-const deskStore = useDeskStore();
 
-const isComputerTabHovered = ref(false);
-const isProgramsTabHovered = ref(false);
+const { logout } = useSanctumAuth();
+const modalStore = useModalStore();
+
+const user = useSanctumUser<User>();
+const isComputerTabHovered = ref<boolean>(false);
+const isProgramsTabHovered = ref<boolean>(false);
+
+const logoutUser = async () => {
+    try {
+        logout();
+        useNotification({
+            message: "User successfully logged out",
+            type: NotificationType.Success,
+        });
+        modalStore.$reset();
+    } catch (error) {
+        useNotification({
+            message: "An error occurred while logging out",
+            type: NotificationType.Error,
+        });
+    }
+};
 </script>

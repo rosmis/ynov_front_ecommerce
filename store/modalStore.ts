@@ -139,6 +139,10 @@ export const useModalStore = defineStore("modal", () => {
         );
     };
 
+    const $reset = (): void => {
+        modalsState.value.clear();
+    };
+
     return {
         modalsState,
         toggleModal,
@@ -146,5 +150,6 @@ export const useModalStore = defineStore("modal", () => {
         handleCloseModal,
         setInitialModalBoundingRect,
         isModalOpened,
+        $reset,
     };
 });

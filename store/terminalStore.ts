@@ -19,9 +19,11 @@ import {
 } from "~/types/terminalTypes";
 import { useNotification } from "~/composables/utils/useNotification";
 import { NotificationType } from "~/types/notificationType";
+import { useModalStore } from "./modalStore";
 
 export const useTerminalStore = defineStore("terminal", () => {
     const { login, logout } = useSanctumAuth();
+    const modalStore = useModalStore();
 
     const localEcho = new LocalEchoController();
     const terminalInstance = ref<Terminal>();
@@ -459,6 +461,7 @@ export const useTerminalStore = defineStore("terminal", () => {
 
         logout();
         terminalInstance.value?.writeln("User logged out successfully");
+        modalStore.$reset();
 
         useNotification({
             message: "User successfully logged out",
@@ -472,6 +475,12 @@ export const useTerminalStore = defineStore("terminal", () => {
             localEcho.println("User signed in successfully");
 
             resetLogin();
+
+            useNotification({
+                message: `Welcome back ${user.value?.name}`,
+                type: NotificationType.Success,
+            });
+
             return readLine();
         } catch (error: any) {
             if (
