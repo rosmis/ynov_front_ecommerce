@@ -7,8 +7,6 @@
                 :artist="artist"
             />
         </ul>
-
-        <img src="/img/spk_logo.png" alt="spk Logo" />
     </div>
 </template>
 
