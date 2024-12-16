@@ -22,6 +22,9 @@
                     width: 34%;
                     height: 50%;
                     color: $red-spk-500;
+                    &:last-child{
+                        pointer-events: none;
+                    }
                     picture{
                         margin-top: 1.6rem;
                         width: 10rem;

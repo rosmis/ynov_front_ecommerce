@@ -12,6 +12,7 @@
             img{
                 margin-right: 0.1rem;
                 cursor: pointer;
+                pointer-events: all;
                 &.disabled{
                     pointer-events: none;
                     opacity: 0.5;

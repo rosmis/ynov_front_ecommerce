@@ -41,3 +41,7 @@ body{
     font-family: $sourcecode !important;
     user-select: none;
 }
+
+img{
+    pointer-events: none;
+}
