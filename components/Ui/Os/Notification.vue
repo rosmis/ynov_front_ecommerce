@@ -1,6 +1,6 @@
 <template>
     <div v-if="store.selectedNotification" class="notifications">
-        <div>
+        <div @click="store.isOpened = false">
             <img src="/img/caption-close.svg" />
         </div>
 
