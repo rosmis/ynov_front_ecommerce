@@ -1,9 +1,8 @@
 <template>
-    <div>
-        <NuxtLayout>
-            <NuxtPage />
+    <NuxtLayout>
+        <UiBootWrapper />
+        <NuxtPage />
 
-            <UiOsNotificationWrapper />
-        </NuxtLayout>
-    </div>
+        <UiOsNotificationWrapper />
+    </NuxtLayout>
 </template>
