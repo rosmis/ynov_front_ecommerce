@@ -6,6 +6,7 @@
     z-index: 999;
     padding: 2.5rem;
     pointer-events: none;
+    font-family: $IBM;
     .loader{
         position: absolute;
         top: 0;
@@ -52,6 +53,8 @@
         }
     }
     .animLoading{
+        color: #818181;
+        font-size: 3rem;
         .lg_bonnome{
             position: absolute;
             top: 2.5rem;
@@ -70,26 +73,17 @@
             margin-left: 0rem;
             margin-bottom: 3rem;
             opacity: 0;
-            width: 113rem;
+            span{
+                margin-left: 10rem;
+            }
         }
         .l_2{
             margin-left: 0rem;
             margin-bottom: 3rem;
             opacity: 0;
-            width: 75.3rem;
         }
         .l_3{
             opacity: 0;
-            width: 110.3rem;
-        }
-        .l_4{
-            width: 43rem;
-        }
-        .lo_4, .lo_3, .lo_2{
-            width: 28rem;
-        }
-        .lo_1{
-            width: 30rem;
         }
         .lo{
             margin-left: 0rem;
@@ -97,9 +91,6 @@
             display: flex;
             opacity: 0;
             div{
-                // .loa:nth-child(1){
-                //     display: block;
-                // }
                 .loa{
                     position: absolute;
                     opacity: 0;
@@ -107,13 +98,10 @@
             }
         }
         .l_5{
-            width: 130.2rem;
-        }
-        .l_6, .l_7{
-            width:139rem;
-        }
-        .l_8, .l_9{
-            width:94rem;
+            span{
+                color: white;
+                display: inline-block;
+            }
         }
         .l_5, .l_6, .l_7, .l_8 {
             opacity: 0;
@@ -130,7 +118,6 @@
             margin-left: 0rem;
             margin-bottom: 8rem;
             opacity: 0;
-            width:80.5rem;
         }
         div.b{
             position: absolute;
@@ -138,12 +125,10 @@
             bottom: 2.5rem;
             .l_13, .l_11{
                 opacity: 0;
-            }
-            .l_13{
-                width:60.5rem;
-            }
-            .l_11{
-                width:79rem;
+                span{
+                    display: inline-block;
+                    color: white;
+                }
             }
         }
     }

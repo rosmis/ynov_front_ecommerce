@@ -2,27 +2,27 @@
     <div class="animLoading" ref="anim1">
         <img class="lg_bonnome" src="/img/loading/logo_bonnome.png" alt="" />
         <img class="lg_spk" src="/img/loading/logo_scarpackage.png" alt="" />
-        <img class="l_1" src="/img/loading/line_12.png" alt="" />
-        <img class="l_2" ref="l_2" src="/img/loading/line_2.png" alt="" />
-        <img class="l_3" ref="l_3" src="/img/loading/line_3.png" alt="" />
+        <p class="l_1" ref="l_1"><span>Bravo-Six BIOS v4.51PG, A Scarpackage Ally <br>Copyright (C) 2024, Team Bravo-Six Inc.</span><br><br>(55XWUQOE) Intel i430VX PCIset (TM)</p>
+        <p class="l_2" ref="l_2">Web operated system (ver 2.24)</p>
+        <p class="l_3" ref="l_3">Main Processor : AMD Athlon(tm) Vista Z400+</p>
         <div class="lo" ref="lo">
-            <img class="l_4" src="/img/loading/line_4.png" alt="" />
+            <p class="l_4" ref="l_4">Memory Test :</p>
             <div>
-                <img class="loa lo_4" src="/img/loading/lo_4.png" alt="" />
-                <img class="loa lo_3" src="/img/loading/lo_3.png" alt="" />
-                <img class="loa lo_2" src="/img/loading/lo_2.png" alt="" />
-                <img class="loa lo_1" src="/img/loading/lo_1.png" alt="" />
+                <p class="loa lo_4">131072K OK</p>
+                <p class="loa lo_3">262144K OK</p>
+                <p class="loa lo_2">68425K OK</p>
+                <p class="loa lo_1">1088106K OK</p>
             </div>
         </div>
-        <img class="l_5" ref="l_5" src="/img/loading/line_5.png" alt="" />
-        <img class="l_6" src="/img/loading/line_6.png" alt="" />
-        <img class="l_7" src="/img/loading/line_7.png" alt="" />
-        <img class="l_8" src="/img/loading/line_8.png" alt="" />
-        <img class="l_9" src="/img/loading/line_9.png" alt="" />
-        <img class="l_10" ref="l_10" src="/img/loading/line_10.png" alt="" />
+        <p class="l_5" ref="l_5">Memory Frequency is at <span>200</span> MHz, Dual Channel mode</p>
+        <p class="l_6">Detecting Primary Master &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;... 512GB Internal Storage</p>
+        <p class="l_7">Detecting Primary Slave &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;... 128GB Internal Storage</p>
+        <p class="l_8">Detecting Secondary Master &nbsp;&nbsp;&nbsp;... None</p>
+        <p class="l_9">Detecting Secondary Slave &nbsp;&nbsp;&nbsp;&nbsp;... None</p>
+        <p class="l_10" ref="l_10">Main Processor : Nvidia RTX 3070 <br> Memory Test : 1088106KK OK</p>
         <div class="b">
-            <img class="l_13" src="/img/loading/line_13.png" alt="" />
-            <img class="l_11" ref="l_11" src="/img/loading/line_11.png" alt="" />
+            <p class="l_13" ref="l_13">Press <span>DEL</span> to enter SETUP</p>
+            <p class="l_11" ref="l_11">, Press <span>ESC</span> to skip memory test</p>
         </div>
     </div>
     <div class="loader" ref="loader">
@@ -44,31 +44,31 @@ import { IziBaiz, R } from "izibaiz";
 const anim1 = ref<HTMLDivElement | null>(null);
 const loader = ref<HTMLDivElement | null>(null);
 
-const l_2 = ref<HTMLImageElement | null>(null);
-const l_3 = ref<HTMLImageElement | null>(null);
+const l_2 = ref<HTMLDivElement | null>(null);
+const l_3 = ref<HTMLDivElement | null>(null);
 const lo = ref<HTMLDivElement | null>(null);
-const l_5 = ref<HTMLImageElement | null>(null);
-const l_10 = ref<HTMLImageElement | null>(null);
-const l_11 = ref<HTMLImageElement | null>(null);
+const l_1 = ref<HTMLDivElement | null>(null);
+const l_5 = ref<HTMLDivElement | null>(null);
+const l_10 = ref<HTMLDivElement | null>(null);
+const l_11 = ref<HTMLDivElement | null>(null);
+const l_13 = ref<HTMLDivElement | null>(null);
 
 const imagesData = [
-    { ref: ref<HTMLImageElement | null>(null), className: "l_6" },
-    { ref: ref<HTMLImageElement | null>(null), className: "l_7" },
-    { ref: ref<HTMLImageElement | null>(null), className: "l_8" },
-    { ref: ref<HTMLImageElement | null>(null), className: "l_9" },
+    { ref: ref<HTMLParagraphElement | null>(null), className: "l_6" },
+    { ref: ref<HTMLParagraphElement | null>(null), className: "l_7" },
+    { ref: ref<HTMLParagraphElement | null>(null), className: "l_8" },
+    { ref: ref<HTMLParagraphElement | null>(null), className: "l_9" },
 ];
 const imagesOctet = [
-    { ref: ref<HTMLImageElement | null>(null), className: "lo_4" },
-    { ref: ref<HTMLImageElement | null>(null), className: "lo_3" },
-    { ref: ref<HTMLImageElement | null>(null), className: "lo_2" },
-    { ref: ref<HTMLImageElement | null>(null), className: "lo_1" },
+    { ref: ref<HTMLParagraphElement | null>(null), className: "lo_4" },
+    { ref: ref<HTMLParagraphElement | null>(null), className: "lo_3" },
+    { ref: ref<HTMLParagraphElement | null>(null), className: "lo_2" },
+    { ref: ref<HTMLParagraphElement | null>(null), className: "lo_1" },
 ];
 
 const imagesStart = [
     { ref: ref<HTMLImageElement | null>(null), className: "lg_bonnome" },
-    { ref: ref<HTMLImageElement | null>(null), className: "lg_spk" },
-    { ref: ref<HTMLImageElement | null>(null), className: "l_1" },
-    { ref: ref<HTMLImageElement | null>(null), className: "l_13" },
+    { ref: ref<HTMLImageElement | null>(null), className: "lg_spk" }
 ];
 
 onMounted(() => {
@@ -82,6 +82,20 @@ onMounted(() => {
             );
         }
     });
+    if(l_1.value){
+        new IziBaiz().fromTo(
+            l_1.value,
+            { opacity: 0 },
+            { opacity: 1, duration: 0.1 }
+        );
+    }
+    if(l_13.value){
+        new IziBaiz().fromTo(
+            l_13.value,
+            { opacity: 0 },
+            { opacity: 1, duration: 0.1 }
+        );
+    }
     if(l_2.value){
         new IziBaiz().fromTo(
             l_2.value,
@@ -103,9 +117,9 @@ onMounted(() => {
             { opacity: 1, duration: 0.1, delay: 1.2 }
         );
     }
-    imagesOctet.forEach((img, index) => {
-        const el = document.querySelector(`.${img.className}`);
-        if (el instanceof HTMLImageElement) {
+    imagesOctet.forEach((p, index) => {
+        const el = document.querySelector(`.${p.className}`);
+        if (el instanceof HTMLParagraphElement) {
             setTimeout(() => {
                     new IziBaiz().fromTo(
                     el,
@@ -115,9 +129,9 @@ onMounted(() => {
             }, index * 500);
         }
     });
-    imagesOctet.forEach((img, index) => {
-        const el = document.querySelector(`.${img.className}`);
-        if (el instanceof HTMLImageElement) {
+    imagesOctet.forEach((p, index) => {
+        const el = document.querySelector(`.${p.className}`);
+        if (el instanceof HTMLParagraphElement) {
             if(index === imagesOctet.length -1) return
             setTimeout(() => {
                     new IziBaiz().fromTo(
@@ -142,9 +156,9 @@ onMounted(() => {
             { opacity: 1, duration: 0.1, delay: 3.3 }
         );
     }
-    imagesData.forEach((img, index) => {
-        const el = document.querySelector(`.${img.className}`);
-        if (el instanceof HTMLImageElement) {
+    imagesData.forEach((p, index) => {
+        const el = document.querySelector(`.${p.className}`);
+        if (el instanceof HTMLParagraphElement) {
             new IziBaiz().fromTo(
                 el,
                 { opacity: 0 },
