@@ -18,6 +18,7 @@ export const useFullScreenModal = (
             height: window.innerHeight - 50,
             top: 0,
             left: 0,
+            opacity: 1,
         };
 
         izibaiz.fromTo(modal, selectedModal.boundingRect, {
