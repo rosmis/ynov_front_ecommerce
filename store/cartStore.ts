@@ -55,6 +55,8 @@ export const useCartStore = defineStore("cart", () => {
             activeCart.value = dataCart;
         } catch (err: any) {
             const error = err.response as ApiError;
+            if (!error) return;
+
             useNotification({
                 message: error._data.message ?? "Failed to fetch cart",
                 type: NotificationType.Error,
