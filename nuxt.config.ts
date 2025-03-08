@@ -20,7 +20,7 @@ export default defineNuxtConfig({
           onLogout: "/login",
       },
       globalMiddleware: {
-          enabled: true,
+          enabled: false,
       },
   },
 
