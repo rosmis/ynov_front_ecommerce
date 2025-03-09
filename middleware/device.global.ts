@@ -9,6 +9,10 @@ export default defineNuxtRouteMiddleware((to) => {
         return navigateTo({ name: "index" });
     }
 
+    if (!isMobile && to.name === "products-id") {
+        return navigateTo({ name: "index" });
+    }
+
     if (!user.value && !isMobile && to.path !== "/login") {
         return navigateTo({ name: "login" });
     }
