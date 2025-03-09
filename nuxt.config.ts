@@ -29,7 +29,7 @@ export default defineNuxtConfig({
     },
 
     posthog: {
-        disabled: process.env.VITE_APP_ENV === "development" || true,
+        disabled: process.env.VITE_APP_ENV === "development",
     },
 
     compatibilityDate: "2024-09-29",
