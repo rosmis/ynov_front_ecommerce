@@ -6,7 +6,6 @@ import spkAsciiBase64 from "~/public/img/spk_ascii_base_64.txt?raw";
 import terminalHeaderGreet from "~/public/utils/terminalHeaderGreet.txt?raw";
 import terminalFooterGreet from "~/public/utils/terminalFooterGreet.txt?raw";
 import {
-    errorMessagesDict,
     TerminalCommands,
     TerminalPromptKeys,
     terminalPromptsDict,
@@ -24,6 +23,7 @@ import { useModalStore } from "./modalStore";
 export const useTerminalStore = defineStore("terminal", () => {
     const { login, logout } = useSanctumAuth();
     const modalStore = useModalStore();
+    const router = useRouter();
 
     const localEcho = new LocalEchoController();
     const terminalInstance = ref<Terminal>();
@@ -453,13 +453,13 @@ export const useTerminalStore = defineStore("terminal", () => {
         return isPassworkOtpSent;
     };
 
-    const logoutCommand = (): void => {
+    const logoutCommand = async (): Promise<void> => {
         if (!user.value) {
             terminalInstance.value?.writeln("User is not logged in");
             return readLine();
         }
 
-        logout();
+        await logout();
         terminalInstance.value?.writeln("User logged out successfully");
         modalStore.$reset();
 
@@ -467,6 +467,8 @@ export const useTerminalStore = defineStore("terminal", () => {
             message: "User successfully logged out",
             type: NotificationType.Success,
         });
+
+        router.push({ name: "login" });
     };
 
     const signUser = async (): Promise<void> => {
@@ -480,6 +482,8 @@ export const useTerminalStore = defineStore("terminal", () => {
                 message: `Welcome back ${user.value?.name}`,
                 type: NotificationType.Success,
             });
+
+            router.push({ name: "index" });
 
             return readLine();
         } catch (error: any) {

@@ -88,6 +88,7 @@ import { NotificationType } from "~/types/notificationType";
 
 const { logout } = useSanctumAuth();
 const modalStore = useModalStore();
+const router = useRouter();
 
 const user = useSanctumUser<User>();
 const isComputerTabHovered = ref<boolean>(false);
@@ -95,12 +96,13 @@ const isProgramsTabHovered = ref<boolean>(false);
 
 const logoutUser = async () => {
     try {
-        logout();
+        await logout();
         useNotification({
             message: "User successfully logged out",
             type: NotificationType.Success,
         });
         modalStore.$reset();
+        router.push({ name: "login" });
     } catch (error) {
         useNotification({
             message: "An error occurred while logging out",
