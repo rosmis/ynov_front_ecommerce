@@ -21,7 +21,9 @@
             />
         </form>
 
-        <UiOsIcon v-model="terminalIcon" />
+        <PostHogFeatureFlag name="pre-release">
+            <UiOsIcon v-model="terminalIcon" />
+        </PostHogFeatureFlag>
 
         <TransitionGroup name="modal_transition">
             <UiOsModal
