@@ -20,7 +20,17 @@
         width: 100vw;
         height: 50vh;
     }
-
+    .waiting_screen{
+        margin-top: 50vh;
+        height: 100%;
+        background-color: #000000;
+        position: absolute;
+        width: 100%;
+        margin-left: -2.4rem;
+        padding: 2.4rem;
+        z-index: 10;
+        pointer-events: all;
+    }
     .product {
         display: block;
         position: relative;
