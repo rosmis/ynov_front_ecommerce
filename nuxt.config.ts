@@ -10,7 +10,12 @@ export default defineNuxtConfig({
         },
     },
 
-    modules: ["nuxt-auth-sanctum", "@pinia/nuxt", "@nuxtjs/device"],
+    modules: [
+        "nuxt-auth-sanctum",
+        "@pinia/nuxt",
+        "@nuxtjs/device",
+        "nuxt-posthog",
+    ],
 
     sanctum: {
         baseUrl: process.env.VITE_BACKEND_URL || "http://localhost:80",
@@ -21,6 +26,10 @@ export default defineNuxtConfig({
             apiBase: process.env.VITE_BACKEND_URL || "http://localhost:80",
             appEnv: process.env.VITE_APP_ENV || "development",
         },
+    },
+
+    posthog: {
+        disabled: process.env.VITE_APP_ENV === "development" || true,
     },
 
     compatibilityDate: "2024-09-29",

@@ -1,6 +1,8 @@
 <template>
     <div>
-        <UiBootWrapper />
+        <PostHogFeatureFlag name="pre-release">
+            <UiBootWrapper />
+        </PostHogFeatureFlag>
 
         <slot />
 
