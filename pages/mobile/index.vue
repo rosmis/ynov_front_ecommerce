@@ -1,44 +1,67 @@
 <template>
-    // WAITING
-    <p>test mobile</p>
-
-    <template v-for="product in products" :key="product.id">
-        <NuxtLink
-            :to="{
-                name: 'mobile-id',
-                params: { id: product.id.toString() },
-            }"
-        >
-            <p>{{ product.title }}</p>
-        </NuxtLink>
-    </template>
+    <div class="mobile">
+        <div class="head">
+            <NuxtLink to="/mobile">
+                <p>scarpackage<br>offical_supply</p>
+            </NuxtLink>
+        </div>
+        <UiWebglCanvas />
+        <div class="product_wrapper">
+            <template v-for="product in products" :key="product.id">
+                <NuxtLink :to="{
+                    name: 'mobile-id',
+                    params: { id: product.id.toString() },
+                }" class="product">
+                    <div class="border"></div>
+                    <div class="content">
+                        <p>/ {{ product.title }}</p>
+                        <img :src="product.images[0].url" />
+                        <p>/ {{ product.variants[0].price }} EUR</p>
+                    </div>
+                </NuxtLink>
+            </template>
+        </div>
+    </div>
 </template>
 
 <script lang="ts" setup>
+import UiWebglCanvas from "../../components/Ui/webgl/canvas.vue";
 import { ProductType, type Product } from "~/types/cartTypes";
 
 const products: Product[] = [
     {
         id: 1,
-        title: "test",
+        title: "T Shirt anniversary",
         type: ProductType.Accessories,
-        description: "test",
+        description: "Danger rapproché anniversary shirt 100% coton produced in France ",
         variants: [
             {
                 id: 1,
-                title: "SMALL",
+                title: "S",
                 price: 100,
                 quantityAvailable: 10,
             },
             {
                 id: 1,
-                title: "MEDIUM",
+                title: "M",
                 price: 100,
                 quantityAvailable: 10,
             },
             {
                 id: 1,
-                title: "LARGE",
+                title: "L",
+                price: 100,
+                quantityAvailable: 0,
+            },
+            {
+                id: 1,
+                title: "XL",
+                price: 100,
+                quantityAvailable: 0,
+            },
+            {
+                id: 1,
+                title: "XXL",
                 price: 100,
                 quantityAvailable: 0,
             },
@@ -52,25 +75,37 @@ const products: Product[] = [
     },
     {
         id: 2,
-        title: "test 2",
+        title: "T Shirt anniversary 2",
         type: ProductType.Accessories,
-        description: "test",
+        description: "Danger rapproché anniversary shirt 100% coton produced in France ",
         variants: [
             {
                 id: 1,
-                title: "SMALL",
+                title: "S",
                 price: 100,
                 quantityAvailable: 10,
             },
             {
                 id: 1,
-                title: "MEDIUM",
+                title: "M",
                 price: 100,
                 quantityAvailable: 10,
             },
             {
                 id: 1,
-                title: "LARGE",
+                title: "L",
+                price: 100,
+                quantityAvailable: 0,
+            },
+            {
+                id: 1,
+                title: "XL",
+                price: 100,
+                quantityAvailable: 0,
+            },
+            {
+                id: 1,
+                title: "XXL",
                 price: 100,
                 quantityAvailable: 0,
             },
