@@ -50,6 +50,7 @@ import {
 } from "~/types/terminalTypes";
 
 const { login } = useSanctumAuth();
+const router = useRouter();
 const user = useSanctumUser<User>();
 const terminalStore = useTerminalStore();
 const deskStore = useDeskStore();
@@ -72,6 +73,8 @@ const signUser = async (): Promise<void> => {
             message: `Welcome back ${user.value?.name}`,
             type: NotificationType.Success,
         });
+
+        router.push({ name: "index" });
     } catch (error: any) {
         if (
             Object.values(userLoginOtpErrorsDict).includes(
