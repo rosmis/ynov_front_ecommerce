@@ -8,7 +8,7 @@ const modalStore = useModalStore();
 <template>
     <div class="desktop__page">
         <div class="background-img">
-            <img src="/img/wallpaper-login.jpg" alt="" />
+            <UiWebglCanvas />
         </div>
 
         <UiOsDesktop />
