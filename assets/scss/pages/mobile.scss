@@ -9,7 +9,7 @@
     }
 
     .product_wrapper {
-        margin-top: 50vh;
+        margin-top: 50dvh;
     }
 
     canvas {
@@ -18,9 +18,22 @@
         pointer-events: none;
         z-index: -1;
         width: 100vw;
-        height: 50vh;
+        height: 50dvh;
     }
+    .waiting_screen{
+        margin-top: 50dvh;
+        background-color: #000000;
+        position: absolute;
+        width: 100%;
+        margin-left: -2.4rem;
+        padding: 2.4rem;
+        z-index: 10;
+        pointer-events: all;
 
+        .remaining_time {
+            text-align: center;
+        }   
+    }
     .product {
         display: block;
         position: relative;
