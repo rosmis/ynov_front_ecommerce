@@ -6,6 +6,10 @@
             </NuxtLink>
         </div>
 
+        <PostHogFeatureFlag name="pre-release">
+            <UiOsModalMobile />
+        </PostHogFeatureFlag>
+
         <UiWebglCanvas />
 
         <slot />

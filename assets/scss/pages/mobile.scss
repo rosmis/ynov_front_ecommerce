@@ -30,6 +30,10 @@
         padding: 2.4rem;
         z-index: 10;
         pointer-events: all;
+
+        .remaining_time {
+            text-align: center;
+        }   
     }
     .product {
         display: block;
