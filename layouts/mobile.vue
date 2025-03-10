@@ -2,7 +2,7 @@
     <div class="mobile">
         <div class="head">
             <NuxtLink :to="{ name: 'index' }">
-                <p>scarpackage<br />offical_supply</p>
+                <p>scarpackage<br />officical_supply</p>
             </NuxtLink>
         </div>
 
