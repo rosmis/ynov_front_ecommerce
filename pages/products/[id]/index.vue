@@ -39,7 +39,7 @@ const selectedProduct = computed<Product | undefined>(() =>
                     <p>/ {{ selectedProduct.variants[0].price }} EUR</p>
                 </div>
             </div>
-            <p>/ {{ selectedProduct.description }}</p>
+            <p v-html="selectedProduct.description"/>
             <div class="action">
                 <div class="btn_wrapper">
                     <div class="variant_wrapper">
