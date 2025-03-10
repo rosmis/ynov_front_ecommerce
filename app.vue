@@ -1,8 +1,5 @@
 <template>
-    <NuxtLayout>
-        <!-- <UiBootWrapper /> -->
+    <NuxtLayout :name="$device.isMobile ? 'mobile' : 'default'">
         <NuxtPage />
-
-        <UiOsNotificationWrapper />
     </NuxtLayout>
 </template>

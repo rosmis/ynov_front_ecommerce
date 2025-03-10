@@ -2,12 +2,10 @@
     <canvas ref="GL"></canvas>
 </template>
 <script lang="ts" setup>
-import { ref, onMounted, onUnmounted } from "vue";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
 import type { GLTF } from "three/examples/jsm/loaders/GLTFLoader";
-
 
 const GL = ref<HTMLCanvasElement | null>(null);
 
@@ -64,7 +62,12 @@ onMounted(() => {
     };
 
     // Caméra
-    camera = new THREE.PerspectiveCamera(45, sizes.width / sizes.height, 0.1, 100);
+    camera = new THREE.PerspectiveCamera(
+        45,
+        sizes.width / sizes.height,
+        0.1,
+        100
+    );
     camera.position.z = 40;
     scene.add(camera);
 
@@ -104,7 +107,7 @@ onMounted(() => {
 });
 
 onUnmounted(() => {
-    window.removeEventListener("resize", () => { });
+    window.removeEventListener("resize", () => {});
     renderer.dispose();
     scene.clear();
 });
