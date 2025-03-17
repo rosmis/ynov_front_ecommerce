@@ -12,6 +12,7 @@ export enum TerminalPromptKeys {
     Email = "email",
     Password = "password",
     Default = "default",
+    ChoosePassword = "choosePassword",
     ConfirmPassword = "confirmPassword",
     EmptyUsername = "invalidUsername",
     BadPassword = "badPassword",
@@ -75,6 +76,7 @@ export const userLoginOtpErrorsDict = {
 export const terminalPromptsDict = {
     [TerminalPromptKeys.Email]: "Your email: ",
     [TerminalPromptKeys.Password]: "Your password: ",
+    [TerminalPromptKeys.ChoosePassword]: "Choose your password: ",
     [TerminalPromptKeys.ConfirmPassword]: "Confirm your password: ",
     [TerminalPromptKeys.OtpConfirmation]:
         "User registered successfully, please enter the OTP sent to your email: ",
