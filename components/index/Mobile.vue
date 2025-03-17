@@ -1,8 +1,8 @@
 <template>
     <UiOsMobileWaitingScreen
-        v-if="isBeforeMarch15"
+        v-if="isBeforeMarch22"
         @timer:finished="
-            isBeforeMarch15 = false;
+            isBeforeMarch22 = false;
             cartStore.fetchProducts();
         "
     />
@@ -33,12 +33,12 @@ import { useCartStore } from "~/store/cartStore";
 const cartStore = useCartStore();
 
 onMounted(() => {
-    if (cartStore.products.length || isBeforeMarch15.value) return;
+    if (cartStore.products.length || isBeforeMarch22.value) return;
 
     cartStore.fetchProducts();
 });
 
-const isBeforeMarch15 = ref(
-    new Date() < new Date(new Date().getFullYear(), 2, 15, 23, 59, 59)
+const isBeforeMarch22 = ref(
+    new Date() < new Date(new Date().getFullYear(), 2, 22, 23, 59, 59)
 );
 </script>

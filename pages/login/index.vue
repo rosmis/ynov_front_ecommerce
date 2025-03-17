@@ -16,6 +16,12 @@
                 type="password"
                 @keydown.enter="signUser"
             />
+
+            <UiOsTimer
+                v-if="isBeforeMarch21"
+                :releaseDate="new Date('2025-03-21T23:59:59')"
+                @timer:finished="isBeforeMarch21 = false"
+            />
         </form>
 
         <PostHogFeatureFlag name="pre-release">
@@ -59,6 +65,10 @@ const credentials = ref({
     email: "",
     password: "",
 });
+
+const isBeforeMarch21 = ref(
+    new Date() < new Date(new Date().getFullYear(), 2, 21, 23, 59, 59)
+);
 
 const terminalIcon: DeskIcon = deskStore.reactiveDeskIcons.find(
     (icon) => icon.id === DeskType.Terminal
