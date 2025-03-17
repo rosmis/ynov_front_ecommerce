@@ -1,8 +1,5 @@
 <template>
     <div class="login__page">
-        <div class="background-img">
-            <img src="/img/wallpaper-login.jpg" alt="" />
-        </div>
         <form class="form">
             <UiFormsInput
                 v-model="credentials.email"
@@ -22,7 +19,7 @@
         </form>
 
         <PostHogFeatureFlag name="pre-release">
-            <UiOsIcon v-model="terminalIcon" />
+            <UiOsIcon v-model="terminalIcon" id="terminal_login_icon" />
         </PostHogFeatureFlag>
 
         <TransitionGroup name="modal_transition">
