@@ -36,7 +36,7 @@ const handleOpenMinimizeModal = () => {
         :class="{
             '--active': !modal.isMinimized,
         }"
-        @click="handleOpenMinimizeModal()"
+        @click.prevent="handleOpenMinimizeModal()"
     >
         <div>
             <picture>
@@ -44,9 +44,8 @@ const handleOpenMinimizeModal = () => {
             </picture>
             <p>{{ modal.meta.label }}</p>
         </div>
-        <img
-            src="/img/caption-close.svg"
-            @click.stop="modalStore.handleCloseModal(modal.meta.type)"
-        />
+        <div @click.stop="modalStore.handleCloseModal(modal.meta.type)">
+            <img src="/img/caption-close.svg" class="caption-close" />
+        </div>
     </div>
 </template>
