@@ -7,8 +7,6 @@ import {
     type AppModalMeta,
 } from "~/types/deskTypes";
 import type { ModalState } from "~/types/modalTypes";
-import { useNotification } from "../utils/useNotification";
-import { NotificationType } from "~/types/notificationType";
 
 interface NavigationState {
     type: DeskType;
@@ -59,10 +57,7 @@ export const useHeaderBrowser = () => {
             return action();
         }
 
-        useNotification({
-            type: NotificationType.Error,
-            message: "Input value does not match the target URL",
-        });
+        goTo(BrowserContentTypes.Error);
     };
 
     const goToNavigationState = (modalMeta?: AppModalMeta): void =>

@@ -48,9 +48,10 @@ export enum DeskType {
 
     // Readonly purposes to dissociate browser content type
     Shop = "Shop",
+    Error = "Error",
 }
 
-type BrowserContentTypeKeys = "SpkBrowser" | "Shop";
+type BrowserContentTypeKeys = "SpkBrowser" | "Shop" | 'Error';
 
 type BrowserContentType = {
     [K in BrowserContentTypeKeys]: DeskType;
@@ -63,11 +64,13 @@ type BrowserUrlType = {
 export const BrowserContentTypes = {
     SpkBrowser: DeskType.SpkBrowser,
     Shop: DeskType.Shop,
+    Error: DeskType.Error,
 } as BrowserContentType;
 
 export const BrowserUrls = {
     [DeskType.Shop]: "www.searchpk.com/spk_supply",
     [DeskType.SpkBrowser]: "www.searchpk.com",
+    [DeskType.Error]: "www.searchpk.com/404",
 } as BrowserUrlType;
 
 export const appModalMapTypes = new Map<DeskType, AppModal>([
@@ -91,6 +94,14 @@ export const appModalMapTypes = new Map<DeskType, AppModal>([
         DeskType.SpkBrowser,
         {
             type: DeskType.SpkBrowser,
+            label: "SPK Network",
+            icon: "/img/browser-img.png",
+        },
+    ],
+    [
+        DeskType.Error,
+        {
+            type: DeskType.Error,
             label: "SPK Network",
             icon: "/img/browser-img.png",
         },
