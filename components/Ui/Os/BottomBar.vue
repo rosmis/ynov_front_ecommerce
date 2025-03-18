@@ -22,10 +22,22 @@
 
         <div class="info">
             <div class="fullscreen_button" @click="toggleFullScreen">
-                <img :src="isFullScreen ? '/img/unfullscreen.svg' : '/img/fullscreen.svg'" alt="Plein écran" />
+                <img
+                    :src="
+                        isFullScreen
+                            ? '/img/unfullscreen.svg'
+                            : '/img/fullscreen.svg'
+                    "
+                    alt="Plein écran"
+                />
             </div>
             <div class="sound_button" @click="toggleSound">
-                <img :src="isPlaying ? '/img/sound-on.svg' : '/img/sound-off.svg'" alt="Son" />
+                <img
+                    :src="
+                        isPlaying ? '/img/sound-on.svg' : '/img/sound-off.svg'
+                    "
+                    alt="Son"
+                />
             </div>
             <div class="location">
                 <img src="public/img/icon-language.svg" />
@@ -48,28 +60,38 @@ const modalStore = useModalStore();
 const user = useSanctumUser<User>();
 const isFullScreen = ref(false);
 const isPlaying = ref(true);
-const audio = new Audio('/sounds/placeholderSound.mp3');
+const audio = new Audio("/sounds/placeholderSound.mp3");
 
 const toggleSound = () => {
     if (isPlaying.value) {
         audio.pause();
         isPlaying.value = false;
     } else {
-        audio.play().then(() => {
-            isPlaying.value = true;
-        }).catch(err => {
-            console.error(`Erreur lors de la lecture du son: ${err.message}`);
-        });
+        audio
+            .play()
+            .then(() => {
+                isPlaying.value = true;
+            })
+            .catch((err) => {
+                console.error(
+                    `Erreur lors de la lecture du son: ${err.message}`
+                );
+            });
     }
 };
 
 const toggleFullScreen = () => {
     if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen().then(() => {
-            isFullScreen.value = true;
-        }).catch(err => {
-            console.error(`Erreur lors du passage en plein écran: ${err.message}`);
-        });
+        document.documentElement
+            .requestFullscreen()
+            .then(() => {
+                isFullScreen.value = true;
+            })
+            .catch((err) => {
+                console.error(
+                    `Erreur lors du passage en plein écran: ${err.message}`
+                );
+            });
     } else {
         document.exitFullscreen();
         isFullScreen.value = false;
@@ -85,8 +107,10 @@ onMounted(async () => {
     document.addEventListener("fullscreenchange", () => {
         isFullScreen.value = !!document.fullscreenElement;
     });
-    audio.play().catch(err => {
-        console.error(`Impossible de démarrer le son automatiquement: ${err.message}`);
+    audio.play().catch((err) => {
+        console.error(
+            `Impossible de démarrer le son automatiquement: ${err.message}`
+        );
         isPlaying.value = false;
     });
     audio.addEventListener("ended", () => {

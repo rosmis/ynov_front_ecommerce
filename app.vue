@@ -27,6 +27,7 @@ useHead({
     ]
 });
 </script>
+
 <template>
     <NuxtLayout :name="$device.isMobile ? 'mobile' : 'default'">
         <NuxtPage />

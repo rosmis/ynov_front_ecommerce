@@ -2,7 +2,7 @@
 import { useNotification } from "~/composables/utils/useNotification";
 import { useDeskStore } from "~/store/deskStore";
 import { useModalStore } from "~/store/modalStore";
-import { DeskIconLabel, DeskType } from "~/types/deskTypes";
+import { DeskType } from "~/types/deskTypes";
 import { NotificationType } from "~/types/notificationType";
 
 const modalStore = useModalStore();

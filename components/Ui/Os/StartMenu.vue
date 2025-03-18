@@ -62,7 +62,9 @@
                     @mouseleave="isProgramsTabHovered = false"
                 >
                     <template
-                        v-for="(icon, index) in deskIcons.filter((icon) => icon.isShortcut)"
+                        v-for="(icon, index) in deskIcons.filter(
+                            (icon) => icon.isShortcut
+                        )"
                         :key="`icon-${index}`"
                     >
                         <UiOsIconTab :icon="icon" />
@@ -73,8 +75,10 @@
                     class="computer"
                     @mouseleave="isComputerTabHovered = false"
                 >
-                <template
-                        v-for="(icon, index) in deskIcons.filter((icon) => !icon.isShortcut)"
+                    <template
+                        v-for="(icon, index) in deskIcons.filter(
+                            (icon) => !icon.isShortcut
+                        )"
                         :key="`icon-${index}`"
                     >
                         <UiOsIconTab :icon="icon" />
