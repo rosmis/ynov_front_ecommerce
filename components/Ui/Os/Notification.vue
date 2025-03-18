@@ -9,7 +9,7 @@
                 <img
                     :src="
                         store.selectedNotification.image ??
-                        `/img/modal-icon-${store.selectedNotification.type}.png`
+                        `/img/modal-icon-${store.selectedNotification.type}.webp`
                     "
                     :alt="`modal-icon-${store.selectedNotification.type}`"
                 />

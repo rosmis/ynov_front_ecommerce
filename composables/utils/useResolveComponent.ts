@@ -7,6 +7,8 @@ import ProductItem from "~/components/Ui/App/ProductItem.vue";
 import Credits from "~/components/Ui/App/Credits.vue";
 import Player from "~/components/Ui/App/Player.vue";
 import Browser from "~/components/Ui/App/Browser.vue";
+import Cgv from "~/components/Ui/App/Cgv.vue";
+import LegalNotice from "~/components/Ui/App/LegalNotice.vue";
 
 export const useResolveComponent = (componentType: DeskTypeType): Component => {
     switch (componentType) {
@@ -20,6 +22,10 @@ export const useResolveComponent = (componentType: DeskTypeType): Component => {
             return Player;
         case DeskType.SpkBrowser:
             return Browser;
+        case DeskType.Cgv:
+            return Cgv;
+        case DeskType.LegalNotice:
+            return LegalNotice;
         default:
             return Iframe;
     }

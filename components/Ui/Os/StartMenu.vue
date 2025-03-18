@@ -18,7 +18,7 @@
                         "
                     >
                         <div>
-                            <img src="/img/computeur-img.png" alt="" />
+                            <img src="/img/computeur-img.webp" alt="" />
                             <span class="label">computer</span>
                         </div>
                         <div class="arrow"></div>
@@ -31,7 +31,7 @@
                         "
                     >
                         <div>
-                            <img src="/img/programs-img.png" alt="" />
+                            <img src="/img/programs-img.webp" alt="" />
                             <span class="label">programs</span>
                         </div>
                         <div class="arrow"></div>
@@ -62,7 +62,7 @@
                     @mouseleave="isProgramsTabHovered = false"
                 >
                     <template
-                        v-for="(icon, index) in deskIcons"
+                        v-for="(icon, index) in deskIcons.filter((icon) => icon.isShortcut)"
                         :key="`icon-${index}`"
                     >
                         <UiOsIconTab :icon="icon" />
@@ -73,7 +73,12 @@
                     class="computer"
                     @mouseleave="isComputerTabHovered = false"
                 >
-                    <p>blal</p>
+                <template
+                        v-for="(icon, index) in deskIcons.filter((icon) => !icon.isShortcut)"
+                        :key="`icon-${index}`"
+                    >
+                        <UiOsIconTab :icon="icon" />
+                    </template>
                 </div>
             </div>
         </div>

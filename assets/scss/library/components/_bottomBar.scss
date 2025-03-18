@@ -99,6 +99,20 @@
         align-items: center;
         margin-right: 1rem;
         z-index: 99;
+        .fullscreen_button, .sound_button{
+            width: 3rem;
+            height: 3rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            &:hover{
+                opacity: 0.5;
+            }
+        }
+        .sound_button{
+            margin-right: 1rem;
+        }
         .location{
             display: flex;
             align-items: center;

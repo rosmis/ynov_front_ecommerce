@@ -36,7 +36,7 @@
                             @click.stop="goTo(BrowserContentTypes.Shop)"
                             :class="{ disabled: isShopModalOpened }"
                         >
-                            <img src="/img/shop-img.png" alt="" />
+                            <img src="/img/shop-img.webp" alt="" />
                             <p>SPK SUPPLY</p>
                         </div>
                     </li>

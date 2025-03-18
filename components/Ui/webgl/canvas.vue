@@ -6,6 +6,9 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
 import type { GLTF } from "three/examples/jsm/loaders/GLTFLoader";
+import { EffectComposer } from "postprocessing";
+import { RenderPass } from "postprocessing";
+import { SelectiveBloomEffect, EffectPass, BlendFunction } from "postprocessing";
 
 const GL = ref<HTMLCanvasElement | null>(null);
 
@@ -13,6 +16,8 @@ let scene: THREE.Scene,
     camera: THREE.PerspectiveCamera,
     renderer: THREE.WebGLRenderer,
     model: THREE.Object3D | null = null;
+
+const BLOOM_SCENE = 1;
 
 onMounted(() => {
     if (!GL.value) {
@@ -33,7 +38,7 @@ onMounted(() => {
     gltfLoader.setDRACOLoader(dracoLoader);
 
     // Textures
-    const bakedTexture = textureLoader.load("/glb/spk_baked_tex.jpg");
+    const bakedTexture = textureLoader.load("/glb/spk_baked_tex_revisited.jpg");
     bakedTexture.flipY = false;
     bakedTexture.colorSpace = THREE.SRGBColorSpace;
 
@@ -49,6 +54,7 @@ onMounted(() => {
         gltf.scene.traverse((child: THREE.Object3D) => {
             if (child instanceof THREE.Mesh) {
                 child.material = bakedMaterial;
+                child.layers.enable(BLOOM_SCENE); // Active le bloom sur cet objet
             }
         });
         model = gltf.scene;
@@ -77,18 +83,85 @@ onMounted(() => {
         antialias: true,
         powerPreference: "high-performance",
     });
+    renderer.setClearColor( 0x000000, 1);
     renderer.setSize(sizes.width, sizes.height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
-    renderer.render(scene, camera);
-    // Animation
-    const clock = new THREE.Clock();
-    const animate = () => {
-        // controls.update();
-        if (model) {
-            model.rotation.y = clock.getElapsedTime() * 0.5; // Rotation du modèle
+    // Postprocessing
+    const composer = new EffectComposer(renderer);
+    const effects = new SelectiveBloomEffect(scene, camera, {
+        blendFunction: BlendFunction.ADD,
+        mipmapBlur: true,
+        luminanceThreshold: 0,
+        luminanceSmoothing: 0,
+        intensity: 1.1,
+    });
+    effects.inverted = true;
+
+    const effectPass = new EffectPass(camera, effects);
+    composer.addPass(new RenderPass(scene, camera));
+    composer.addPass(effectPass);
+
+    let mouse = {
+        x: 0,
+        tX: 0,
+        xP:0,
+        y: 0,
+        tY: 0,
+        yP:0,
+    }
+    
+    let isDragging = false;
+    let isMobile = false; // Oui c'est houleux comme technique Mddddrr
+    let previousMousePosition = { x: 0, y: 0 };
+
+    window.addEventListener("touchstart", (e) => {
+        isDragging = true;
+        isMobile = true;
+        previousMousePosition = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+    });
+
+    window.addEventListener("touchend", () => {
+        isDragging = false;
+    });
+
+    window.addEventListener("touchmove", (e) => {
+        if (isDragging && e.touches.length > 0) {
+            mouse.x = e.touches[0].clientX - previousMousePosition.x;
+            mouse.y = e.touches[0].clientY - previousMousePosition.y;
+
+            mouse.tY += mouse.x * 0.005;
+            mouse.tX += mouse.y * 0.005;
+
+            previousMousePosition = { x: e.touches[0].clientX, y: e.touches[0].clientY };
         }
-        renderer.render(scene, camera);
+    });
+    window.addEventListener("mousemove", (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+    });
+
+    // Animation
+    const animate = () => {
+        if (model) {
+            if (!isMobile && window.innerWidth > 500) {
+
+                mouse.tX += (mouse.x - mouse.tX) * 0.05;
+                mouse.tY += (mouse.y - mouse.tY) * 0.05;
+                mouse.xP = (mouse.tX * 100) / window.innerWidth;
+                mouse.yP = (mouse.tY * 100) / window.innerHeight;
+
+                model.rotation.x += (-1 + (mouse.yP * 0.01) * 2 - model.rotation.x) * 0.1;
+                model.rotation.y += (-1 + (mouse.xP * 0.01) * 2 - model.rotation.y) * 0.1;
+            } else {
+                mouse.xP += (mouse.tX - mouse.xP) * 0.05;
+                mouse.yP += (mouse.tY - mouse.yP) * 0.05;
+                
+                model.rotation.x = mouse.xP;
+                model.rotation.y = mouse.yP;
+            }
+        }
+        composer.render();
         requestAnimationFrame(animate);
     };
     animate();
@@ -96,7 +169,7 @@ onMounted(() => {
     // Resize
     window.addEventListener("resize", () => {
         sizes.width = window.innerWidth;
-        sizes.height = window.innerHeight;
+        sizes.height = !isMobile && window.innerWidth > 500 ? window.innerHeight : window.innerHeight / 2;
 
         camera.aspect = sizes.width / sizes.height;
         camera.updateProjectionMatrix();

@@ -31,14 +31,14 @@ const next = (): void => {
         </picture>
         <div class="navigation">
             <img
-                src="/img/arrow_forward_ios.png"
+                src="/img/arrow_forward_ios.webp"
                 :class="{
                     '--disable': imageIndex === 0,
                 }"
                 @click="previous"
             />
             <img
-                src="/img/arrow_forward_ios.png"
+                src="/img/arrow_forward_ios.webp"
                 :class="{
                     '--disable': imageIndex === productImagesLength - 1,
                 }"

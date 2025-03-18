@@ -114,9 +114,13 @@
         width: 65rem;
     }
 
-    &.credits {
+    &.credits{
         width: 75rem;
         height: 75vh;
+    }
+    &.LegalNotice, &.Cgv {
+        width: 75rem;
+        height: 40vh;
     }
     &.spk_player {
         width: 100rem;

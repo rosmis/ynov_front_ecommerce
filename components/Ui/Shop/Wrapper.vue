@@ -27,7 +27,7 @@ const isCheckoutCtaDisabled = computed<boolean>(() => {
 
 <template>
     <div class="shop-w">
-        <p>SPK SUPPLY</p>
+        <img src="/img/spk_supply.avif" alt="" />
         <div class="s-w">
             <UiShopProductsWrapper />
             <span></span>

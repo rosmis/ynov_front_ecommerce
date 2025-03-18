@@ -21,6 +21,8 @@ export default defineNuxtConfig({
         baseUrl: process.env.VITE_BACKEND_URL || "http://localhost:80",
     },
 
+    ssr: false,
+
     runtimeConfig: {
         public: {
             apiBase: process.env.VITE_BACKEND_URL || "http://localhost:80",
