@@ -2,7 +2,7 @@
 import { useNotification } from "~/composables/utils/useNotification";
 import { useDeskStore } from "~/store/deskStore";
 import { useModalStore } from "~/store/modalStore";
-import { DeskIconLabel, DeskType } from "~/types/deskTypes";
+import { DeskType } from "~/types/deskTypes";
 import { NotificationType } from "~/types/notificationType";
 
 const modalStore = useModalStore();
@@ -32,8 +32,8 @@ const handleSearchKeyEnter = (): void => {
 <template>
     <div class="browser-w">
         <div class="logo">
-            <img src="/img/browser-img.png" alt="browser Logo" />
-            <img src="/img/ScarpackageNetworkLogo.png" alt="Search Logo" />
+            <img src="/img/browser-img.webp" alt="browser Logo" />
+            <img src="/img/ScarpackageNetworkLogo.webp" alt="Search Logo" />
         </div>
 
         <div class="input-search">

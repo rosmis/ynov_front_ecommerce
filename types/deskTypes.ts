@@ -41,6 +41,8 @@ export enum DeskType {
     SpkBrowser = "spk-browser",
     ProductItem = "product-item",
     Credits = "credits",
+    Cgv = "Cgv",
+    LegalNotice = "LegalNotice",
     Irko = "irko",
     Amne = "amne",
     Femtogo = "femtogo",
@@ -48,9 +50,10 @@ export enum DeskType {
 
     // Readonly purposes to dissociate browser content type
     Shop = "Shop",
+    Error = "Error",
 }
 
-type BrowserContentTypeKeys = "SpkBrowser" | "Shop";
+type BrowserContentTypeKeys = "SpkBrowser" | "Shop" | 'Error';
 
 type BrowserContentType = {
     [K in BrowserContentTypeKeys]: DeskType;
@@ -63,11 +66,13 @@ type BrowserUrlType = {
 export const BrowserContentTypes = {
     SpkBrowser: DeskType.SpkBrowser,
     Shop: DeskType.Shop,
+    Error: DeskType.Error,
 } as BrowserContentType;
 
 export const BrowserUrls = {
     [DeskType.Shop]: "www.searchpk.com/spk_supply",
     [DeskType.SpkBrowser]: "www.searchpk.com",
+    [DeskType.Error]: "www.searchpk.com/404",
 } as BrowserUrlType;
 
 export const appModalMapTypes = new Map<DeskType, AppModal>([
@@ -76,7 +81,7 @@ export const appModalMapTypes = new Map<DeskType, AppModal>([
         {
             type: DeskType.Terminal,
             label: "Terminal",
-            icon: "/img/terminal-img.png",
+            icon: "/img/terminal-img.webp",
         },
     ],
     [
@@ -84,7 +89,7 @@ export const appModalMapTypes = new Map<DeskType, AppModal>([
         {
             type: DeskType.Player,
             label: "Player",
-            icon: "/img/player-img.png",
+            icon: "/img/player-img.webp",
         },
     ],
     [
@@ -92,7 +97,15 @@ export const appModalMapTypes = new Map<DeskType, AppModal>([
         {
             type: DeskType.SpkBrowser,
             label: "SPK Network",
-            icon: "/img/browser-img.png",
+            icon: "/img/browser-img.webp",
+        },
+    ],
+    [
+        DeskType.Error,
+        {
+            type: DeskType.Error,
+            label: "SPK Network",
+            icon: "/img/browser-img.webp",
         },
     ],
     [
@@ -100,7 +113,7 @@ export const appModalMapTypes = new Map<DeskType, AppModal>([
         {
             type: DeskType.Shop,
             label: "SPK Supply",
-            icon: "/img/shop-img.png",
+            icon: "/img/shop-img.webp",
         },
     ],
     [
@@ -108,7 +121,7 @@ export const appModalMapTypes = new Map<DeskType, AppModal>([
         {
             type: DeskType.ProductItem,
             label: "Product item",
-            icon: "/img/browser-img.png",
+            icon: "/img/browser-img.webp",
         },
     ],
     [
@@ -116,7 +129,23 @@ export const appModalMapTypes = new Map<DeskType, AppModal>([
         {
             type: DeskType.Credits,
             label: "©redits",
-            icon: "/img/credits-img.png",
+            icon: "/img/credits-img.webp",
+        },
+    ],
+    [
+        DeskType.Cgv,
+        {
+            type: DeskType.Cgv,
+            label: "General conditions",
+            icon: "/img/programs-img.webp",
+        },
+    ],
+    [
+        DeskType.LegalNotice,
+        {
+            type: DeskType.LegalNotice,
+            label: "Legal Notice",
+            icon: "/img/programs-img.webp",
         },
     ],
     [
@@ -124,7 +153,7 @@ export const appModalMapTypes = new Map<DeskType, AppModal>([
         {
             type: DeskType.Irko,
             label: "Irko",
-            icon: "/img/player-img.png",
+            icon: "/img/player-img.webp",
         },
     ],
     [
@@ -132,7 +161,7 @@ export const appModalMapTypes = new Map<DeskType, AppModal>([
         {
             type: DeskType.Amne,
             label: "Amne",
-            icon: "/img/player-img.png",
+            icon: "/img/player-img.webp",
         },
     ],
     [
@@ -140,7 +169,7 @@ export const appModalMapTypes = new Map<DeskType, AppModal>([
         {
             type: DeskType.Femtogo,
             label: "Femtogo",
-            icon: "/img/player-img.png",
+            icon: "/img/player-img.webp",
         },
     ],
     [
@@ -148,7 +177,7 @@ export const appModalMapTypes = new Map<DeskType, AppModal>([
         {
             type: DeskType.Giacoshi,
             label: "giacoshi",
-            icon: "/img/player-img.png",
+            icon: "/img/player-img.webp",
         },
     ],
 ]);
@@ -164,13 +193,15 @@ export enum DeskIconLabel {
     SpkBrowser = "spk_network",
     SpkSupply = "spk_supply",
     Credits = "©redits",
+    Cgv = "General conditions",
+    LegalNotice = "Legal notice",
 }
 
 export const deskIcons: DeskIcon[] = [
     {
         id: DeskType.Terminal,
         label: DeskIconLabel.SpkConsole,
-        src: "/img/terminal-img.png",
+        src: "/img/terminal-img.webp",
         alt: "Terminal Icon",
         isFocused: false,
         isShortcut: true,
@@ -179,7 +210,7 @@ export const deskIcons: DeskIcon[] = [
     {
         id: DeskType.Player,
         label: DeskIconLabel.SpkPlayer,
-        src: "/img/player-img.png",
+        src: "/img/player-img.webp",
         alt: "Player Icon",
         isFocused: false,
         isShortcut: true,
@@ -188,7 +219,7 @@ export const deskIcons: DeskIcon[] = [
     {
         id: DeskType.SpkBrowser,
         label: DeskIconLabel.SpkBrowser,
-        src: "/img/browser-img.png",
+        src: "/img/browser-img.webp",
         alt: "browser Icon",
         isFocused: false,
         isShortcut: true,
@@ -197,7 +228,7 @@ export const deskIcons: DeskIcon[] = [
     {
         id: DeskType.Shop,
         label: DeskIconLabel.SpkSupply,
-        src: "/img/shop-img.png",
+        src: "/img/shop-img.webp",
         alt: "browser Icon",
         isFocused: false,
         isShortcut: true,
@@ -206,8 +237,26 @@ export const deskIcons: DeskIcon[] = [
     {
         id: DeskType.Credits,
         label: DeskIconLabel.Credits,
-        src: "/img/credits-img.png",
+        src: "/img/credits-img.webp",
         alt: "credits Icon",
+        isFocused: false,
+        isShortcut: false,
+        position: setIconInitialPosition(),
+    },
+    {
+        id: DeskType.Cgv,
+        label: DeskIconLabel.Cgv,
+        src: "/img/programs-img.webp",
+        alt: "Cgv Icon",
+        isFocused: false,
+        isShortcut: false,
+        position: setIconInitialPosition(),
+    },
+    {
+        id: DeskType.LegalNotice,
+        label: DeskIconLabel.LegalNotice,
+        src: "/img/programs-img.webp",
+        alt: "LegalNotice Icon",
         isFocused: false,
         isShortcut: false,
         position: setIconInitialPosition(),

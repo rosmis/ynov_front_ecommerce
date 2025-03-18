@@ -3,7 +3,7 @@
         <img
             v-for="(value, key) in startImgsDict"
             ref="start_img"
-            :src="`/img/loading/${key}.png`"
+            :src="`/img/loading/${key}.webp`"
             :alt="value"
             :class="key"
         />

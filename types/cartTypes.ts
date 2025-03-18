@@ -78,38 +78,38 @@ export interface ProductCategory {
 export const productCategories: ProductCategory[] = [
     {
         title: "all",
-        iconPath: "img/categories/all.png",
+        iconPath: "img/categories/all.webp",
     },
     {
         title: ProductType.TShirt,
-        iconPath: "img/categories/tshirts.png",
+        iconPath: "img/categories/tshirts.webp",
     },
     {
         title: ProductType.Sweatshirt,
-        iconPath: "img/categories/sweatshirts.png",
+        iconPath: "img/categories/sweatshirts.webp",
     },
     {
         title: ProductType.Jacket,
-        iconPath: "img/categories/jackets.png",
+        iconPath: "img/categories/jackets.webp",
     },
     {
         title: ProductType.Pants,
-        iconPath: "img/categories/pants.png",
+        iconPath: "img/categories/pants.webp",
     },
     {
         title: ProductType.Gloves,
-        iconPath: "img/categories/gloves.png",
+        iconPath: "img/categories/gloves.webp",
     },
     {
         title: ProductType.Headwear,
-        iconPath: "img/categories/headwear.png",
+        iconPath: "img/categories/headwear.webp",
     },
     {
         title: ProductType.Shoes,
-        iconPath: "img/categories/footwear.png",
+        iconPath: "img/categories/footwear.webp",
     },
     {
         title: ProductType.Accessories,
-        iconPath: "img/categories/accessories.png",
+        iconPath: "img/categories/accessories.webp",
     },
 ];

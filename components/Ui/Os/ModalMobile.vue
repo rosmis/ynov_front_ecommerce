@@ -2,7 +2,7 @@
     <div v-if="isModalOpen" class="os-modal mobile-modal">
         <div class="tab-bar">
             <div class="icon">
-                <img src="/img/terminal-img.png" alt="" />
+                <img src="/img/terminal-img.webp" alt="" />
                 <span class="text__glitched">information</span>
             </div>
         </div>
