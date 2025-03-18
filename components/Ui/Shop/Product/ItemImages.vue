@@ -30,20 +30,23 @@ const next = (): void => {
             />
         </picture>
         <div class="navigation">
-            <img
-                src="/img/arrow_forward_ios.webp"
+            <div
                 :class="{
                     '--disable': imageIndex === 0,
                 }"
-                @click="previous"
-            />
-            <img
-                src="/img/arrow_forward_ios.webp"
+                @click.stop="previous"
+            >
+                <img src="/img/arrow_forward_ios.png" />
+            </div>
+
+            <div
                 :class="{
                     '--disable': imageIndex === productImagesLength - 1,
                 }"
-                @click="next"
-            />
+                @click.stop="next"
+            >
+                <img src="/img/arrow_forward_ios.png" />
+            </div>
         </div>
     </div>
 </template>

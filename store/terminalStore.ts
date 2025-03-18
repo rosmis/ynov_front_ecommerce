@@ -248,7 +248,7 @@ export const useTerminalStore = defineStore("terminal", () => {
 
             case UserRegisterState.Password:
                 terminalInstance.value?.writeln(
-                    terminalPromptsDict[TerminalPromptKeys.Password]
+                    terminalPromptsDict[TerminalPromptKeys.ChoosePassword]
                 );
 
                 await silentReadLine(registerUserState.value);

@@ -6,29 +6,23 @@ const modalStore = useModalStore();
 </script>
 
 <template>
-    <div class="desktop__page">
-        <div class="background-img">
-            <UiWebglCanvas />
-        </div>
+    <UiOsDesktop />
 
-        <UiOsDesktop />
+    <TransitionGroup name="modal_transition">
+        <UiOsModal
+            v-for="(activeModal, index) in modalStore.modalsState.entries()"
+            :modelValue="activeModal[1]"
+            :type="activeModal[0]"
+            :key="`modal-${index}`"
+        >
+            <component
+                :is="useResolveComponent(activeModal[0])"
+                :modal="activeModal[1].meta"
+            />
+        </UiOsModal>
+    </TransitionGroup>
 
-        <TransitionGroup name="modal_transition">
-            <UiOsModal
-                v-for="(activeModal, index) in modalStore.modalsState.entries()"
-                :modelValue="activeModal[1]"
-                :type="activeModal[0]"
-                :key="`modal-${index}`"
-            >
-                <component
-                    :is="useResolveComponent(activeModal[0])"
-                    :modal="activeModal[1].meta"
-                />
-            </UiOsModal>
-        </TransitionGroup>
-
-        <UiOsBottomBar />
-    </div>
+    <UiOsBottomBar />
 </template>
 
 <style scoped>

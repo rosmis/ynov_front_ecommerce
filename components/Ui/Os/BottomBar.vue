@@ -14,8 +14,9 @@
 
         <div class="tab">
             <UiOsBottomBarIcon
-                v-for="modal in modalStore.modalsState.values()"
-                :modelValue="modal"
+                v-for="modal in modalStore.modalsState.entries()"
+                :modelValue="modal[1]"
+                :type="modal[0]"
             />
         </div>
 
