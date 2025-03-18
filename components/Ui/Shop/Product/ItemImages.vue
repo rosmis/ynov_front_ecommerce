@@ -36,7 +36,7 @@ const next = (): void => {
                 }"
                 @click.stop="previous"
             >
-                <img src="/img/arrow_forward_ios.png" />
+                <img src="/img/arrow_forward_ios.webp" />
             </div>
 
             <div
@@ -45,7 +45,7 @@ const next = (): void => {
                 }"
                 @click.stop="next"
             >
-                <img src="/img/arrow_forward_ios.png" />
+                <img src="/img/arrow_forward_ios.webp" />
             </div>
         </div>
     </div>
