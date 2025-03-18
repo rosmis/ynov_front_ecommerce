@@ -1,8 +1,5 @@
 <template>
     <div class="login__page">
-        <div class="background-img">
-            <img src="/img/wallpaper-login.jpg" alt="" />
-        </div>
         <form class="form">
             <UiFormsInput
                 v-model="credentials.email"
@@ -19,10 +16,16 @@
                 type="password"
                 @keydown.enter="signUser"
             />
+
+            <UiOsTimer
+                v-if="isBeforeMarch21"
+                :releaseDate="new Date('2025-03-21T23:59:59')"
+                @timer:finished="isBeforeMarch21 = false"
+            />
         </form>
 
         <PostHogFeatureFlag name="pre-release">
-            <UiOsIcon v-model="terminalIcon" />
+            <UiOsIcon v-model="terminalIcon" id="terminal_login_icon" />
         </PostHogFeatureFlag>
 
         <TransitionGroup name="modal_transition">
@@ -62,6 +65,10 @@ const credentials = ref({
     email: "",
     password: "",
 });
+
+const isBeforeMarch21 = ref(
+    new Date() < new Date(new Date().getFullYear(), 2, 21, 23, 59, 59)
+);
 
 const terminalIcon: DeskIcon = deskStore.reactiveDeskIcons.find(
     (icon) => icon.id === DeskType.Terminal
