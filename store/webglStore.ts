@@ -91,11 +91,11 @@ export const useWebGLStore = defineStore("webgl", () => {
         // Renderer
         renderer = new THREE.WebGLRenderer({
             canvas: GL.value,
-            antialias: true,
-            powerPreference: "high-performance",
+            // antialias: true,
+            // powerPreference: "high-performance",
         });
         renderer.setSize(sizes.width, sizes.height);
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        // renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
         renderer.render(scene, camera);
 
