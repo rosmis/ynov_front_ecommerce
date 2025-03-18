@@ -23,7 +23,7 @@ html{
         font-size: calc(100vw / 1920 * 10);
     }
     @include media('>=HD') {
-        font-size: calc(100vw / 1700 * 10);
+        font-size: calc(100vw / 1750 * 10);
     }
     @include media('>=FULLHD') {
         font-size: calc(100vw / 1920 * 10);
