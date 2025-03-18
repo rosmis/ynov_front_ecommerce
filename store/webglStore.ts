@@ -85,17 +85,17 @@ export const useWebGLStore = defineStore("webgl", () => {
         });
 
         // Lumière
-        const ambientLight = new THREE.HemisphereLight(0xffffff, 0x444444, 10);
+        const ambientLight = new THREE.AmbientLight(0xffffff, 6); // soft white light
         scene.add(ambientLight);
 
         // Renderer
         renderer = new THREE.WebGLRenderer({
             canvas: GL.value,
-            // antialias: true,
-            // powerPreference: "high-performance",
+            antialias: true,
+            powerPreference: "high-performance",
         });
         renderer.setSize(sizes.width, sizes.height);
-        // renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
         renderer.render(scene, camera);
 
@@ -106,7 +106,7 @@ export const useWebGLStore = defineStore("webgl", () => {
             mipmapBlur: true,
             luminanceThreshold: 0,
             luminanceSmoothing: 0,
-            intensity: 1.1,
+            intensity: 1.5,
         });
         effects.inverted = true;
         const effectPass = new EffectPass(camera, effects);
