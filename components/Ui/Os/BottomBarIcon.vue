@@ -1,6 +1,11 @@
 <script lang="ts" setup>
 import { useModalStore } from "~/store/modalStore";
+import type { DeskType } from "~/types/deskTypes";
 import type { ModalState } from "~/types/modalTypes";
+
+const { type } = defineProps<{
+    type: DeskType;
+}>();
 
 const modal = defineModel<ModalState>({
     default: undefined,
@@ -21,7 +26,7 @@ onMounted(() => {
 
 const handleOpenMinimizeModal = () => {
     if (!modal.value.isMinimized) {
-        modalStore.setModalZIndex(modal.value.meta.type);
+        modalStore.setModalZIndex(type);
         return;
     }
 
@@ -44,7 +49,7 @@ const handleOpenMinimizeModal = () => {
             </picture>
             <p>{{ modal.meta.label }}</p>
         </div>
-        <div @click.stop="modalStore.handleCloseModal(modal.meta.type)">
+        <div @click.stop="modalStore.handleCloseModal(type)">
             <img src="/img/caption-close.svg" class="caption-close" />
         </div>
     </div>
