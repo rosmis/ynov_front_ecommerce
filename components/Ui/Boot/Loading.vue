@@ -39,22 +39,27 @@ onMounted(() => {
         { opacity: 0 },
         { opacity: 1, duration: 0.1 }
     );
+
+    new IziBaiz().fromTo(
+        loaderWrapper.value,
+        { opacity: 1 },
+        {
+            opacity: 0,
+            duration: 0.5,
+            delay: 3,
+            onComplete: () => emit("pageLoaded"),
+        }
+    );
 });
 
-watch(
-    () => webglStore.isCoinRendered,
-    (isCoinRendered) => {
-        if (isCoinRendered && loaderWrapper.value) {
-            new IziBaiz().fromTo(
-                loaderWrapper.value,
-                { opacity: 1 },
-                {
-                    opacity: 0,
-                    duration: 0.5,
-                    onComplete: () => emit("pageLoaded"),
-                }
-            );
-        }
-    }
-);
+
+//TODO FIX THIS
+// watch(
+//     () => webglStore.isCoinRendered,
+//     (isCoinRendered) => {
+//         if (isCoinRendered && loaderWrapper.value) {
+
+//         }
+//     }
+// );
 </script>
