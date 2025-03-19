@@ -31,8 +31,19 @@
                     alt="Plein écran"
                 />
             </div>
-            <div class="sound_button" @click="toggleSound">
+            <div class="sound_button">
+                <div class="volume_control">
+                    <input
+                        v-model="volume"
+                        type="range"
+                        min="0"
+                        max="1"
+                        step="0.1"
+                        @input="changeVolume"
+                    />
+                </div>
                 <img
+                    @click="toggleSound"
                     :src="
                         isPlaying ? '/img/sound-on.svg' : '/img/sound-off.svg'
                     "
@@ -61,23 +72,25 @@ const user = useSanctumUser<User>();
 const isFullScreen = ref(false);
 const isPlaying = ref(true);
 const audio = new Audio("/sounds/placeholderSound.mp3");
+const volume = ref(1.0); // Volume par défaut à 100%
+const previousVolume = ref(1.0);
 
 const toggleSound = () => {
-    if (isPlaying.value) {
-        audio.pause();
+    if (volume.value > 0) {
+        previousVolume.value = volume.value; // Stocke le volume actuel
+        volume.value = 0;
         isPlaying.value = false;
     } else {
-        audio
-            .play()
-            .then(() => {
-                isPlaying.value = true;
-            })
-            .catch((err) => {
-                console.error(
-                    `Erreur lors de la lecture du son: ${err.message}`
-                );
-            });
+        volume.value = previousVolume.value; // Remet le volume d'avant
+        isPlaying.value = previousVolume.value > 0; // Met à jour isPlaying correctement
     }
+    audio.volume = volume.value;
+};
+
+const changeVolume = (event: Event) => {
+    volume.value = event.target?.value;
+    isPlaying.value = volume.value > 0; // Change l'état de isPlaying en fonction du volume
+    audio.volume = volume.value;
 };
 
 const toggleFullScreen = () => {

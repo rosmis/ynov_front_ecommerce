@@ -1,28 +1,31 @@
 <template>
     <div class="login__page">
-        <form class="form">
-            <UiFormsInput
-                v-model="credentials.email"
-                label="email"
-                placeholder="email"
-                type="email"
-                @keydown.enter="signUser"
-            />
+        <div class="form-wrapper">
+            <form class="form">
+                <UiFormsInput
+                    v-model="credentials.email"
+                    label="email"
+                    placeholder="email"
+                    type="email"
+                    @keydown.enter="signUser"
+                />
 
-            <UiFormsInput
-                v-model="credentials.password"
-                label="password"
-                placeholder="password"
-                type="password"
-                @keydown.enter="signUser"
-            />
+                <UiFormsInput
+                    v-model="credentials.password"
+                    label="password"
+                    placeholder="password"
+                    type="password"
+                    @keydown.enter="signUser"
+                />
 
-            <UiOsTimer
-                v-if="isBeforeMarch21"
-                :releaseDate="new Date('2025-03-21T23:59:59')"
-                @timer:finished="isBeforeMarch21 = false"
-            />
-        </form>
+                <UiOsTimer
+                    v-if="isBeforeMarch21"
+                    :releaseDate="new Date('2025-03-21T23:59:59')"
+                    id="desktop-timer"
+                    @timer:finished="isBeforeMarch21 = false"
+                />
+            </form>
+        </div>
 
         <PostHogFeatureFlag name="pre-release">
             <UiOsIcon v-model="terminalIcon" id="terminal_login_icon" />

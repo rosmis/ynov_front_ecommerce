@@ -70,9 +70,9 @@ export const BrowserContentTypes = {
 } as BrowserContentType;
 
 export const BrowserUrls = {
-    [DeskType.Shop]: "www.searchpk.com/spk_supply",
-    [DeskType.SpkBrowser]: "www.searchpk.com",
-    [DeskType.Error]: "www.searchpk.com/404",
+    [DeskType.Shop]: "www.spknetwork.com/spk_supply",
+    [DeskType.SpkBrowser]: "www.spknetwork.com",
+    [DeskType.Error]: "www.spknetwork.com/404",
 } as BrowserUrlType;
 
 export const appModalMapTypes = new Map<DeskType, AppModal>([

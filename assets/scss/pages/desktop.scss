@@ -16,12 +16,20 @@
     .login__page{
         @extend %center;
 
-        form.form{
+        .form-wrapper{
             position: absolute;
             bottom: 3rem;
-            .input-c:last-child{
-                margin-top: 1.5rem;
-                margin-bottom: 3rem;
+            form.form{
+                position: relative;   
+                .input-c:last-child{
+                    margin-top: 1.5rem;
+                    margin-bottom: 3rem;
+                }
+            }
+            #desktop-timer {
+                position: absolute;
+                top: -7rem;
+                width: 100%;
             }
         }
         #terminal_login_icon{
