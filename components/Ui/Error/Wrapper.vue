@@ -1,41 +1,60 @@
 <template>
     <div class="aim-trainer" ref="wrapper">
         <div class="game-info" v-if="isPlaying">
-            <p> {{ score }} / 10</p>
-            <p class="time"> {{ timeElapsed.toFixed(4) }}s</p>
+            <p>{{ score }} / 10</p>
+            <p class="time">{{ timeElapsed.toFixed(4) }}s</p>
             <p class="hint">press "ESC" to leave</p>
         </div>
 
         <div class="board" v-if="!isPlaying && !gameOver">
             <h1>404 ERROR</h1>
-            <p>Press the button to start and try to hit 10 targets as fast as possible. Stay sharp and push your reaction speed to the limit!</p>
-            <button @click="startGame" class="button-primary">START GAME</button>
+            <p>
+                Press the button to start and try to hit 10 targets as fast as
+                possible. Stay sharp and push your reaction speed to the limit!
+            </p>
+            <button @click="startGame" class="button-primary">
+                START GAME
+            </button>
         </div>
 
-        <div v-if="isPlaying" 
+        <div
+            v-if="isPlaying"
             class="target"
             :style="{
                 width: '50px',
                 height: '50px',
                 top: target.y + 'px',
-                left: target.x + 'px'
+                left: target.x + 'px',
             }"
-            @mousedown="hitTarget">
-        </div>
+            @mousedown="hitTarget"
+        ></div>
 
         <div v-if="gameOver" class="scoreboard">
             <h2>Challenge Complete!</h2>
-            <p>Congratulations! You finished in <strong>{{ timeElapsed.toFixed(4) }} seconds</strong>!</p>
-            <p>Wrapper size: <strong>{{ wrapperSize.width }}px × {{ wrapperSize.height }}px</strong></p>
-            <p class="hint">Restart the challenge to beat your record and push your limits!</p>
+            <p>
+                Congratulations! You finished in
+                <strong>{{ timeElapsed.toFixed(4) }} seconds</strong>!
+            </p>
+            <p>
+                Wrapper size:
+                <strong
+                    >{{ wrapperSize.width }}px ×
+                    {{ wrapperSize.height }}px</strong
+                >
+            </p>
+            <p class="hint">
+                Restart the challenge to beat your record and push your limits!
+            </p>
             <button @click="startGame" class="button-primary">RESTART</button>
         </div>
-        <div v-if="hitMarker.visible"
+        <div
+            v-if="hitMarker.visible"
             class="hit-marker"
             :style="{
                 top: hitMarker.y + 'px',
-                left: hitMarker.x + 'px'
-            }">
+                left: hitMarker.x + 'px',
+            }"
+        >
             <div></div>
             <div></div>
             <div></div>
@@ -63,7 +82,7 @@ const updateWrapperSize = () => {
     if (wrapper.value) {
         wrapperSize.value = {
             width: wrapper.value.clientWidth,
-            height: wrapper.value.clientHeight
+            height: wrapper.value.clientHeight,
         };
     }
 };
@@ -77,7 +96,7 @@ const generateTarget = async () => {
 
         target.value = {
             x: Math.random() * (width - 50),
-            y: Math.random() * (height - 50)
+            y: Math.random() * (height - 50),
         };
     }
 };
@@ -89,12 +108,11 @@ const startMovingTarget = () => {
 };
 
 const hitTarget = (event) => {
-
     // Positionne le hitmarker au niveau du clic
     hitMarker.value = {
         x: target.value.x,
         y: target.value.y,
-        visible: true
+        visible: true,
     };
 
     setTimeout(() => {

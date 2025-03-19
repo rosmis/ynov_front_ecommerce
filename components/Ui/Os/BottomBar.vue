@@ -33,9 +33,17 @@
             </div>
             <div class="sound_button">
                 <div class="volume_control">
-                    <input type="range" min="0" max="1" step="0.1" v-model="volume" @input="changeVolume" />
+                    <input
+                        v-model="volume"
+                        type="range"
+                        min="0"
+                        max="1"
+                        step="0.1"
+                        @input="changeVolume"
+                    />
                 </div>
-                <img @click="toggleSound"
+                <img
+                    @click="toggleSound"
                     :src="
                         isPlaying ? '/img/sound-on.svg' : '/img/sound-off.svg'
                     "
@@ -79,8 +87,8 @@ const toggleSound = () => {
     audio.volume = volume.value;
 };
 
-const changeVolume = (event) => {
-    volume.value = event.target.value;
+const changeVolume = (event: Event) => {
+    volume.value = event.target?.value;
     isPlaying.value = volume.value > 0; // Change l'état de isPlaying en fonction du volume
     audio.volume = volume.value;
 };
