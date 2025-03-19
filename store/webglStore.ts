@@ -128,8 +128,8 @@ export const useWebGLStore = defineStore("webgl", () => {
             if (isDragging && e.touches.length > 0) {
                 mouse.x = e.touches[0].clientX - previousMousePosition.x;
                 mouse.y = e.touches[0].clientY - previousMousePosition.y;
-                mouse.tY += mouse.x * 0.005;
-                mouse.tX += mouse.y * 0.005;
+                mouse.tY += mouse.x * 0.05;
+                mouse.tX += mouse.y * 0.05;
                 previousMousePosition = {
                     x: e.touches[0].clientX,
                     y: e.touches[0].clientY,
@@ -143,10 +143,7 @@ export const useWebGLStore = defineStore("webgl", () => {
 
         window.addEventListener("resize", () => {
             sizes.width = window.innerWidth;
-            sizes.height =
-                !isMobile && window.innerWidth > 500
-                    ? window.innerHeight
-                    : window.innerHeight / 2;
+            sizes.height = window.innerHeight
 
             camera.aspect = sizes.width / sizes.height;
             camera.updateProjectionMatrix();
@@ -171,6 +168,7 @@ export const useWebGLStore = defineStore("webgl", () => {
 
             model = gltf.scene;
             scene.add(gltf.scene);
+            if(window.innerWidth < 500) model.position.set(0,6,0)
 
             animate();
             isCoinRendered.value = true;

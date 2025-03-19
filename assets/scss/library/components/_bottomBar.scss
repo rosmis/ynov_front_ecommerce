@@ -1,4 +1,4 @@
-.os-bottom{
+.os-bottom {
     @extend %DESC-14;
     position: absolute;
     height: 5rem;
@@ -7,7 +7,8 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    .menu{
+
+    .menu {
         position: relative;
         display: flex;
         align-items: center;
@@ -18,23 +19,28 @@
         overflow: hidden;
         cursor: pointer;
         z-index: 99;
-        img{
+
+        img {
             cursor: pointer;
             width: 4rem;
             height: 4rem;
-           
+
             z-index: 1;
         }
-        &>p{
+
+        &>p {
             margin-right: 1rem;
             margin-left: 1rem;
         }
-        p, .icon{
+
+        p,
+        .icon {
             z-index: 1;
             margin-right: 0.5rem;
             margin-left: 1rem;
         }
-        &:before{
+
+        &:before {
             content: '';
             position: absolute;
             width: 100%;
@@ -45,48 +51,54 @@
             border: 0.2rem solid #00000080;
             transition: .5s ease background-color;
         }
-        &:hover{
-            &:before{
+
+        &:hover {
+            &:before {
                 background-color: $red-spk-500;
             }
-            
+
         }
-        &.focused{
-            &:before{
+
+        &.focused {
+            &:before {
                 background-color: $red-spk-900;
             }
-            
+
         }
     }
-    .background{
+
+    .background {
         position: absolute;
         inset: 0;
         z-index: 98;
         background: $menu-gradient-180;
-        &:before{
+
+        &:before {
             position: absolute;
             left: 0;
             content: '';
             display: block;
             width: 100%;
             height: 1rem;
-            background: linear-gradient(180deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.2) 20%, rgba(255,255,255,0) 100%);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.2) 20%, rgba(255, 255, 255, 0) 100%);
             top: 0;
             z-index: 99;
         }
-        &:after{
+
+        &:after {
             position: absolute;
             left: 0;
             content: '';
             display: block;
             width: 100%;
             height: 1rem;
-            background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.2) 80%);
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.2) 80%);
             bottom: 0;
             z-index: 99;
         }
     }
-    .name{
+
+    .name {
         margin: 0 1rem;
         width: 15rem;
         white-space: nowrap;
@@ -94,42 +106,158 @@
         text-overflow: ellipsis;
         z-index: 100;
     }
-    .info{
+
+    .info {
         display: flex;
         align-items: center;
         margin-right: 1rem;
         z-index: 99;
-        .fullscreen_button, .sound_button{
+
+        .fullscreen_button,
+        .sound_button {
             width: 3rem;
             height: 3rem;
             cursor: pointer;
             display: flex;
             justify-content: center;
             align-items: center;
-            &:hover{
+        }
+
+        .fullscreen_button {
+            &:hover {
                 opacity: 0.5;
             }
         }
-        .sound_button{
+
+        .sound_button {
             margin-right: 1rem;
+            position: relative;
+
+            .volume_control {
+                display: flex;
+                opacity: 0;
+                position: absolute;
+                align-items: center;
+                z-index: 10;
+                top: 0rem;
+                padding-left: 3rem;
+                left: calc(100% - 1.2rem);
+                transform: rotate(-90deg);
+                transform-origin: left bottom;
+
+                input {
+                    width: 80px;
+                    height: 8px;
+                    cursor: pointer;
+                    -webkit-appearance: none;
+                    padding: 0;
+                    font: inherit;
+                    outline: none;
+                    color: $red-spk-500;
+                    opacity: 1;
+                    background: $white;
+                    box-sizing: border-box;
+                    transition: opacity .2s;
+
+                    &::-webkit-slider-thumb {
+                        -webkit-appearance: none;
+                        height: 20px;
+                        width: 5px;
+                        border-radius: 0px;
+                        background: $red-spk-700;
+                        cursor: pointer;
+                        margin-top: -6px;
+                    }
+
+                    &::-moz-range-thumb {
+                        height: 20px;
+                        width: 5px;
+                        border-radius: 0px;
+                        background: $red-spk-700;
+                        cursor: pointer;
+                    }
+
+                    &::-ms-thumb {
+                        height: 20px;
+                        width: 20px;
+                        border-radius: 0px;
+                        background: $red-spk-700;
+                        cursor: pointer;
+                    }
+
+                    &::-webkit-slider-runnable-track {
+                        height: 8px;
+                        cursor: pointer;
+                        background: $white;
+                        border-radius: 0px;
+                    }
+
+                    &::-moz-range-track {
+                        height: 8px;
+                        cursor: pointer;
+                        background: $white;
+                        border-radius: 0px;
+                    }
+
+                    &::-ms-track {
+                        height: 2px;
+                        cursor: pointer;
+                        background: transparent;
+                        border-color: transparent;
+                        border-width: 16px 0;
+                        color: transparent;
+                    }
+
+                    &::-ms-fill-lower {
+                        background: $white;
+                        border-radius: 0px;
+                    }
+
+                    &::-ms-fill-upper {
+                        background: $white;
+                        border-radius: 0px;
+                    }
+                }
+
+                &:hover {
+                    opacity: 1;
+                }
+            }
+
+            &:hover {
+                .volume_control {
+                    opacity: 1;
+                }
+
+                img {
+                    opacity: 0.5;
+                }
+            }
+
+            img {
+                pointer-events: all;
+            }
         }
-        .location{
+
+        .location {
             display: flex;
             align-items: center;
             margin-right: 15px;
             width: max-content;
-            img{
+
+            img {
                 width: 1.6rem;
                 height: 1.6rem;
                 object-fit: cover;
                 margin-right: 0.5rem;
             }
         }
-        .date{
+
+        .date {
             display: flex;
             flex-direction: column;
             align-items: center;
         }
     }
-    
+
 }

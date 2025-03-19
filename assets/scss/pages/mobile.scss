@@ -14,15 +14,15 @@
 
     canvas {
         margin-left: -2.4rem;
+        top: 0rem;
         position: fixed;
         pointer-events: none;
         z-index: -1;
         width: 100vw;
-        height: 50dvh;
+        height: 100dvh;
     }
     .waiting_screen{
         margin-top: 50dvh;
-        background-color: #000000;
         position: absolute;
         width: 100%;
         margin-left: -2.4rem;
