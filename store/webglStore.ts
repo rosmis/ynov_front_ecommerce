@@ -136,9 +136,28 @@ export const useWebGLStore = defineStore("webgl", () => {
                 };
             }
         });
+        window.addEventListener("mousedown", (e) => {
+            isDragging = true;
+            isMobile = true;
+            previousMousePosition = {
+                x: e.clientX,
+                y: e.clientY,
+            };
+        });
+        window.addEventListener("mouseup", () => {
+            isDragging = false;
+        });
         window.addEventListener("mousemove", (e) => {
-            mouse.x = e.clientX;
-            mouse.y = e.clientY;
+            if (isDragging) {
+                mouse.x = e.clientX - previousMousePosition.x;
+                mouse.y = e.clientY - previousMousePosition.y;
+                mouse.tY += mouse.x * 0.02;
+                mouse.tX += mouse.y * 0.01;
+                previousMousePosition = {
+                    x: e.clientX,
+                    y: e.clientY,
+                };
+            }
         });
 
         window.addEventListener("resize", () => {
@@ -174,27 +193,15 @@ export const useWebGLStore = defineStore("webgl", () => {
             isCoinRendered.value = true;
         });
     };
-
+    
     const animate = (): void => {
         if (!model || !clock.value) return;
 
-        if (!isMobile && window.innerWidth > 500) {
-            mouse.tX += (mouse.x - mouse.tX) * 0.05;
-            mouse.tY += (mouse.y - mouse.tY) * 0.05;
-            mouse.xP = (mouse.tX * 100) / window.innerWidth;
-            mouse.yP = (mouse.tY * 100) / window.innerHeight;
+        mouse.xP += (mouse.tX - mouse.xP) * 0.05;
+        mouse.yP += (mouse.tY - mouse.yP) * 0.05;
 
-            model.rotation.x +=
-                (-1 + mouse.yP * 0.01 * 2 - model.rotation.x) * 0.1;
-            model.rotation.y +=
-                (-1 + mouse.xP * 0.01 * 2 - model.rotation.y) * 0.1;
-        } else {
-            mouse.xP += (mouse.tX - mouse.xP) * 0.05;
-            mouse.yP += (mouse.tY - mouse.yP) * 0.05;
-
-            model.rotation.x = mouse.xP;
-            model.rotation.y = mouse.yP;
-        }
+        model.rotation.x = mouse.xP;
+        model.rotation.y = mouse.yP;
 
         composer.render();
         requestAnimationFrame(animate);
