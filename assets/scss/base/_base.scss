@@ -13,9 +13,9 @@ html{
     user-select: none;
     @include media('<phone') {
         font-size: calc(100vw / 400 * 10);
-        overflow: scroll;
+        overflow: hidden;
         pointer-events: all;
-        overscroll-behavior-y: contain;
+        // overscroll-behavior-y: contain;
     }
     @include media('>=desktop') {
         font-size: calc(100vw / 1440 * 10);
