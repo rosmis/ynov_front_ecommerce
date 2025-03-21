@@ -4,8 +4,13 @@
             {{ isError ? "Incorrect code" : "Enter passcode" }}
         </label>
         <UiFormsInput
-            v-model="inputValue"   label="password"
-            placeholder="code" type="password" maxlength="6" @keydown="handleKeydown" readonly 
+            v-model="inputValue"
+            label="password"
+            placeholder="code"
+            type="password"
+            maxlength="6"
+            @keydown="handleKeydown"
+            readonly
         />
 
         <div class="buttons">
@@ -13,7 +18,10 @@
                 v-for="n in 10"
                 :key="n % 10"
                 @mousedown="onDigitPress((n % 10).toString())"
-                :class="['button-variant', { '--active': activeDigit === (n % 10).toString() }]"
+                :class="[
+                    'button-variant',
+                    { '--active': activeDigit === (n % 10).toString() },
+                ]"
             >
                 {{ n % 10 }}
             </button>
@@ -22,8 +30,6 @@
 </template>
 
 <script lang="ts" setup>
-import { ref, onMounted, onUnmounted } from "vue";
-
 const CORRECT_CODE = undefined;
 const inputValue = ref("");
 const isError = ref(false);
@@ -84,5 +90,4 @@ onUnmounted(() => {
     window.removeEventListener("keydown", handleKeydown);
     window.removeEventListener("mouseup", clearActiveDigit);
 });
-
 </script>

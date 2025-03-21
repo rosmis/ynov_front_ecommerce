@@ -34,7 +34,6 @@ onMounted(() => {
 onUnmounted(() => {
     clearInterval(intervalId);
 });
-
 </script>
 
 <template>

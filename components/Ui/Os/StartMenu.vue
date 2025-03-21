@@ -96,8 +96,8 @@ import { deskIcons, type User } from "~/types/deskTypes";
 import { NotificationType } from "~/types/notificationType";
 
 const reloadPage = () => {
-  window.location.reload()
-}
+    window.location.reload();
+};
 
 const { logout } = useSanctumAuth();
 const modalStore = useModalStore();

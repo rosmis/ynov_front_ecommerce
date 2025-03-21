@@ -54,7 +54,7 @@ export enum DeskType {
     Error = "Error",
 }
 
-type BrowserContentTypeKeys = "SpkBrowser" | "Shop" | 'Error' | 'Album';
+type BrowserContentTypeKeys = "SpkBrowser" | "Shop" | "Error" | "Album";
 
 type BrowserContentType = {
     [K in BrowserContentTypeKeys]: DeskType;

@@ -13,8 +13,11 @@
         <UiOsStartMenu ref="startMenu" />
 
         <div class="tab">
-            <UiOsBottomBarIcon v-for="modal in modalStore.modalsState.entries()" :modelValue="modal[1]"
-                :type="modal[0]" />
+            <UiOsBottomBarIcon
+                v-for="modal in modalStore.modalsState.entries()"
+                :modelValue="modal[1]"
+                :type="modal[0]"
+            />
         </div>
 
         <div class="info">
@@ -22,17 +25,33 @@
                 <img src="/img/icon-email.svg" alt="Mail to" />
             </div>
             <div class="fullscreen_button" @click="toggleFullScreen">
-                <img :src="isFullScreen
-                        ? '/img/unfullscreen.svg'
-                        : '/img/fullscreen.svg'
-                    " alt="Plein écran" />
+                <img
+                    :src="
+                        isFullScreen
+                            ? '/img/unfullscreen.svg'
+                            : '/img/fullscreen.svg'
+                    "
+                    alt="Plein écran"
+                />
             </div>
             <div class="sound_button">
                 <div class="volume_control">
-                    <input v-model="volume" type="range" min="0" max="1" step="0.1" @input="changeVolume" />
+                    <input
+                        v-model="volume"
+                        type="range"
+                        min="0"
+                        max="1"
+                        step="0.1"
+                        @input="changeVolume"
+                    />
                 </div>
-                <img @click="toggleSound" :src="isPlaying ? '/img/sound-on.svg' : '/img/sound-off.svg'
-                    " alt="Son" />
+                <img
+                    @click="toggleSound"
+                    :src="
+                        isPlaying ? '/img/sound-on.svg' : '/img/sound-off.svg'
+                    "
+                    alt="Son"
+                />
             </div>
             <div class="location">
                 <img src="public/img/icon-language.svg" />
@@ -60,7 +79,8 @@ const volume = ref(1.0); // Volume par défaut à 100%
 const previousVolume = ref(1.0);
 
 function openMail() {
-    window.location.href = 'mailto:scarpackage@hotmail.com?subject=SAV_SCARPACKAGE';
+    window.location.href =
+        "mailto:scarpackage@hotmail.com?subject=SAV_SCARPACKAGE";
 }
 
 const toggleSound = () => {

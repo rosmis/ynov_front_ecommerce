@@ -42,7 +42,7 @@
                     {{ wrapperSize.height }}px</strong
                 >
             </p>
-            <p>Accuracy : {{ Math.round(( 20 / nmbrClick ) * 100) }}%</p>
+            <p>Accuracy : {{ Math.round((20 / nmbrClick) * 100) }}%</p>
             <p class="hint">
                 Restart the challenge to beat your record and push your limits!
             </p>
@@ -93,14 +93,19 @@ const updateWrapperSize = () => {
 };
 
 const shareOnTwitter = () => {
-    const accuracy = nmbrClick.value > 0
-        ? Math.round((20 / nmbrClick.value) * 100)
-        : 0;
+    const accuracy =
+        nmbrClick.value > 0 ? Math.round((20 / nmbrClick.value) * 100) : 0;
 
-    const tweetText = `I finished the aim challenge in ${timeElapsed.value.toFixed(2)}s with ${accuracy}% accuracy on screen ${wrapper.value.clientWidth}px x ${wrapper.value.clientHeight}px. The real conquest ⚔️ at https://scarpackage.com`;
-    const tweetUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(tweetText)}`;
+    const tweetText = `I finished the aim challenge in ${timeElapsed.value.toFixed(
+        2
+    )}s with ${accuracy}% accuracy on screen ${wrapper.value.clientWidth}px x ${
+        wrapper.value.clientHeight
+    }px. The real conquest ⚔️ at https://scarpackage.com`;
+    const tweetUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(
+        tweetText
+    )}`;
 
-    window.open(tweetUrl, '_blank');
+    window.open(tweetUrl, "_blank");
 };
 
 const generateTarget = async () => {
@@ -125,8 +130,8 @@ const startMovingTarget = () => {
 
 const countClick = (event) => {
     if (!isPlaying.value) return;
-    nmbrClick.value++
-}
+    nmbrClick.value++;
+};
 
 const hitTarget = (event) => {
     // Positionne le hitmarker au niveau du clic
@@ -148,7 +153,7 @@ const hitTarget = (event) => {
     if (score.value >= 20) {
         clearInterval(timer);
         clearInterval(moveInterval);
-        nmbrClick.value++
+        nmbrClick.value++;
         isPlaying.value = false;
         gameOver.value = true;
     } else {
@@ -167,7 +172,7 @@ const updateTimer = () => {
 const startGame = async () => {
     updateWrapperSize();
     score.value = 0;
-    nmbrClick.value = 0
+    nmbrClick.value = 0;
     timeElapsed.value = 0;
     isPlaying.value = true;
     gameOver.value = false;

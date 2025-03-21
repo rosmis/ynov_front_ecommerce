@@ -4,16 +4,23 @@
             <p>CREDITS</p>
         </div>
 
-        <div v-for="(group, type) in groupedCredits" :key="type" class="credit-group">
+        <div
+            v-for="(group, type) in groupedCredits"
+            :key="type"
+            class="credit-group"
+        >
             <h2>{{ type }}:</h2>
             <ul>
-                <CreditItem v-for="(credit, index) in group" :key="index" :credit="credit" />
+                <CreditItem
+                    v-for="(credit, index) in group"
+                    :key="index"
+                    :credit="credit"
+                />
             </ul>
         </div>
         <div class="credit-group">
             <h2>SPECIAL THANKS:</h2>
             <ul>
-
                 <ul>
                     <li>zack</li>
                     <li>samy</li>
@@ -27,9 +34,9 @@
 
         <div class="d">
             <p>
-                2025 SCARPACKAGE™ official website. This website is 100% handcrafted.
-                We thank all the people that helped us to make this exist.
-                The best is yet to come.
+                2025 SCARPACKAGE™ official website. This website is 100%
+                handcrafted. We thank all the people that helped us to make this
+                exist. The best is yet to come.
             </p>
         </div>
     </div>
@@ -107,7 +114,7 @@ const credits = [
         altText: "nomorecihan avatar",
         instagramUrl: "https://www.instagram.com/charles.bedel/",
         instagramHandle: "charles.bedel",
-        twitterUrl:undefined,
+        twitterUrl: undefined,
         twitterHandle: undefined,
     },
     {
@@ -118,7 +125,7 @@ const credits = [
         instagramUrl: "https://www.instagram.com/nomorecihan/",
         instagramHandle: "nomorecihan",
         twitterUrl: undefined,
-        twitterHandle:undefined,
+        twitterHandle: undefined,
     },
 ];
 

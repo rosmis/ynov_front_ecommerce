@@ -4,7 +4,11 @@
             <p v-if="credit.name">{{ credit.name }} -</p>
             <p v-if="credit.role">{{ credit.role }} -</p>
             <div>
-                <a v-if="credit.instagramHandle" :href="credit.instagramUrl" target="_blank">
+                <a
+                    v-if="credit.instagramHandle"
+                    :href="credit.instagramUrl"
+                    target="_blank"
+                >
                     <p>@{{ credit.instagramHandle }}</p>
                 </a>
                 <a
@@ -12,7 +16,7 @@
                     :href="credit.twitterUrl"
                     target="_blank"
                 >
-                    <p> - @{{ credit.twitterHandle }}</p>
+                    <p>- @{{ credit.twitterHandle }}</p>
                 </a>
             </div>
         </div>
