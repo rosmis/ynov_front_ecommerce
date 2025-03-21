@@ -15,7 +15,6 @@ html{
         font-size: calc(100vw / 400 * 10);
         overflow: hidden;
         pointer-events: all;
-        // overscroll-behavior-y: contain;
     }
     @include media('>=desktop') {
         font-size: calc(100vw / 1440 * 10);

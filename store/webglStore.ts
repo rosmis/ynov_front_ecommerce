@@ -58,7 +58,7 @@ export const useWebGLStore = defineStore("webgl", () => {
 
         // Textures
         const bakedTexture = textureLoader.load(
-            "/glb/spk_baked_tex_revisited.jpg"
+            "/glb/low-spk-logo-tex-revisited.jpg"
         );
         bakedTexture.flipY = false;
         bakedTexture.colorSpace = THREE.SRGBColorSpace;
