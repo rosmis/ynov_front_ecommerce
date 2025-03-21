@@ -3,52 +3,87 @@
         <div>
             <p>CREDITS</p>
         </div>
-        <ul>
-            <CreditItem
-                v-for="(credit, index) in credits"
-                :key="index"
-                :credit="credit"
-            />
-        </ul>
+
+        <div v-for="(group, type) in groupedCredits" :key="type" class="credit-group">
+            <h2>{{ type }}:</h2>
+            <ul>
+                <CreditItem v-for="(credit, index) in group" :key="index" :credit="credit" />
+            </ul>
+        </div>
+        <div class="credit-group">
+            <h2>SPECIAL THANKS:</h2>
+            <ul>
+
+                <ul>
+                    <li>zack</li>
+                    <li>samy</li>
+                    <li>tavae</li>
+                    <li>foutaizz</li>
+                    <li>samuel</li>
+                    <li>mathis</li>
+                </ul>
+            </ul>
+        </div>
+
         <div class="d">
-            <p>Disclaimer</p>
             <p>
-                2024 original Scarpackage concept. This website is 100%
-                handcrafted and belongs to all Scarpackage’s conception team. No
-                CMS were harmed during the building process.<br /><br />
-                If you to want your unique website project, our DM are still
-                open. <br /><br />
-                n҉҉ö́c̈́l̈́u̶̶̶̶̶̶ë́҉̈́
+                2025 SCARPACKAGE™ official website. This website is 100% handcrafted.
+                We thank all the people that helped us to make this exist.
+                The best is yet to come.
             </p>
         </div>
     </div>
 </template>
 
 <script lang="ts" setup>
+import { computed } from "vue";
 import CreditItem from "../Credits/Item.vue";
 
 const credits = [
     {
-        name: "n҉҉ö́c̈́l̈́uuuë́҉̈́",
-        role: "concepteur - UX/UI designer",
-        altText: "n҉҉ö́c̈́l̈́u̶̶̶̶̶̶ë́҉̈́'s avatar",
+        name: "goofyvanbozo",
+        role: "",
+        type: "BUISNESS ANGELS",
+        altText: "goofyvanbozo avatar",
+        instagramUrl: "https://www.instagram.com/goofyvanbozo/",
+        instagramHandle: "goofyvanbozo",
+        twitterUrl: undefined,
+        twitterHandle: undefined,
+    },
+    {
+        name: "ia00111",
+        role: "",
+        type: "BUISNESS ANGELS",
+        altText: "ia00111 avatar",
+        instagramUrl: "https://www.instagram.com/ia00111/",
+        instagramHandle: "ia00111",
+        twitterUrl: undefined,
+        twitterHandle: undefined,
+    },
+    {
+        name: "noclue",
+        role: "UX/UI",
+        type: "WEBSITE",
+        altText: "noclue avatar",
         instagramUrl: "https://www.instagram.com/nocluuue/",
-        instagramHandle: "nocluue",
-        twitterUrl: "https://x.com/aintnoclue340",
-        twitterHandle: "aintnoclue340",
+        instagramHandle: "nocluuue",
+        twitterUrl: undefined,
+        twitterHandle: undefined,
     },
     {
         name: "Simulacres",
-        role: "Front end développeur",
+        role: "Front end dév",
+        type: "WEBSITE",
         altText: "simulacres avatar",
         instagramUrl: "https://www.instagram.com/remi.clauss/",
         instagramHandle: "remi.clauss",
-        twitterUrl: "https://x.com/Daistudioo",
-        twitterHandle: "simulacres",
+        twitterUrl: undefined,
+        twitterHandle: undefined,
     },
     {
         name: "Rosmis",
-        role: "Full stack développeur",
+        role: "Full stack dév",
+        type: "WEBSITE",
         altText: "rosmis avatar",
         instagramUrl: "https://www.instagram.com/rosmis/",
         instagramHandle: "rosmis",
@@ -58,29 +93,43 @@ const credits = [
     {
         name: "okdeadend",
         role: "graphic designer",
+        type: "GFX/3D",
         altText: "okdeadend avatar",
         instagramUrl: "https://www.instagram.com/okdeadend/",
         instagramHandle: "okdeadend",
-        twitterUrl: "https://x.com/okdeadend",
-        twitterHandle: "okdeadend",
-    },
-    {
-        name: "nomorecihan",
-        role: "motion designer - 3D artist",
-        altText: "nomorecihan avatar",
-        instagramUrl: "https://www.instagram.com/nomorecihan/",
-        instagramHandle: "nomorecihan",
-        twitterUrl: "https://x.com/nomorecihan",
-        twitterHandle: "nomorecihan",
+        twitterUrl: undefined,
+        twitterHandle: undefined,
     },
     {
         name: "charles bedel",
         role: "graphic designer",
+        type: "GFX/3D",
         altText: "nomorecihan avatar",
         instagramUrl: "https://www.instagram.com/charles.bedel/",
         instagramHandle: "charles.bedel",
-        twitterUrl: "",
-        twitterHandle: "",
+        twitterUrl:undefined,
+        twitterHandle: undefined,
+    },
+    {
+        name: "nomorecihan",
+        role: "3D artist",
+        type: "GFX/3D",
+        altText: "nomorecihan avatar",
+        instagramUrl: "https://www.instagram.com/nomorecihan/",
+        instagramHandle: "nomorecihan",
+        twitterUrl: undefined,
+        twitterHandle:undefined,
     },
 ];
+
+const groupedCredits = computed(() => {
+    const groups: Record<string, typeof credits> = {};
+    credits.forEach((credit) => {
+        if (!groups[credit.type]) {
+            groups[credit.type] = [];
+        }
+        groups[credit.type].push(credit);
+    });
+    return groups;
+});
 </script>

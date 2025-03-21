@@ -1,7 +1,7 @@
 <template>
-    <div class="aim-trainer" ref="wrapper">
+    <div class="aim-trainer" ref="wrapper" @mousedown="countClick">
         <div class="game-info" v-if="isPlaying">
-            <p>{{ score }} / 10</p>
+            <p>{{ score }} / 20 - {{ nmbrClick }}</p>
             <p class="time">{{ timeElapsed.toFixed(4) }}s</p>
             <p class="hint">press "ESC" to leave</p>
         </div>
@@ -42,10 +42,14 @@
                     {{ wrapperSize.height }}px</strong
                 >
             </p>
+            <p>Accuracy : {{ Math.round(( 20 / nmbrClick ) * 100) }}%</p>
             <p class="hint">
                 Restart the challenge to beat your record and push your limits!
             </p>
             <button @click="startGame" class="button-primary">RESTART</button>
+            <button @click="shareOnTwitter" class="button-secondary">
+                Share on Twitter
+            </button>
         </div>
         <div
             v-if="hitMarker.visible"
@@ -76,6 +80,7 @@ const target = ref({ x: 0, y: 0 });
 let timer = null;
 let moveInterval = null;
 const startTime = ref(0);
+const nmbrClick = ref(0);
 const hitMarker = ref({ x: 0, y: 0, visible: false });
 
 const updateWrapperSize = () => {
@@ -85,6 +90,17 @@ const updateWrapperSize = () => {
             height: wrapper.value.clientHeight,
         };
     }
+};
+
+const shareOnTwitter = () => {
+    const accuracy = nmbrClick.value > 0
+        ? Math.round((20 / nmbrClick.value) * 100)
+        : 0;
+
+    const tweetText = `I finished the aim challenge in ${timeElapsed.value.toFixed(2)}s with ${accuracy}% accuracy on screen ${wrapper.value.clientWidth}px x ${wrapper.value.clientHeight}px. The real conquest ⚔️ at https://scarpackage.com`;
+    const tweetUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(tweetText)}`;
+
+    window.open(tweetUrl, '_blank');
 };
 
 const generateTarget = async () => {
@@ -104,8 +120,13 @@ const generateTarget = async () => {
 const startMovingTarget = () => {
     moveInterval = setInterval(() => {
         generateTarget();
-    }, 800);
+    }, 600);
 };
+
+const countClick = (event) => {
+    if (!isPlaying.value) return;
+    nmbrClick.value++
+}
 
 const hitTarget = (event) => {
     // Positionne le hitmarker au niveau du clic
@@ -124,9 +145,10 @@ const hitTarget = (event) => {
     clearInterval(moveInterval);
     generateTarget();
 
-    if (score.value >= 10) {
+    if (score.value >= 20) {
         clearInterval(timer);
         clearInterval(moveInterval);
+        nmbrClick.value++
         isPlaying.value = false;
         gameOver.value = true;
     } else {
@@ -145,6 +167,7 @@ const updateTimer = () => {
 const startGame = async () => {
     updateWrapperSize();
     score.value = 0;
+    nmbrClick.value = 0
     timeElapsed.value = 0;
     isPlaying.value = true;
     gameOver.value = false;

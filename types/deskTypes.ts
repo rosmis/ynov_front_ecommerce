@@ -121,7 +121,7 @@ export const appModalMapTypes = new Map<DeskType, AppModal>([
         {
             type: DeskType.ProductItem,
             label: "Product item",
-            icon: "/img/browser-img.webp",
+            icon: "/img/shop-img.webp",
         },
     ],
     [
