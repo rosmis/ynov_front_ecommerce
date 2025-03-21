@@ -63,6 +63,11 @@ const user = useSanctumUser<User>();
 const terminalStore = useTerminalStore();
 const deskStore = useDeskStore();
 const modalStore = useModalStore();
+const { $clientPosthog } = useNuxtApp();
+
+onMounted(() => {
+    $clientPosthog?.capture("online_user");
+});
 
 const credentials = ref({
     email: "",

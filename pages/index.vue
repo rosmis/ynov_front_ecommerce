@@ -3,7 +3,13 @@
 </template>
 
 <script lang="ts" setup>
+const { $clientPosthog } = useNuxtApp();
 const nuxtApp = useNuxtApp();
+
+onMounted(() => {
+    $clientPosthog?.capture("online_user");
+});
+
 const deviceComponentName = computed<string>(() => {
     return nuxtApp.$device.isMobile ? "Mobile" : "Desktop";
 });
