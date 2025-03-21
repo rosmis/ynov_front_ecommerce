@@ -47,13 +47,14 @@ export enum DeskType {
     Amne = "amne",
     Femtogo = "femtogo",
     Giacoshi = "giacoshi",
+    Album = "Album",
 
     // Readonly purposes to dissociate browser content type
     Shop = "Shop",
     Error = "Error",
 }
 
-type BrowserContentTypeKeys = "SpkBrowser" | "Shop" | 'Error';
+type BrowserContentTypeKeys = "SpkBrowser" | "Shop" | "Error" | "Album";
 
 type BrowserContentType = {
     [K in BrowserContentTypeKeys]: DeskType;
@@ -67,12 +68,14 @@ export const BrowserContentTypes = {
     SpkBrowser: DeskType.SpkBrowser,
     Shop: DeskType.Shop,
     Error: DeskType.Error,
+    Album: DeskType.Album,
 } as BrowserContentType;
 
 export const BrowserUrls = {
     [DeskType.Shop]: "www.spknetwork.com/spk_supply",
     [DeskType.SpkBrowser]: "www.spknetwork.com",
     [DeskType.Error]: "www.spknetwork.com/404",
+    [DeskType.Album]: "www.spknetwork.com/ALSNYTBVQIHUGMEDPFJWRZXKOC",
 } as BrowserUrlType;
 
 export const appModalMapTypes = new Map<DeskType, AppModal>([
@@ -101,6 +104,14 @@ export const appModalMapTypes = new Map<DeskType, AppModal>([
         },
     ],
     [
+        DeskType.Album,
+        {
+            type: DeskType.Album,
+            label: "SPK Album",
+            icon: "/img/browser-img.webp",
+        },
+    ],
+    [
         DeskType.Error,
         {
             type: DeskType.Error,
@@ -121,7 +132,7 @@ export const appModalMapTypes = new Map<DeskType, AppModal>([
         {
             type: DeskType.ProductItem,
             label: "Product item",
-            icon: "/img/browser-img.webp",
+            icon: "/img/shop-img.webp",
         },
     ],
     [

@@ -1,17 +1,14 @@
 <template>
     <li>
         <div>
-            <p>{{ credit.name }}</p>
-            <p>{{ credit.role }}</p>
+            <p v-if="credit.name">{{ credit.name }} -</p>
+            <p v-if="credit.role">{{ credit.role }} -</p>
             <div>
-                <a :href="credit.instagramUrl" target="_blank">
-                    <picture>
-                        <img
-                            src="/img/insta-icon.svg"
-                            alt="Instagram icon"
-                            loading="lazy"
-                        />
-                    </picture>
+                <a
+                    v-if="credit.instagramHandle"
+                    :href="credit.instagramUrl"
+                    target="_blank"
+                >
                     <p>@{{ credit.instagramHandle }}</p>
                 </a>
                 <a
@@ -19,14 +16,7 @@
                     :href="credit.twitterUrl"
                     target="_blank"
                 >
-                    <picture>
-                        <img
-                            src="/img/x-icon.svg"
-                            alt="Twitter icon"
-                            loading="lazy"
-                        />
-                    </picture>
-                    <p>@{{ credit.twitterHandle }}</p>
+                    <p>- @{{ credit.twitterHandle }}</p>
                 </a>
             </div>
         </div>
@@ -37,6 +27,7 @@
 interface Credit {
     name: string;
     role: string;
+    type: string;
     altText: string;
     instagramUrl: string;
     instagramHandle: string;

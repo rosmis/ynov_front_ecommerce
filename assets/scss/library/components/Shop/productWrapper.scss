@@ -1,19 +1,19 @@
-.w-grid-product{
+.w-grid-product {
     .products {
         z-index: 1;
         .draggable {
             width: 60rem;
             height: 36rem;
             display: flex;
-            gap: 0.1rem;
+            gap: 0rem;
             flex-wrap: wrap;
             align-content: flex-start;
-            .product{
-                &.--disable{
+            .product {
+                &.--disable {
                     pointer-events: none;
-                    .content{
-                        box-shadow: inset 0px 0px 25rem 0px rgba(255,255,255,0.25);
-                        img{
+                    .content {
+                        box-shadow: inset 0px 0px 25rem 0px rgba(255, 255, 255, 0.25);
+                        img {
                             opacity: 0.3;
                         }
                     }
@@ -29,7 +29,7 @@
         width: max-content;
         position: relative;
         border-radius: 0.5rem 0 0 0;
-        &:after{
+        &:after {
             content: "";
             display: block;
             width: 10rem;
@@ -73,7 +73,6 @@
                     box-sizing: border-box;
                     background: linear-gradient(180deg, #0f0f0f 0%, #202020 100%);
                 }
-    
                 &:hover:before {
                     border: 0.3rem dashed #888;
                 }

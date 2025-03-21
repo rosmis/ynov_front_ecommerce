@@ -38,7 +38,7 @@
                     </div>
                 </div>
                 <div class="actions">
-                    <button class="button-secondary">
+                    <button class="button-secondary" @click="reloadPage">
                         <figure>
                             <picture>
                                 <img src="/img/icon-reload.svg" />
@@ -94,6 +94,10 @@ import { useNotification } from "~/composables/utils/useNotification";
 import { useModalStore } from "~/store/modalStore";
 import { deskIcons, type User } from "~/types/deskTypes";
 import { NotificationType } from "~/types/notificationType";
+
+const reloadPage = () => {
+    window.location.reload();
+};
 
 const { logout } = useSanctumAuth();
 const modalStore = useModalStore();

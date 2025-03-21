@@ -2,58 +2,50 @@
     .w{
         padding: 3rem;
         overflow: scroll;
+        color: $red-spk-500;
+        font-family: $IBM;
+        font-weight: 400;
+        font-size: 1.6rem;
+       
         &>div>div:nth-child(1){
             display: flex;
             justify-content: center;
             width: 100%;
             p{
-                @extend %HEAD-34;
                 margin: 0 2rem;
-            }
-            img{
-                width: 5rem;
-                height: 5rem;
             }
         }
         &>div>div.d{
             text-align: center;
             p:nth-child(1){
-                @extend %DESC-26;
                 margin: 3.2rem 0rem;
             }
             p:nth-child(2){
-                @extend %DESC-16;
+            }
+        }
+        .credit-group{
+            border-bottom: 1px dashed $red-spk-500;
+            padding: 3rem 0;
+            h2{
+                padding-bottom: 3rem;
             }
         }
         ul{
             li{
-                // margin: 1.5rem 0;
                 display: flex;
                 align-items: center;
-                padding: 2.4rem 0;
-                border-bottom: 0.1rem solid $white;
-                &:last-child{
-                    border-bottom: none;
+                &:hover{
+                    background-color: transparent;
                 }
                 &>div{
-                    margin-left: 3rem;
-                    &>p:nth-child(1){
-                        @extend %DESC-26;
-                    }
-                    &>p:nth-child(2){
-                        @extend %DESC-20;
-                        margin: 1rem 0;
+                    display: flex;
+                    &>p{
+                        margin-right: 1rem;
                     }
                     &>div{
                         display: flex;
                         a{
-                            @extend %DESC-16;
                             display: flex;
-                            align-items: center;
-                            margin-right: 5rem;
-                            img{
-                                margin-right: 0.5rem;
-                            }
                         }
                     }
                 }

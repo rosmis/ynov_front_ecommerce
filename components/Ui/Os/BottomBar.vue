@@ -21,6 +21,9 @@
         </div>
 
         <div class="info">
+            <div class="email_button" @click="openMail">
+                <img src="/img/icon-email.svg" alt="Mail to" />
+            </div>
             <div class="fullscreen_button" @click="toggleFullScreen">
                 <img
                     :src="
@@ -71,9 +74,14 @@ const modalStore = useModalStore();
 const user = useSanctumUser<User>();
 const isFullScreen = ref(false);
 const isPlaying = ref(true);
-const audio = new Audio("/sounds/placeholderSound.mp3");
+const audio = new Audio("/sounds/lobby.mp3");
 const volume = ref(1.0); // Volume par défaut à 100%
 const previousVolume = ref(1.0);
+
+function openMail() {
+    window.location.href =
+        "mailto:scarpackage@hotmail.com?subject=SAV_SCARPACKAGE";
+}
 
 const toggleSound = () => {
     if (volume.value > 0) {
