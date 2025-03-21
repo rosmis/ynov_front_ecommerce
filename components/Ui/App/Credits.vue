@@ -92,7 +92,7 @@ const credits = [
     },
     {
         name: "okdeadend",
-        role: "graphic designer",
+        role: "Graphic Designer",
         type: "GFX/3D",
         altText: "okdeadend avatar",
         instagramUrl: "https://www.instagram.com/okdeadend/",
@@ -102,7 +102,7 @@ const credits = [
     },
     {
         name: "charles bedel",
-        role: "graphic designer",
+        role: "3D Artist",
         type: "GFX/3D",
         altText: "nomorecihan avatar",
         instagramUrl: "https://www.instagram.com/charles.bedel/",
@@ -112,7 +112,7 @@ const credits = [
     },
     {
         name: "nomorecihan",
-        role: "3D artist",
+        role: "Motion Designer",
         type: "GFX/3D",
         altText: "nomorecihan avatar",
         instagramUrl: "https://www.instagram.com/nomorecihan/",

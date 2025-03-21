@@ -15,10 +15,26 @@ const previous = (): void => {
 };
 
 const next = (): void => {
-    if (imageIndex.value === productImagesLength.value - 1) return;
-
-    imageIndex.value++;
+    if (imageIndex.value >= productImagesLength.value - 1) {
+        imageIndex.value = 0;
+    } else {
+        imageIndex.value++;
+    }
 };
+let intervalId: number;
+
+onMounted(() => {
+    intervalId = window.setInterval(() => {
+        if (productImagesLength.value > 0) {
+            next();
+        }
+    }, 200);
+});
+
+onUnmounted(() => {
+    clearInterval(intervalId);
+});
+
 </script>
 
 <template>
@@ -29,24 +45,5 @@ const next = (): void => {
                 :alt="store.selectedProduct.images[imageIndex].alt"
             />
         </picture>
-        <div class="navigation">
-            <div
-                :class="{
-                    '--disable': imageIndex === 0,
-                }"
-                @click.stop="previous"
-            >
-                <img src="/img/arrow_forward_ios.webp" />
-            </div>
-
-            <div
-                :class="{
-                    '--disable': imageIndex === productImagesLength - 1,
-                }"
-                @click.stop="next"
-            >
-                <img src="/img/arrow_forward_ios.webp" />
-            </div>
-        </div>
     </div>
 </template>

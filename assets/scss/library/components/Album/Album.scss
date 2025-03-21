@@ -1,0 +1,28 @@
+.pin-wrapper {
+    width: 100%;
+    height: calc(100% - 10rem);
+    @extend %center;
+    flex-direction: column;
+    label {
+        font-weight: bold;
+        color: $black;
+        &.error {
+            color: $red-spk-500;
+        }
+    }
+    .input-c {
+        margin: 0.8rem 0;
+        z-index: 1;
+        margin-bottom: 5rem;
+    }
+    .buttons {
+        width: 20rem;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        justify-content: center;
+        button {
+            margin: 0.8rem;
+        }
+    }
+}
