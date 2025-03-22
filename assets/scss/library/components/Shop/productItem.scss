@@ -21,6 +21,20 @@
     left: 0;
     cursor: grab;
     z-index: 1;
+    &.--disable{
+        &::after{
+            content: 'SOLD OUT';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%) ;
+            width: 100%;
+            text-align: center;
+            z-index: 2;
+            color: $red-spk-500;
+            font-weight: 500;
+            text-shadow: 0px 0px 5px $black;
+        }
+    }
 
     .content {
         position: relative;
