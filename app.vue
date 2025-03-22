@@ -10,6 +10,7 @@ useHead({
         { name: "keywords", content: "SPK, web, technologie, shop" },
         { name: "viewport", content: "width=device-width, initial-scale=1.0" },
         { name: "robots", content: "index, follow" },
+        { name: 'googlebot', content: 'max-snippet:0' },
         { property: "og:title", content: "SCARPACKAGE™ official website" },
         { property: "og:description", content: "Scarpackage provides the pioneers of tomorrow with the essential resources to reshape the world and reinvent its codes." },
         { property: "og:image", content: "/img/wallpaper-login.jpg" },
