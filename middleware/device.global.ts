@@ -10,14 +10,6 @@ export default defineNuxtRouteMiddleware((to) => {
         return navigateTo({ name: "index" });
     }
 
-    if (
-        isMobile &&
-        to.name === "products-id" &&
-        !isFeatureEnabled("pre-release")
-    ) {
-        return navigateTo({ name: "index" });
-    }
-
     if (!isMobile && to.name === "products-id") {
         return navigateTo({ name: "index" });
     }
