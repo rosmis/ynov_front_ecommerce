@@ -14,7 +14,7 @@
                     name: 'products-id',
                     params: { id: product.id },
                 }"
-                class="product"
+                class="product --disable"
             >
                 <div class="border"></div>
                 <div class="content">
