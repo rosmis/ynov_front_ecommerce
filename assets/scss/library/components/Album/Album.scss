@@ -25,4 +25,11 @@
             margin: 0.8rem;
         }
     }
+
+    .correct-code {
+        display: flex;
+        flex-direction: column;
+        gap: 1em;
+        width: 70%;
+    }
 }
